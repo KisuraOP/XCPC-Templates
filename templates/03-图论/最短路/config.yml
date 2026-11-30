@@ -7,5 +7,6 @@
     directory: SPFA
   - name: Bellman-Ford
     code: Bellman_Ford.cpp
+    code-pre: Bellman_Ford-pre.tex
   - name: Floyd-最小环
     code: Floyd.cpp
