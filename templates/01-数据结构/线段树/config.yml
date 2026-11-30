@@ -5,8 +5,10 @@
     code: SegTree_Packaged.cpp
   - name: 懒标记线段树（封装）
     code: Lazy_SegTree_Packaged.cpp
-  - name: 动态开点线段树
+  - name: 普通线段树（动态开点）
     code: Dynamic_SegTree.cpp
+  - name: 懒标记线段树（动态开点）
+    code: Lazy_Dynamic_SegTree.cpp
   - name: 吉司机线段树
     code: SegTree_Beat.cpp
   - name: 线段树合并
