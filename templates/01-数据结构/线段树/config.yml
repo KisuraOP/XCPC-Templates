@@ -11,6 +11,8 @@
     code: Lazy_Dynamic_SegTree.cpp
   - name: 吉司机线段树
     code: SegTree_Beat.cpp
+  - name: 线段树历史最值
+    code: SegTree_History.cpp
   - name: 线段树合并
     directory: 线段树合并
   - name: 线段树分治
