@@ -14,11 +14,11 @@ struct SegmentTree {
 	int n, rt = 0;
 	vector<Node> tr;
 	SegmentTree(int n) : n(n), tr(1) {}
-  
+
 	#define ls(p) (tr[p].l)
 	#define rs(p) (tr[p].r)
 	#define sum(p) (tr[p].sum)
-  
+
 	void pushup(int p) {
 		sum(p) = sum(ls(p)) + sum(rs(p));
 	}

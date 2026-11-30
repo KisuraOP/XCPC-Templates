@@ -69,11 +69,11 @@ struct SegTree {
 		n(a.size() - 1), tr(4 * n + 5), tg(4 * n + 5) {
 		build(1, 1, n, a);
 	}
-  
+
 	#define ls (p << 1)
 	#define rs (p << 1 | 1)
 	#define mid (l + r >> 1)
-  
+
 	void pushup(int p) {
 		tr[p] = {max(tr[ls].mx, tr[rs].mx), min(tr[ls].mn, tr[rs].mn),
 		         max(tr[ls].hmx, tr[rs].hmx), min(tr[ls].hmn, tr[rs].hmn)};

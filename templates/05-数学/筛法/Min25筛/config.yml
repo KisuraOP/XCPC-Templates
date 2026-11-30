@@ -1,5 +1,5 @@
 contents:
-  - name: Min_25 筛
+  - name: 模板
     code: Min25.cpp
     code-pre: Min25-pre.tex
   - name: 示例：欧拉函数平方的前缀和
