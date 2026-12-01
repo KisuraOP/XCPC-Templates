@@ -40,7 +40,7 @@ struct graphMatching {
 		}
 	}
 	void greedy() {
-		mt19937_64 rng(time(0));
+		mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
 		vector<int> ord(n + 1);
 		iota(ord.begin(), ord.end(), 0);
 		shuffle(ord.begin(), ord.end(), rng);

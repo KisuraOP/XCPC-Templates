@@ -56,5 +56,5 @@ int findPrime(int n) {
 	}
 	return n;
 }
-mt19937_64 rng(time(0));
+mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
 const int P = findPrime(rng() % 900000000 + 100000000);

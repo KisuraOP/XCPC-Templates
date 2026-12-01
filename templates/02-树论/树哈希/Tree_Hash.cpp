@@ -1,4 +1,4 @@
-mt19937_64 rng(time(0));
+mt19937_64 rng(chrono::steady_clock::now().time_since_epoch().count());
 
 using ull = unsigned long long;
 
