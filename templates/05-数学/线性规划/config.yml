@@ -8,3 +8,5 @@ contents:
   - name: 单纯形法
     code: LP_Simplex.cpp
     code-pre: LP_Simplex-pre.tex
+  - name: 整数规划（分支定界）
+    code: ILP_Branch_Bound.cpp
