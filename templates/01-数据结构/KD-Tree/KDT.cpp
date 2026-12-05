@@ -144,10 +144,9 @@ struct KDT {
 			return 0ll;
 		}
 		int mid = L + R >> 1;
-		nth_element(buf.begin() + L, buf.begin() + mid, buf.begin() + R + 1,
-			[&](Pt& a, Pt& b) {
-				return a.x[d] < b.x[d];
-			});
+		nth_element(buf.begin() + L, buf.begin() + mid, buf.begin() + R + 1, [&](Pt& a, Pt& b) {
+			return a.x[d] < b.x[d];
+		});
 		int u = new_node(buf[mid]);
 		tr[u].l = build(L, mid - 1, (d + 1) % K);
 		tr[u].r = build(mid + 1, R, (d + 1) % K);

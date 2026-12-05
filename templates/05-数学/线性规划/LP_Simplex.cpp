@@ -17,10 +17,7 @@ struct LP {
 	double mul = 1;
 	vector<int> bas, non;
 	vector<vector<double>> t;
-	LP(const vector<vector<double>> &a, const vector<double> &b,
-		const vector<double> &c) :
-		m(b.size() - 1), n(c.size() - 1), bas(m + 1), non(n + 2),
-		t(m + 3, vector<double>(n + 3)) {
+	LP(const vector<vector<double>> &a, const vector<double> &b, const vector<double> &c) : m(b.size() - 1), n(c.size() - 1), bas(m + 1), non(n + 2), t(m + 3, vector<double>(n + 3)) {
 		for (int j = 1; j <= n; j++) {
 			mul = max(mul, fabs(c[j]));
 		}

@@ -63,8 +63,7 @@ struct Circle
 		const T u=max(r,a.r),v=min(r,a.r),z=d>v?v-(u-d):d-(u-v);
 		const Point w=a.c-c,k=w-a.c,b=(a.c-(w-k))-(c+k);
 		const T xx=w.x*w.x,yy=w.y*w.y,ss=xx+yy;
-		const T er=(fmal(w.x,w.x,-xx)+fmal(w.y,w.y,-yy)
-			+(xx>yy?(xx-ss)+yy:(yy-ss)+xx)+fmal(-d,d,ss)+2*(w*b)+b.len2())/(2*d);
+		const T er=(fmal(w.x,w.x,-xx)+fmal(w.y,w.y,-yy) +(xx>yy?(xx-ss)+yy:(yy-ss)+xx)+fmal(-d,d,ss)+2*(w*b)+b.len2())/(2*d);
 		const T h=sqrt((u+(v+d))/2*((u-d+v-er)/2)*((z+er)/d*((d+(u-v))/d)));
 		const T x=(d+(r-a.r)*(r+a.r)/d)/2;
 		const Point p=c+e*x,q={-e.y*h,e.x*h};
@@ -80,8 +79,7 @@ struct Circle
 		const T u=max(r,a.r),v=min(r,a.r),z=d>v?v-(u-d):d-(u-v);
 		const Point w=a.c-c,k=w-a.c,b=(a.c-(w-k))-(c+k);
 		const T xx=w.x*w.x,yy=w.y*w.y,ss=xx+yy;
-		const T er=(fmal(w.x,w.x,-xx)+fmal(w.y,w.y,-yy)
-			+(xx>yy?(xx-ss)+yy:(yy-ss)+xx)+fmal(-d,d,ss)+2*(w*b)+b.len2())/(2*d);
+		const T er=(fmal(w.x,w.x,-xx)+fmal(w.y,w.y,-yy) +(xx>yy?(xx-ss)+yy:(yy-ss)+xx)+fmal(-d,d,ss)+2*(w*b)+b.len2())/(2*d);
 		const T h=sqrt((u+(v+d))/2*((u-d+v-er)/2)*((z+er)/d*((d+(u-v))/d)));
 		const T x=(d+(r-a.r)*(r+a.r)/d)/2;
 		const auto cal=[](T t)

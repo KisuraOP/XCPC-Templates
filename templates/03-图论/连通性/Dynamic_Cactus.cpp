@@ -15,8 +15,7 @@ struct DynamicCactus {
 	struct tree {
 		bool ring, edge, sqr, rev;
 		int fa, son[2], val, sum;
-		tree(const int &w = 0, const bool &f = 0, const bool &g = 0):
-			fa(0), rev(0), val(w), sum(w), ring(f), sqr(f), edge(g) {
+		tree(const int &w = 0, const bool &f = 0, const bool &g = 0): fa(0), rev(0), val(w), sum(w), ring(f), sqr(f), edge(g) {
 			son[0] = son[1] = 0;
 		}
 		const void reverse() {

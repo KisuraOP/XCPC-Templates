@@ -101,8 +101,7 @@ bool pointOnLine(Point<T> p, Line<T> l) {
 
 template<class T>
 bool pointOnSegment(Point<T> p, Line<T> l) {
-	return cross(p - l.a, l.b - l.a) == 0 && min(l.a.x, l.b.x) <= p.x && p.x <= max(l.a.x, l.b.x)
-	&& min(l.a.y, l.b.y) <= p.y && p.y <= max(l.a.y, l.b.y);
+	return cross(p - l.a, l.b - l.a) == 0 && min(l.a.x, l.b.x) <= p.x && p.x <= max(l.a.x, l.b.x) && min(l.a.y, l.b.y) <= p.y && p.y <= max(l.a.y, l.b.y);
 }
 
 template<class T>

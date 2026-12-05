@@ -98,8 +98,7 @@ struct SegTree {
 	}
 	void pushdown(int p) {
 		Tag &t = tg[p];
-		if (t.cur.a == 0 && t.cur.b == -inf && t.hmax.a == 0 && t.hmax.b == -inf
-			&& t.hmin.a == 0 && t.hmin.b == inf) {
+		if (t.cur.a == 0 && t.cur.b == -inf && t.hmax.a == 0 && t.hmax.b == -inf && t.hmin.a == 0 && t.hmin.b == inf) {
 			return;
 		}
 		apply(ls, t);

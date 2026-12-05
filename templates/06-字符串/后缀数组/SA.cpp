@@ -33,8 +33,7 @@ vector<int> suffix(const vector<int> &s, int m) {
 		p = x[sa[1]] = 1;
 		for (int i = 2; i <= n; i++) {
 			int a = sa[i - 1], b = sa[i];
-			p += y[a] != y[b] ||
-				(a + k <= n ? y[a + k] : 0) != (b + k <= n ? y[b + k] : 0);
+			p += y[a] != y[b] || (a + k <= n ? y[a + k] : 0) != (b + k <= n ? y[b + k] : 0);
 			x[b] = p;
 		}
 	}

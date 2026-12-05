@@ -21,8 +21,7 @@ vector<Point<T>> hp(vector<Line<T>> lines) {
 			continue;
 		}
 
-		if (pointOnLine(l.a, ls.back()) && pointOnLine(l.b, ls.back())
-			&& dot(l.b - l.a, ls.back().b - ls.back().a) > 0) continue;
+		if (pointOnLine(l.a, ls.back()) && pointOnLine(l.b, ls.back()) && dot(l.b - l.a, ls.back().b - ls.back().a) > 0) continue;
 
 		while (!ps.empty() && !pointOnLineLeft(ps.back(), l)) {
 			ps.pop_back();

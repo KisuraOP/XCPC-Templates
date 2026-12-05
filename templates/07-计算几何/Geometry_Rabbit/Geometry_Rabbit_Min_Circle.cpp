@@ -24,8 +24,7 @@ Circle mincir(vector<Point> p) {
 			}
 			return q;
 		}
-		Point o = a + Point{v.y * u.len2() - u.y * v.len2(),
-			u.x * v.len2() - v.x * u.len2()} / z;
+		Point o = a + Point{v.y * u.len2() - u.y * v.len2(), u.x * v.len2() - v.x * u.len2()} / z;
 		return Circle{o, o.dis(a)};
 	};
 	Circle c{p.size() > 1 ? p[1] : Point{0, 0}, 0};

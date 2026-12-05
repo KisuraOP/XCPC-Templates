@@ -29,44 +29,37 @@ bool segmentInPolygon(Line<T> l, vector<Point<T>> p) {
 			}
 		} else {
 			if (p1 != u && p1 != v) {
-				if (pointOnLineLeft(l.a, Line(v, u))
-					|| pointOnLineLeft(l.b, Line(v, u))) {
+				if (pointOnLineLeft(l.a, Line(v, u)) || pointOnLineLeft(l.b, Line(v, u))) {
 					return false;
 				}
 			} else if (p1 == v) {
 				if (l.a == v) {
 					if (pointOnLineLeft(u, l)) {
-						if (pointOnLineLeft(w, l)
-							&& pointOnLineLeft(w, Line(u, v))) {
+						if (pointOnLineLeft(w, l) && pointOnLineLeft(w, Line(u, v))) {
 							return false;
 						}
 					} else {
-						if (pointOnLineLeft(w, l)
-							|| pointOnLineLeft(w, Line(u, v))) {
+						if (pointOnLineLeft(w, l) || pointOnLineLeft(w, Line(u, v))) {
 							return false;
 						}
 					}
 				} else if (l.b == v) {
 					if (pointOnLineLeft(u, Line(l.b, l.a))) {
-						if (pointOnLineLeft(w, Line(l.b, l.a))
-							&& pointOnLineLeft(w, Line(u, v))) {
+						if (pointOnLineLeft(w, Line(l.b, l.a)) && pointOnLineLeft(w, Line(u, v))) {
 							return false;
 						}
 					} else {
-						if (pointOnLineLeft(w, Line(l.b, l.a))
-							|| pointOnLineLeft(w, Line(u, v))) {
+						if (pointOnLineLeft(w, Line(l.b, l.a)) || pointOnLineLeft(w, Line(u, v))) {
 							return false;
 						}
 					}
 				} else {
 					if (pointOnLineLeft(u, l)) {
-						if (pointOnLineLeft(w, Line(l.b, l.a))
-							|| pointOnLineLeft(w, Line(u, v))) {
+						if (pointOnLineLeft(w, Line(l.b, l.a)) || pointOnLineLeft(w, Line(u, v))) {
 							return false;
 						}
 					} else {
-						if (pointOnLineLeft(w, l)
-							|| pointOnLineLeft(w, Line(u, v))) {
+						if (pointOnLineLeft(w, l) || pointOnLineLeft(w, Line(u, v))) {
 							return false;
 						}
 					}

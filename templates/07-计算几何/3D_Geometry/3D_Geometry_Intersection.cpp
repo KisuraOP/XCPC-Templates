@@ -28,8 +28,7 @@ point3 intersection(line3 l,plane3 s){
 	point3 ret={det(a.y,b.z,a.z,b.y),det(a.z,b.x,a.x,b.z),det(a.x,b.y,a.y,b.x)},q=s.a;
 	auto dis=[&](point3 p){p=subt(p,l.a);return max({fabs(p.x),fabs(p.y),fabs(p.z)});};
 	for (point3 p:{s.b,s.c}) if (dis(p)<dis(q)) q=p;
-	double t=(ret.x*(q.x-l.a.x)+ret.y*(q.y-l.a.y)+ret.z*(q.z-l.a.z))/
-		(ret.x*(l.b.x-l.a.x)+ret.y*(l.b.y-l.a.y)+ret.z*(l.b.z-l.a.z));
+	double t=(ret.x*(q.x-l.a.x)+ret.y*(q.y-l.a.y)+ret.z*(q.z-l.a.z))/ (ret.x*(l.b.x-l.a.x)+ret.y*(l.b.y-l.a.y)+ret.z*(l.b.z-l.a.z));
 	ret.x=l.a.x+(l.b.x-l.a.x)*t;
 	ret.y=l.a.y+(l.b.y-l.a.y)*t;
 	ret.z=l.a.z+(l.b.z-l.a.z)*t;

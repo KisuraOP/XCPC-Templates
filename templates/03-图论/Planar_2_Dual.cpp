@@ -39,8 +39,7 @@ struct Planar2Dual {
 	vector<vector<int>> face; // 面边界的点；多个边界依次拼接
 	vector<vector<int>> Adj;
 
-	Planar2Dual(const vector<P> &_a, const vector<vector<int>> &_adj)
-	: n(_a.size() - 1), a(_a), adj(_adj) {
+	Planar2Dual(const vector<P> &_a, const vector<vector<int>> &_adj) : n(_a.size() - 1), a(_a), adj(_adj) {
 		work();
 	}
 	int ID(const int &x, const int &y) {

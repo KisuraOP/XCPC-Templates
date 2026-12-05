@@ -17,9 +17,7 @@ struct ILP {
 	double best = -inf;
 	vector<double> bx;
 	bool found = false;
-	ILP(const vector<vector<double>> &a, const vector<double> &b,
-		const vector<double> &c) :
-		n(c.size() - 1), a(a), b(b), c(c) {}
+	ILP(const vector<vector<double>> &a, const vector<double> &b, const vector<double> &c) : n(c.size() - 1), a(a), b(b), c(c) {}
 	void dfs() {
 		LP lp(a, b, c);
 		auto lpres = lp.solve();

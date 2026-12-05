@@ -13,8 +13,7 @@ struct LCP {
 	int n;
 	vector<int> sa, rk, ht;
 	vector<vector<int>> q;
-	LCP(const vector<int> &s, vector<int> a) : n(s.size() - 1),
-		sa(move(a)), rk(n + 1), ht(n + 1) {
+	LCP(const vector<int> &s, vector<int> a) : n(s.size() - 1), sa(move(a)), rk(n + 1), ht(n + 1) {
 		for (int i = 1; i <= n; i++) {
 			rk[sa[i]] = i;
 		}

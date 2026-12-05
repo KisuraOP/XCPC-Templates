@@ -19,9 +19,7 @@ struct HLD {
 	vector<vector<int>> adj;
 	vector<int> fa, dep, sz, son;
 	vector<int> top, dfn, rev;
-	HLD(vector<vector<int>> &Adj, int rt) : n(Adj.size() - 1),
-	adj(Adj), fa(n + 1), dep(n + 1), sz(n + 1), son(n + 1),
-	top(n + 1), dfn(n + 1), rev(n + 1), tim(0) {
+	HLD(vector<vector<int>> &Adj, int rt) : n(Adj.size() - 1), adj(Adj), fa(n + 1), dep(n + 1), sz(n + 1), son(n + 1), top(n + 1), dfn(n + 1), rev(n + 1), tim(0) {
 		dfs1(rt, 0);
 		dfs2(rt, rt);
 	}
