@@ -7,6 +7,8 @@ contents:
     code: HLD_Sum.cpp
   - name: 示例：路径函数复合
     code: HLD_Order.cpp
+  - name: 单 log 树链剖分
+    code: HLD_SLog.cpp
   - name: 长链剖分
     code: LLD.cpp
   - name: 示例：子树中节点数最多的深度
