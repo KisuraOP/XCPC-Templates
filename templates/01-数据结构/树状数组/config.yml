@@ -1,6 +1,8 @@
 ﻿contents:
   - name: 普通树状数组
     code: Fenwick.cpp
+  - name: 前 k 小/大之和
+    code: Fenwick_K_Sum.cpp
   - name: 区间加，区间查
     code: Fenwick_Range.cpp
   - name: 单点加，矩阵查
