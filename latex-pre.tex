@@ -42,11 +42,11 @@
     landscape,
     left=8mm,
     right=8mm,
-    top=8mm,
+    top=6mm,
     bottom=7mm,
     includeheadfoot,
     headheight=18pt,
-    headsep=2mm,
+    headsep=1.8mm,
     footskip=4mm
 }
 
@@ -139,6 +139,7 @@
         \leaders\hrule height\headrulewidth\hfill
     }%
 }
+\renewcommand{\headruleskip}{-3pt}
 % 章节标题在 minipage 内排版，页级 \mark 收不到；
 % 这里先记下，等 minipage 盒外再补发 \markboth。
 \makeatletter
