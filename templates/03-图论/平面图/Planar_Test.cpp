@@ -67,9 +67,10 @@ struct Planar {
 			}
 		}
 	}
-	bool merge(int id, int e, size_t bt) {
+	bool merge(int id, int e, int bt) {
 		P p{{-1, -1}, {-1, -1}};
-		do {
+		int cnt = stk.size() - bt;
+		for (int i = 0; i < cnt; i++) {
 			P q = stk.back();
 			stk.pop_back();
 			if (!emp(q.l)) {
@@ -88,7 +89,7 @@ struct Planar {
 			} else {
 				ref[q.r[0]] = le[e];
 			}
-		} while (stk.size() != bt);
+		}
 		while (!stk.empty() && (clash(stk.back().l, id) || clash(stk.back().r, id))) {
 			P q = stk.back();
 			stk.pop_back();
@@ -161,7 +162,7 @@ struct Planar {
 	bool test(int v) {
 		int e = pe[v];
 		for (auto id : out[v]) {
-			size_t bt = stk.size();
+			int bt = stk.size();
 			if (pe[to[id]] == id) {
 				if (!test(to[id])) {
 					return false;
