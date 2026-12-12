@@ -7,3 +7,8 @@
     code: Presistent_DSU.cpp
   - name: XOR_circle
     code: XOR_Circle.cpp
+  - name: 倍增并查集
+    code: Doubling_DSU.cpp
+  - name: 示例：回文区间计数
+    code: Doubling_DSU_Example.cpp
+    code-pre: Doubling_DSU_Example-pre.tex
