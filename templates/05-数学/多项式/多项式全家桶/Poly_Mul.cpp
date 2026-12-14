@@ -1,7 +1,7 @@
 constexpr int mod = 998244353;
 constexpr int G = 3; // 原根
 
-constexpr int qpow(int k, int n) {
+int qpow(int k, int n) {
 	int s = 1;
 	for ( ; n; n >>= 1, k = k * k % mod) {
 		if (n & 1) {

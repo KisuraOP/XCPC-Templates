@@ -3,17 +3,18 @@
 时间复杂度 O(|A| \log n), 如下代码中 |A| = 9。
 */
 
+using i128 = __int128;
 int mul(int a, int b, int m) {
-	return (__int128)a * b % m;
+	return (i128)a * b % m;
 }
-int qpow(int a, int b, int m) {
-	int res = 1;
-	for ( ; b; b >>= 1, a = mul(a, a, m)) {
-		if (b & 1) {
-			res = mul(res, a, m);
+int qpow(int k, int n, int p) {
+	int s = 1;
+	for ( ; n; n >>= 1, k = mul(k, k, p)) {
+		if (n & 1) {
+			s = mul(s, k, p);
 		}
 	}
-	return res;
+	return s;
 }
 int A[] = {2, 3, 5, 7, 11, 13, 17, 19, 37};
 bool isprime(int n) {

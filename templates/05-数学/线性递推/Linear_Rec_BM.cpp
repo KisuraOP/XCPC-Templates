@@ -11,16 +11,16 @@ vector<int> a = {0, 1, 1, 2, 3, 5, 8};
 auto c = bm(a); // {0, 1, 1}
 cout << linear(a, c, 10); // 55
 */
-vector<int> bm(const vector<int> &a) {
-	auto power = [&](int x, int n) {
-		int r = 1;
-		for (; n; n >>= 1, x = x * x % mod) {
-			if (n & 1) {
-				r = r * x % mod;
-			}
+int qpow(int k, int n) {
+	int s = 1;
+	for ( ; n; n >>= 1, k = k * k % mod) {
+		if (n & 1) {
+			s = s * k % mod;
 		}
-		return r;
-	};
+	}
+	return s;
+}
+vector<int> bm(const vector<int> &a) {
 	vector<int> c{1}, b{1};
 	int k = 0, d = 1, inv = 1;
 	for (int n = 1; n < a.size(); n++) {
@@ -41,7 +41,7 @@ vector<int> bm(const vector<int> &a) {
 		if (2 * k < n) {
 			k = n - k;
 			b = t;
-			inv = power(v, mod - 2);
+			inv = qpow(v, mod - 2);
 			d = 1;
 		} else {
 			d++;
