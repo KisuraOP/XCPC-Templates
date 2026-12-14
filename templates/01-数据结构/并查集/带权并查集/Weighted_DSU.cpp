@@ -8,7 +8,8 @@ bool ok = d.merge(u, v, w);
 加入约束，返回是否与已有约束相容。矛盾时返回 false，且不修改结构。
 
 int x = d.val(u);
-根取 0 时的 a[u]。所有 merge 均返回 true 时，val(1..n) 是一组合法赋值。
+返回根取 0 时的 a[u]。
+所有 merge 均返回 true 时，val(1..n) 是一组合法赋值。
 
 int res = d.diff(u, v);
 要求 u, v 连通，返回 a[u] - a[v]。模 m 时返回 [0, m) 内的余数。

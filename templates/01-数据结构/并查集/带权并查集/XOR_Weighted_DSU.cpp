@@ -4,16 +4,8 @@ struct DSU {
 	vector<int> g;
 	int cnt, ok;
 	DSU() {}
-	DSU(int n) {
-		f.resize(n + 1);
-		siz.resize(n + 1);
-		g.resize(n + 1);
-		for(int i = 0; i <= n; i++) {
-			f[i] = i;
-			siz[i] = 1;
-		}
-		cnt = n;
-		ok = 1;
+	DSU(int n) : f(n + 1), siz(n + 1, 1), g(n + 1), cnt(n), ok(1) {
+		iota(f.begin(), f.end(), 0);
 	}
 	int find(int x) {
 		if (x == f[x]) {

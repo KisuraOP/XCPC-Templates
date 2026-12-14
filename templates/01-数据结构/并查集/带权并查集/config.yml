@@ -1,0 +1,9 @@
+contents:
+  - name: 普通带权并查集
+    code: Weighted_DSU.cpp
+  - name: 和差并查集
+    code: Sum_Diff_DSU.cpp
+  - name: 线性约束并查集
+    code: Linear_Constraint_DSU.cpp
+  - name: 异或并查集
+    code: XOR_Weighted_DSU.cpp

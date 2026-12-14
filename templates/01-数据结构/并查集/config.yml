@@ -2,13 +2,11 @@
   - name: 普通并查集
     code: DSU.cpp
   - name: 带权并查集
-    code: Weighted_DSU.cpp
+    directory: 带权并查集
   - name: 万用撤销模板
     code: Undo_Template.cpp
   - name: 可撤销并查集
     code: Presistent_DSU.cpp
-  - name: 异或并查集
-    code: XOR_Weighted_DSU.cpp
   - name: 倍增并查集
     code: Doubling_DSU.cpp
   - name: 示例：回文区间计数
