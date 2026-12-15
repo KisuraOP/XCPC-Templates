@@ -21,7 +21,7 @@ struct LLD {
 	void dfs1(int x, int p) {
 		fa[x] = p;
 		dep[x] = dep[p] + 1;
-		for (int y : adj[x]) {
+		for (auto y : adj[x]) {
 			if (y != p) {
 				dfs1(y, x);
 				if (len[y] > len[son[x]]) {
@@ -38,7 +38,7 @@ struct LLD {
 		if (son[x]) {
 			dfs2(son[x], t);
 		}
-		for (int y : adj[x]) {
+		for (auto y : adj[x]) {
 			if (y != fa[x] && y != son[x]) {
 				dfs2(y, y);
 			}

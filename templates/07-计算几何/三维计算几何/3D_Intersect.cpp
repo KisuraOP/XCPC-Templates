@@ -64,14 +64,14 @@ int seg_inter(L3 u, L3 v, P3 &p, P3 &q) {
 			return 0;
 		}
 		vector<P3> c;
-		for (P3 x : {u.a, u.b, v.a, v.b}) {
+		for (auto x : {u.a, u.b, v.a, v.b}) {
 			if (on_seg(x, u) && on_seg(x, v)) {
 				c.push_back(x);
 			}
 		}
 		sort(c.begin(), c.end());
 		vector<P3> d;
-		for (P3 x : c) {
+		for (auto x : c) {
 			if (d.empty() || dis(d.back(), x) > eps) {
 				d.push_back(x);
 			}

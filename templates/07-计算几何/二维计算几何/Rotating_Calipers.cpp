@@ -20,7 +20,7 @@ T diameter(vector<P> &p) {
 	}
 	if (sgn(ar) == 0) {
 		P lo = p[0], hi = p[0];
-		for (P x : p) {
+		for (auto x : p) {
 			if (x < lo) {
 				lo = x;
 			}

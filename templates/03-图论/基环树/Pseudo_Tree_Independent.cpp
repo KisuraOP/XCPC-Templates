@@ -10,7 +10,7 @@ int indep(PseudoTree &g, const vector<int> &a) {
 	for (int x = 1; x <= g.n; x++) {
 		f[x] = {0, a[x]};
 	}
-	for (int x : g.ord) {
+	for (auto x : g.ord) {
 		int y = g.fa[x];
 		f[y][0] += max(f[x][0], f[x][1]);
 		f[y][1] += f[x][0];

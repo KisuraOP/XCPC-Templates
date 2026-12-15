@@ -7,7 +7,7 @@ ans[x] 是 x 到同一连通块内所有点的最短路长度之和。
 */
 vector<int> sumdis(PseudoTree &g) {
 	vector<int> sz(g.n + 1, 1), sub(g.n + 1), ans(g.n + 1), cnt(g.cir.size());
-	for (int x : g.ord) {
+	for (auto x : g.ord) {
 		int y = g.fa[x];
 		sz[y] += sz[x];
 		sub[y] += sub[x] + sz[x] * g.e[g.pe[x]][2];

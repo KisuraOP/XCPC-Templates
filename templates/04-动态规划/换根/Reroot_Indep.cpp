@@ -1,7 +1,7 @@
 vector<array<int, 2>> ans(n + 1);
 auto dfs1 = [&](auto &&self, int x, int p) -> void {
 	ans[x] = {0, a[x]};
-	for (int y : adj[x]) {
+	for (auto y : adj[x]) {
 		if (y != p) {
 			self(self, y, x);
 			ans[x][0] += max(ans[y][0], ans[y][1]);
@@ -10,7 +10,7 @@ auto dfs1 = [&](auto &&self, int x, int p) -> void {
 	}
 };
 auto dfs2 = [&](auto &&self, int x, int p) -> void {
-	for (int y : adj[x]) {
+	for (auto y : adj[x]) {
 		if (y != p) {
 			auto s = ans[x];
 			s[0] -= max(ans[y][0], ans[y][1]);

@@ -1,6 +1,6 @@
 vector<int> f(n + 1, 1), ans(n + 1);
 auto dfs1 = [&](auto &&self, int x, int p) -> void {
-	for (int y : adj[x]) {
+	for (auto y : adj[x]) {
 		if (y != p) {
 			self(self, y, x);
 			f[x] = f[x] * (f[y] + 1) % mod;

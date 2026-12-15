@@ -25,10 +25,10 @@ vector<int> sais(vector<int> s, int m) {
 	partial_sum(b.begin(), b.end(), b.begin());
 	while (true) {
 		vector<int> a(n), l = b, r = b;
-		for (int x : k ? ord : lms) {
+		for (auto x : k ? ord : lms) {
 			a[l[s[x]]++] = x;
 		}
-		for (int ty : {0, 1}) {
+		for (auto ty : {0, 1}) {
 			for (int i = 0; i < n; i++) {
 				int x = a[ty ? n - 1 - i : i] - 1;
 				if (x >= 0 && (s[x] & 1) == ty) {
@@ -40,7 +40,7 @@ vector<int> sais(vector<int> s, int m) {
 			return a;
 		}
 		vector<int> t(cnt + 1);
-		for (int x : a) {
+		for (auto x : a) {
 			if (id[x]) {
 				int i = x, j = lst;
 				lst = x;

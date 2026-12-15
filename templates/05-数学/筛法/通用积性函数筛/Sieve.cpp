@@ -17,7 +17,7 @@ vector<int> sieve(int n, F calc) {
 			pw[i] = i;
 			f[i] = calc(i, 1, i, 1);
 		}
-		for (int p : pri) {
+		for (auto p : pri) {
 			int x = i * p;
 			if (x > n) {
 				break;

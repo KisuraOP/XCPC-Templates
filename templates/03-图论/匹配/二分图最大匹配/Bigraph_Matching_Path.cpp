@@ -9,7 +9,7 @@ vector<vector<int>> paths(const vector<vector<int>> &adj) {
 	int n = adj.size() - 1;
 	HK g(n, n);
 	for (int x = 1; x <= n; x++) {
-		for (int y : adj[x]) {
+		for (auto y : adj[x]) {
 			g.add(x, y);
 		}
 	}

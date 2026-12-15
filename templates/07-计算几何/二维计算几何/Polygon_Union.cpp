@@ -137,7 +137,7 @@ vector<double> area_union(vector<vector<P>> pg) {
 					if (it == buck.end()) {
 						continue;
 					}
-					for (int k : it->second) {
+					for (auto k : it->second) {
 						bool same = dis(v[j].a, v[k].a) <= eps && dis(v[j].b, v[k].b) <= eps;
 						bool rev = dis(v[j].a, v[k].b) <= eps && dis(v[j].b, v[k].a) <= eps;
 						if (same || rev) {

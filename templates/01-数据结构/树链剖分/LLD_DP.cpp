@@ -14,7 +14,7 @@ auto dfs = [&](auto &&self, int x) -> void {
 	}
 	int p = t.dfn[x];
 	f[p] = 1;
-	for (int y : adj[x]) {
+	for (auto y : adj[x]) {
 		if (y != t.fa[x] && y != t.son[x]) {
 			self(self, y);
 			for (int i = 0; i < t.len[y]; i++) {

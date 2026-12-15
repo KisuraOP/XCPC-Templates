@@ -103,14 +103,14 @@ int seg_inter(S a, S b, P &p, P &q) {
 			return 0;
 		}
 		vector<P> c;
-		for (P x : {a.a, a.b, b.a, b.b}) {
+		for (auto x : {a.a, a.b, b.a, b.b}) {
 			if (on_seg(x, a) && on_seg(x, b)) {
 				c.push_back(x);
 			}
 		}
 		sort(c.begin(), c.end());
 		vector<P> d;
-		for (P x : c) {
+		for (auto x : c) {
 			if (d.empty() || dis(d.back(), x) > eps) {
 				d.push_back(x);
 			}

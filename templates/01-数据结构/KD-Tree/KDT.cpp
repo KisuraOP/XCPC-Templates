@@ -48,7 +48,7 @@ struct KDT {
 		for (int i = 0; i < K; i++) {
 			tr[u].mn[i] = tr[u].mx[i] = tr[u].p.x[i];
 		}
-		for (int v : {tr[u].l, tr[u].r}) {
+		for (auto v : {tr[u].l, tr[u].r}) {
 			if (v) {
 				tr[u].sz += tr[v].sz;
 				tr[u].sum = tr[u].sum + tr[v].sum;

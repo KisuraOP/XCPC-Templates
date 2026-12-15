@@ -24,7 +24,7 @@ struct Planar {
 	}
 	int dfs(int u, int h) {
 		d[u] = low[u] = h;
-		for (int v : g[u]) {
+		for (auto v : g[u]) {
 			int x = d[v] ? d[v] : dfs(v, h + 1);
 			if (x < h) {
 				bin[x].emplace_back(u, v);
@@ -46,7 +46,7 @@ struct Planar {
 			}
 		}
 		vector<list<Block>> s(n + 1);
-		for (int u : ord) {
+		for (auto u : ord) {
 			for (auto [v, x] : out[u]) {
 				if (lst[u] < 0) {
 					lst[u] = 0;

@@ -19,7 +19,7 @@ struct PseudoDir : PseudoLCA {
 	vector<vector<int>> pre;
 	PseudoDir(PseudoTree &g) : PseudoLCA(g), uc(g.n + 1), dc(g.n + 1), cnt(g.n + 1), pre(g.cir.size()) {
 		vector<int> sub(g.n + 1, 1);
-		for (int x : g.ord) {
+		for (auto x : g.ord) {
 			if (g.e[g.pe[x]][0] == g.fa[x]) {
 				sub[g.fa[x]] += sub[x];
 			}
@@ -83,7 +83,7 @@ struct PseudoDir : PseudoLCA {
 	}
 	bool walk(int x, int y, int k) {
 		auto v = ways(x, y);
-		for (int d : v) {
+		for (auto d : v) {
 			if (d == k) {
 				return true;
 			}
@@ -95,7 +95,7 @@ struct PseudoDir : PseudoLCA {
 		if (pre[c][len] != 0 && pre[c][len] != len) {
 			return false;
 		}
-		for (int d : v) {
+		for (auto d : v) {
 			if (d >= 0 && k >= d && (k - d) % len == 0) {
 				return true;
 			}

@@ -21,7 +21,7 @@ vector<P> halfplane(vector<L> l, T lim = 1e9) {
 	l.push_back(L(P(lim, lim), P(-lim, lim)));
 	l.push_back(L(P(-lim, lim), P(-lim, -lim)));
 	vector<L> ls;
-	for (L x : l) {
+	for (auto x : l) {
 		if (sgn(len2(x.b - x.a)) != 0) {
 			ls.push_back(x);
 		}
@@ -73,7 +73,7 @@ vector<P> halfplane(vector<L> l, T lim = 1e9) {
 		r.push_back(line_inter(q[i], q[(i + 1) % q.size()]));
 	}
 	vector<P> c;
-	for (P x : r) {
+	for (auto x : r) {
 		if (c.empty() || dis(c.back(), x) > eps) {
 			c.push_back(x);
 		}
@@ -92,7 +92,7 @@ vector<P> halfplane(vector<L> l, T lim = 1e9) {
 	}
 	rotate(c.begin(), c.begin() + k, c.end());
 	vector<P> s;
-	for (P x : c) {
+	for (auto x : c) {
 		while (s.size() >= 2 && sgn(cross(s.back() - s[s.size() - 2], x - s.back())) == 0) {
 			s.pop_back();
 		}

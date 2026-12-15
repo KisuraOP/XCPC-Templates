@@ -7,7 +7,7 @@ int ans = diam(g);
 */
 int diam(PseudoTree &g) {
 	vector<int> mx(g.n + 1), ans(g.cir.size());
-	for (int x : g.ord) {
+	for (auto x : g.ord) {
 		int y = g.fa[x], w = g.e[g.pe[x]][2], c = g.id[x];
 		ans[c] = max(ans[c], mx[y] + mx[x] + w);
 		mx[y] = max(mx[y], mx[x] + w);

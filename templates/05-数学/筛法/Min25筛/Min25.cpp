@@ -41,7 +41,7 @@ struct Min25 {
 		for (int i = 1; i < v.size(); i++) {
 			s[i] = (g(v[i]) - 1 + mod) % mod;
 		}
-		for (int p : pri) {
+		for (auto p : pri) {
 			int x = f(p) % mod, y = s[id(p - 1)];
 			for (int i = 1; i < v.size() && p * p <= v[i]; i++) {
 				s[i] = (s[i] - x * (s[id(v[i] / p)] - y) % mod + mod) % mod;

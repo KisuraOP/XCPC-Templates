@@ -12,7 +12,7 @@ auto tree = [&](int rt, int m) {
 	auto dfs = [&](auto &&self, int u, int fa) -> void {
 		int l = a.size();
 		a.push_back(u);
-		for (int x : adj[u]) {
+		for (auto x : adj[u]) {
 			if (x != fa) {
 				self(self, x, u);
 			}

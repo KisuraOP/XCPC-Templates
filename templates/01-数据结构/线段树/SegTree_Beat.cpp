@@ -69,7 +69,7 @@ struct Node {
 			Add(rs, ta[p]);
 			ta[p] = 0;
 		}
-		for (int x : {ls, rs}) {
+		for (auto x : {ls, rs}) {
 			if (mx[x] > mx[p]) {
 				Chmin(x, mx[p]);
 			}

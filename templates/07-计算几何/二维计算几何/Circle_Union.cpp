@@ -10,7 +10,7 @@ vector<double> area_union(vector<C> c) {
 	int n = c.size();
 	vector<double> ans(n);
 	vector<C> v;
-	for (C x : c) {
+	for (auto x : c) {
 		if (x.r > eps) {
 			v.push_back(x);
 		}
@@ -20,7 +20,7 @@ vector<double> area_union(vector<C> c) {
 		return ans;
 	}
 	P o;
-	for (C x : v) {
+	for (auto x : v) {
 		o = o + x.o;
 	}
 	o = o / m;

@@ -64,7 +64,7 @@ pair<bool, P> ray_inter(Ray r, S s) {
 		}
 		P best;
 		double d = numeric_limits<T>::max();
-		for (P x : {s.a, s.b}) {
+		for (auto x : {s.a, s.b}) {
 			if (on_ray(x, r) && dis(x, r.a) < d) {
 				d = dis(x, r.a);
 				best = x;

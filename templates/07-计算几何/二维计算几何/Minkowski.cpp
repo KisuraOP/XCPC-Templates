@@ -10,7 +10,7 @@ T = double 时注意精度问题。
 */
 vector<P> mink_norm(vector<P> p) {
 	vector<P> q;
-	for (P x : p) {
+	for (auto x : p) {
 		if (q.empty() || x != q.back()) {
 			q.push_back(x);
 		}
@@ -28,7 +28,7 @@ vector<P> mink_norm(vector<P> p) {
 	}
 	if (sgn(s) == 0) {
 		P lo = q[0], hi = q[0];
-		for (P x : q) {
+		for (auto x : q) {
 			if (x.y < lo.y || (x.y == lo.y && x.x < lo.x)) {
 				lo = x;
 			}
@@ -46,7 +46,7 @@ vector<P> mink_norm(vector<P> p) {
 	}
 	rotate(q.begin(), q.begin() + k, q.end());
 	vector<P> r;
-	for (P x : q) {
+	for (auto x : q) {
 		while (r.size() >= 2 && sgn(cross(r[r.size() - 1] - r[r.size() - 2], x - r.back())) == 0) {
 			r.pop_back();
 		}
