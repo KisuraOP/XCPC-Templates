@@ -38,10 +38,10 @@ jobs:
             ./fonts/*.otf
             ./fonts/*.ttf
       - run: |
-          mv output.pdf "output_${{ github.ref_name }}.pdf"
+          mv output.pdf "output_${{ github.ref_name }}_color.pdf"
           mv output-bw.pdf "output_${{ github.ref_name }}_bw.pdf"
       - uses: softprops/action-gh-release@v2
         with:
           files: |
-            output_${{ github.ref_name }}.pdf
+            output_${{ github.ref_name }}_color.pdf
             output_${{ github.ref_name }}_bw.pdf

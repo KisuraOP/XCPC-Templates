@@ -15,25 +15,34 @@
     bookmarksnumbered
 ]{hyperref}
 
-% 彩色与黑白配色
-\definecolor{Accent}{HTML}{3B4B5D}
-\definecolor{Ink}{HTML}{20262D}
-\definecolor{Muted}{HTML}{5B6875}
-\definecolor{Comment}{HTML}{4B5865}
-\definecolor{Rule}{HTML}{C9D1D8}
-\definecolor{Soft}{HTML}{F6F7F8}
-\definecolor{Keyword}{HTML}{3B4B5D}
-\definecolor{String}{HTML}{8A4B31}
-
+% 配色：两套色板按模式二选一；每种模式只定义自己用到的颜色。
 \ifdefined\TemplateMono
+    % 页面
     \definecolor{Accent}{HTML}{161616}
     \definecolor{Ink}{HTML}{111111}
     \definecolor{Muted}{HTML}{565656}
-    \definecolor{Comment}{HTML}{444444}
     \definecolor{Rule}{HTML}{B3B3B3}
     \definecolor{Soft}{HTML}{F5F5F5}
+    % 代码（黑白版沿用原样式，只用这三类）
+    \definecolor{Comment}{HTML}{444444}
     \definecolor{Keyword}{HTML}{111111}
     \definecolor{String}{HTML}{333333}
+\else
+    % 页面
+    \definecolor{Accent}{HTML}{3B4B5D}
+    \definecolor{Ink}{HTML}{20262D}
+    \definecolor{Muted}{HTML}{5B6875}
+    \definecolor{Rule}{HTML}{C9D1D8}
+    \definecolor{Soft}{HTML}{F6F7F8}
+    % 代码
+    \definecolor{Comment}{HTML}{3C7A3C}
+    \definecolor{Keyword}{HTML}{0033B3}
+    \definecolor{Type}{HTML}{00627A}
+    \definecolor{String}{HTML}{A31515}
+    \definecolor{Directive}{HTML}{953800}
+    \definecolor{CodeBg}{HTML}{F7F8FA}
+    \definecolor{CodeInk}{HTML}{1F2933}
+    \definecolor{LineNo}{HTML}{646F7F}
 \fi
 
 % 页面
@@ -79,10 +88,8 @@
     BoldItalicFeatures={FakeSlant=0.12}
 ]
 
-% 分栏与正文间距
-\newcommand{\Cols}{3}
+% 版式
 \newcommand{\DesignName}{{PLACEHOLDER:LAYOUT}}
-\newcommand{\PrintMode}{{PLACEHOLDER:COLOR}}
 
 \setlength{\columnsep}{5.5mm}
 \setlength{\columnseprule}{0.2pt}
@@ -163,7 +170,7 @@
 }
 \makeatother
 
-% 标题
+% 章节标题
 \titleformat{\section}
     {\sffamily\bfseries\fontsize{12}{14}\selectfont\color{Accent}}
     {\thesection}{.55em}{}
@@ -184,7 +191,8 @@
 \titlespacing*{\subsubsection}{0pt}{6pt plus 1pt}{3pt}
 \titlespacing*{\paragraph}{0pt}{5pt plus 1pt}{2.5pt}
 
-% 换行箭头只排版一次，后续直接复制。
+% 代码
+% 续行箭头只排版一次，后续直接复制。
 \newsavebox{\BreakMark}
 \AtBeginDocument{%
     \sbox{\BreakMark}{%
@@ -194,15 +202,19 @@
     }%
 }
 
-% 代码
+% 代码字体
+\newcommand{\CodeFont}{\ttfamily\linespread{1}\fontsize{8.0}{8.0}\selectfont}
+\newcommand{\CodeNumberFont}{\ttfamily\fontsize{5.6}{7}\selectfont}
+
+% 基础样式；黑白版直接使用，彩色版在此基础上覆盖。
 \lstset{
     language=C++,
-    basicstyle=\ttfamily\linespread{1}\fontsize{8.0}{8.0}\selectfont,
+    basicstyle=\CodeFont,
     keywordstyle=\color{Keyword}\bfseries,
     commentstyle=\color{Comment},
     stringstyle=\color{String},
     numbers=left,
-    numberstyle=\ttfamily\fontsize{5.6}{7}\selectfont\color{Muted},
+    numberstyle=\CodeNumberFont\color{Muted},
     stepnumber=1,
     numbersep=3pt,
     xleftmargin=3.5mm,
@@ -229,9 +241,27 @@
     abovecaptionskip=2pt,
     escapeinside={(*@}{@*)}
 }
+
+% 彩色版样式覆盖：代码正文/底色/行号换色，基本类型单独分色。
+% 基本类型从关键字类 1 移到类 2；其它标识符保持正文色。
+\ifdefined\TemplateMono
+\else
+    \lstset{
+        basicstyle=\CodeFont\color{CodeInk},
+        keywordstyle=[2]\color{Type}\bfseries,
+        directivestyle=\color{Directive}\bfseries,
+        numberstyle=\CodeNumberFont\color{LineNo},
+        backgroundcolor=\color{CodeBg},
+        deletekeywords={auto,bool,char,double,float,int,long,short,signed,unsigned,void,wchar_t},
+        classoffset=1,
+        morekeywords={auto,bool,char,double,float,int,long,short,signed,unsigned,void,wchar_t},
+        classoffset=0,
+    }
+\fi
+
 \renewcommand{\lstlistingname}{{PLACEHOLDER:LISTING}}
 
-% 底色向下多画 2 pt，填满字体撑高的行间空隙；盒子尺寸不变。
+% listings 局部调整：底色延展、跳过行断行、分段接续。
 \makeatletter
 \let\lst@bgblock\lst@frameBlock
 \def\lst@frameBlock#1#2#3#4{%
