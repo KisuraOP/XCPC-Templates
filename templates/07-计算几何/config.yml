@@ -1,10 +1,8 @@
-﻿contents:
-  - name: Geometry_Rabbit
-    directory: Geometry_Rabbit
-  - name: Geometry_Jiangly
-    directory: Geometry_Jiangly
+contents:
+  - name: 二维计算几何
+    directory: 二维计算几何
   - name: 三维计算几何
-    directory: 3D_Geometry
+    directory: 三维计算几何
   - name: 分数点类
     code: Point_Fraction.cpp
   - name: 三角剖分

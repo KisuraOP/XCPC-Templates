@@ -1,0 +1,51 @@
+contents:
+  - name: 点与向量
+    code: Point.cpp
+  - name: 直线与线段
+    code: Line.cpp
+  - name: 多边形
+    code: Polygon.cpp
+  - name: 点在多边形内
+    code: Point_In_Polygon.cpp
+  - name: 射线与求交
+    code: Ray.cpp
+  - name: 凸包
+    code: Hull.cpp
+  - name: 点在凸多边形内
+    code: Convex.cpp
+  - name: 凸多边形切线与极值点
+    code: Convex_Tangent.cpp
+  - name: 旋转卡壳（直径与宽度）
+    code: Rotating_Calipers.cpp
+  - name: 闵可夫斯基和
+    code: Minkowski.cpp
+  - name: 三角形面积极值
+    code: Triangle_Ext.cpp
+  - name: 最近点对
+    code: Closest_Pair.cpp
+  - name: 三角形严格相交
+    code: Triangle_Inter.cpp
+  - name: 线段在多边形内
+    code: Seg_In_Poly.cpp
+  - name: 半平面交
+    code: Halfplane.cpp
+  - name: 凸多边形交
+    code: Convex_Inter.cpp
+  - name: 线段相交扫描
+    code: Segment_Scan.cpp
+  - name: 多边形面积并
+    code: Polygon_Union.cpp
+  - name: 圆
+    code: Circle.cpp
+  - name: 圆的切线
+    code: Circle_Tangent.cpp
+  - name: 圆的反演
+    code: Circle_Inverse.cpp
+  - name: 最小圆覆盖
+    code: Min_Circle.cpp
+  - name: 圆与多边形面积交
+    code: Circle_Polygon.cpp
+  - name: 圆面积并
+    code: Circle_Union.cpp
+  - name: 矩形面积并
+    code: Rect_Union.cpp
