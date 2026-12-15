@@ -20,8 +20,8 @@
     code: Fread.cpp
   - name: int128重载
     code: int128.cpp
-  - name: Mini_Bigint
-    code: Mini_Bigint.cpp
+  - name: 高精度
+    directory: 高精度
   - name: Rand
     code: Rand.cpp
   - name: Unmap_Hash
