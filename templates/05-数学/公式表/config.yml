@@ -16,3 +16,6 @@ contents:
   - name: 群论
     code-pre: Group.tex
     columns: 2
+  - name: 博弈论
+    code-pre: Game.tex
+    columns: 2
