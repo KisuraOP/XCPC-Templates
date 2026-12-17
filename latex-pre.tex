@@ -6,7 +6,7 @@
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage{fontspec}
 \usepackage{geometry}
-\usepackage{xcolor, listings, multicol, fancyhdr, titlesec, tocloft, graphicx}
+\usepackage{xcolor, listings, multicol, fancyhdr, titlesec, tocloft, graphicx, trimclip}
 \usepackage{enumitem, etoolbox}
 \usepackage[
     colorlinks,
@@ -262,13 +262,14 @@
 \renewcommand{\lstlistingname}{{PLACEHOLDER:LISTING}}
 
 % listings 局部调整：底色延展、跳过行断行、分段接续。
+% 底色向下多画 6 pt，覆盖字体撑高的行间空隙，避免相邻行的底色之间露出白线。盒子尺寸不变。
 \makeatletter
 \let\lst@bgblock\lst@frameBlock
 \def\lst@frameBlock#1#2#3#4{%
     \ifx#1\lst@bkgcolor
         \begingroup
         \setbox\@tempboxa\hbox{%
-            \lst@bgblock{#1}{#2}{#3}{\dimexpr#4+2pt\relax}%
+            \lst@bgblock{#1}{#2}{#3}{\dimexpr#4+6pt\relax}%
         }%
         \dp\@tempboxa=#4\relax
         \box\@tempboxa
@@ -303,6 +304,31 @@
         \fi
     \fi
 }
+\makeatother
+
+% 正文中的文字盒和行号会略微越过正文盒左右边界和底部。
+% 在左右各留 10 pt、底部保留 5.7 pt 后裁剪正文，再把正文放回原位，既保留全部正文，又让底色在页脚前截止。
+% 裁剪后恢复正文盒尺寸，分页和文字位置保持不变。
+\makeatletter
+\newbox\@bodypaddedbox
+\newbox\@bodyclippedbox
+\newdimen\@bodyclippedht
+\newdimen\@bodyclippeddp
+\def\@bodyclip{%
+    \@bodyclippedht=\ht\@outputbox
+    \@bodyclippeddp=\dp\@outputbox
+    \setbox\@bodypaddedbox=\hbox{\kern10pt\box\@outputbox\kern10pt}%
+    \setbox\@bodyclippedbox=\hbox{%
+        \clipbox{0pt -5.7pt 0pt 0pt}{\box\@bodypaddedbox}%
+    }%
+    \ht\@bodyclippedbox=\@bodyclippedht
+    \dp\@bodyclippedbox=\@bodyclippeddp
+    \hbox to\z@{\kern-10pt\box\@bodyclippedbox\hss}%
+}
+\patchcmd{\@outputpage}
+    {\box\@outputbox}
+    {\@bodyclip}
+    {}{\errmessage{Cannot patch \string\@outputpage}}
 \makeatother
 
 % 目录与通栏正文
