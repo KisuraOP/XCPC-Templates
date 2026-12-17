@@ -22,3 +22,5 @@
   - name: Prufer序列
     code: Prufer_Code.cpp
     code-pre: Prufer_Code-pre.tex
+  - name: 最小树形图
+    code: Min_Arborescence.cpp

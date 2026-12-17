@@ -5,5 +5,3 @@ contents:
     directory: 三维计算几何
   - name: 分数点类
     code: Point_Fraction.cpp
-  - name: 三角剖分
-    code: Triangulation.cpp
