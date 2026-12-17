@@ -1,6 +1,8 @@
 /*
 半平面交（Halfplane.cpp）
-依赖 Point.cpp、Line.cpp。
+Halfplane.cpp
+├─ Point.cpp：P（-、<）、T、ang_cmp、cross、dis、dot、eps、len2、sgn
+└─ Line.cpp：L、dis、line_inter、side
 需 T = double。
 
 halfplane(l, lim = 1e9) 返回若干有向直线的左半平面交（限制在 [-lim, lim]^2 内），顶点按逆时针排列。

@@ -1,6 +1,7 @@
 /*
 多边形（Polygon.cpp）
-依赖 Point.cpp。
+Polygon.cpp
+└─ Point.cpp：P、T、cross、dis
 
 多边形用 vector<P> 表示，首尾不重复，方向不限。
 

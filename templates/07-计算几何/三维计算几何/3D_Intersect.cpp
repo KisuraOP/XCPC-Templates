@@ -1,6 +1,11 @@
 /*
 三维相交与交点（3D_Intersect.cpp）
-依赖 3D_Base.cpp、3D_Relation.cpp（其依赖 ../二维计算几何/Point.cpp）。
+3D_Intersect.cpp
+├─ 3D_Base.cpp：P3（+、-、*、/、<）、L3、Plane、is_zero、dot、cross、det、len2、len、dis、normal、far_pair
+│  └─ ../二维计算几何/Point.cpp：T、eps、sgn
+└─ 3D_Relation.cpp：on_seg、axis、proj_ori、in_tri
+   └─ 3D_Base.cpp
+      └─ ../二维计算几何/Point.cpp：T、eps、sgn
 需 T = double。
 
 line_inter(u, v) 返回两直线交点，要求共面不平行。

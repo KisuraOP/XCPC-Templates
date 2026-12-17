@@ -1,6 +1,7 @@
 /*
 三角剖分（Triangulation_NLogN.cpp）
-依赖 Point.cpp。
+Triangulation_NLogN.cpp
+└─ Point.cpp：P（<）
 仅支持整数坐标。
 
 p[0..n-1] 为逆时针简单多边形，n >= 3，边界无三连续共线，允许非连续共线。

@@ -1,6 +1,8 @@
 /*
 多边形面积并（Polygon_Union.cpp）
-依赖 Point.cpp、Line.cpp。
+Polygon_Union.cpp
+├─ Point.cpp：P（+、-、/）、T、cross、dis、dot、eps、len、sgn
+└─ Line.cpp：L、dis、line_inter、side
 需 T = double。
 
 area_union(pg) 返回 ans，ans[i] 为至少被 i+1 个多边形覆盖的面积。

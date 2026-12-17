@@ -1,6 +1,7 @@
 /*
 直线与线段（Line.cpp）
-依赖 Point.cpp。
+Line.cpp
+└─ Point.cpp：P（+、-、*、<）、T、cross、dot、eps、len、sgn
 
 L l(p, q) 表示过 p、q 的有向直线，p -> q 左侧为正向半平面。
 S s(p, q) 表示线段 pq。

@@ -1,6 +1,9 @@
 /*
 圆面积并（Circle_Union.cpp）
-依赖 Circle.cpp（其依赖 Point.cpp、Line.cpp）。
+Circle_Union.cpp
+└─ Circle.cpp：C
+   ├─ Point.cpp：P（+、-、*、/）、eps、cross、dis、pi
+   └─ Line.cpp
 需 T = double。
 
 area_union(vector<C> c) 返回 ans，ans[i] 为至少被 i+1 个圆覆盖的面积。

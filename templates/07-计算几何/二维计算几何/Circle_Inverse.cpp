@@ -1,6 +1,9 @@
 /*
 圆的反演（Circle_Inverse.cpp）
-依赖 Circle.cpp（其依赖 Point.cpp、Line.cpp）。
+Circle_Inverse.cpp
+└─ Circle.cpp：C
+   ├─ Point.cpp：P（+、-、*、/）、T、eps、len、dis
+   └─ Line.cpp：L、proj、dis
 需 T = double。
 
 pair<C, L> inverse(C c, L l) 返回直线 l 关于圆 c 的反演。

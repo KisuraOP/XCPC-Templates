@@ -1,6 +1,8 @@
 /*
 点在多边形内（Point_In_Polygon.cpp）
-依赖 Point.cpp、Line.cpp。
+Point_In_Polygon.cpp
+├─ Point.cpp：P、sgn
+└─ Line.cpp：L、S、on_seg、side
 
 简单多边形 p 用 vector<P> 表示，首尾不重复，方向不限。
 

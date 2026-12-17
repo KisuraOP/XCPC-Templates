@@ -1,6 +1,7 @@
 /*
 三维基础与向量（3D_Base.cpp）
-依赖 ../二维计算几何/Point.cpp。
+3D_Base.cpp
+└─ ../二维计算几何/Point.cpp：T、eps、sgn
 需 T = double。
 
 P3 a(x, y, z) 表示点或向量。

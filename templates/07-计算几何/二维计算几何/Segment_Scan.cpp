@@ -1,6 +1,8 @@
 /*
 线段相交扫描（Segment_Scan.cpp）
-依赖 Point.cpp、Line.cpp。
+Segment_Scan.cpp
+├─ Point.cpp：P、T、sgn
+└─ Line.cpp：S、seg_inter
 需 T = double。
 
 segs_inter(seg) 返回线段集合中是否存在两条相交的线段。

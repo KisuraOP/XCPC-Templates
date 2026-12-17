@@ -1,6 +1,7 @@
 /*
 旋转卡壳（Rotating_Calipers.cpp）
-依赖 Point.cpp。
+Rotating_Calipers.cpp
+└─ Point.cpp：P（-、<）、T、cross、dis2、len、len2、sgn
 
 diameter(p) 返回 p 的直径平方。
 width(p) 返回 p 的最小宽度。

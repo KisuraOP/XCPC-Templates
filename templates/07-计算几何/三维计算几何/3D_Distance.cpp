@@ -1,6 +1,8 @@
 /*
 三维距离与夹角（3D_Distance.cpp）
-依赖 3D_Base.cpp（其依赖 ../二维计算几何/Point.cpp）。
+3D_Distance.cpp
+└─ 3D_Base.cpp：P3（-）、L3、Plane、is_zero、dot、cross、len、dis、cross_len、normal、far_pair
+   └─ ../二维计算几何/Point.cpp：T、eps、sgn
 需 T = double。
 
 dis(p, l) 点到直线距离。

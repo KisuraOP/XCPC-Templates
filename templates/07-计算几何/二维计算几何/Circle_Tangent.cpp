@@ -1,6 +1,9 @@
 /*
 圆的切线（Circle_Tangent.cpp）
-依赖 Circle.cpp（其依赖 Point.cpp、Line.cpp）。
+Circle_Tangent.cpp
+└─ Circle.cpp：C（in、rel）
+   ├─ Point.cpp：P（+、-、*、/）、T、eps、len、dis
+   └─ Line.cpp：L
 需 T = double。
 
 tangent(C c, P p) 返回过点 p 作圆 c 的切线。

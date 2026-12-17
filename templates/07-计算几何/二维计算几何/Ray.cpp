@@ -1,6 +1,8 @@
 /*
 射线与求交（Ray.cpp）
-依赖 Point.cpp、Line.cpp。
+Ray.cpp
+├─ Point.cpp：P（-）、T、cross、dis、dot、eps、len、sgn
+└─ Line.cpp：L、S、dis、line_inter、on_line、on_seg
 需 T = double。
 
 Ray r(a, b) 表示从 a 出发、经过 b 的射线。

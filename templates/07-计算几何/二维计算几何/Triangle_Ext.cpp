@@ -1,6 +1,7 @@
 /*
 三角形面积极值（Triangle_Ext.cpp）
-依赖 Point.cpp。
+Triangle_Ext.cpp
+└─ Point.cpp：P（-、==、<）、T、cross、half、sgn
 
 minmax_triangle(p) 返回 {最小面积两倍, 最大面积两倍}。
 复杂度 O(n^2 log n)。

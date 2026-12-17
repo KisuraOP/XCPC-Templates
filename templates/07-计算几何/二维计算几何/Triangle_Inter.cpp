@@ -1,6 +1,7 @@
 /*
 三角形严格相交（Triangle_Inter.cpp）
-依赖 Point.cpp、Line.cpp。
+Triangle_Inter.cpp
+└─ Point.cpp：P（-）、cross、sgn
 
 tri_cross(a, b) 返回两三角形是否严格相交。
 

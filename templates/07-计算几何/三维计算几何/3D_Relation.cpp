@@ -1,6 +1,8 @@
 /*
 三维位置关系（3D_Relation.cpp）
-依赖 3D_Base.cpp（其依赖 ../二维计算几何/Point.cpp）。
+3D_Relation.cpp
+└─ 3D_Base.cpp：P3（-）、L3、Plane、is_zero、cross、det、dot、len、dis、normal、far_pair
+   └─ ../二维计算几何/Point.cpp：T、eps、sgn
 需 T = double。
 
 collinear(a, b, c) 返回三点是否共线。

@@ -1,6 +1,8 @@
 /*
 圆（Circle.cpp）
-依赖 Point.cpp、Line.cpp。
+Circle.cpp
+├─ Point.cpp：P（+、-、*、/）、T、eps、pi、dis、len
+└─ Line.cpp：L、dis、proj
 需 T = double。
 
 area() / perim() 返回面积和周长。

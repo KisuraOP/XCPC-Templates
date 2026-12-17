@@ -1,6 +1,9 @@
 /*
 线段在多边形内（Seg_In_Poly.cpp）
-依赖 Point_In_Polygon.cpp（其依赖 Point.cpp、Line.cpp）。
+Seg_In_Poly.cpp
+└─ Point_In_Polygon.cpp：in_poly
+   ├─ Point.cpp：P（-）、T、eps、sgn、cross、len、dis
+   └─ Line.cpp：S、dis、on_seg、on_seg_strict、seg_inter
 
 seg_in_poly(s, p) 返回整条线段 s 是否都在简单多边形 p 内，含边界。
 

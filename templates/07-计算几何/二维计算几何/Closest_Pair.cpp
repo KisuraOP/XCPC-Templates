@@ -1,6 +1,7 @@
 /*
 最近点对（Closest_Pair.cpp）
-依赖 Point.cpp。
+Closest_Pair.cpp
+└─ Point.cpp：P（<）、T、dis2、sgn
 
 closest_pair(p) 返回最近点对距离平方。
 复杂度 O(n log n)。

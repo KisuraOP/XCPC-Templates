@@ -1,6 +1,8 @@
 /*
 点在凸多边形内（Convex.cpp）
-依赖 Point.cpp、Line.cpp。
+Convex.cpp
+├─ Point.cpp：P（-）、dis、dot、eps、sgn、toleft
+└─ Line.cpp：S、dis、on_seg
 
 in_convex(p, a) 返回 -1 边界，0 外，1 内。
 要求 p 为逆时针凸多边形，且没有重复点。

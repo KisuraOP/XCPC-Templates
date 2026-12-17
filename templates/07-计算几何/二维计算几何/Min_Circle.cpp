@@ -1,6 +1,9 @@
 /*
 最小圆覆盖（Min_Circle.cpp）
-依赖 Circle.cpp（其依赖 Point.cpp、Line.cpp）。
+Min_Circle.cpp
+└─ Circle.cpp：C（in）
+   ├─ Point.cpp：P（+、-、/）、cross、len2、dis
+   └─ Line.cpp
 需 T = double。
 
 min_circle(vector<P> p) 返回覆盖点集 p 的最小圆。

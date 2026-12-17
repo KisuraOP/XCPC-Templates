@@ -1,5 +1,6 @@
 /*
-依赖 ../08-杂项/分数类/Fraction.cpp。
+Point_Fraction.cpp
+└─ ../08-杂项/分数类/Fraction.cpp：F（+、-、*、<、==）
 
 P a(F(1, 2), F(1, 3));
 支持加减、数乘和 ==，< 按 (x, y) 字典序比较。

@@ -1,6 +1,8 @@
 /*
 凸多边形切线与极值点（Convex_Tangent.cpp）
-依赖 Point.cpp、Line.cpp。
+Convex_Tangent.cpp
+├─ Point.cpp：P（-）、T、cross、dot、sgn
+└─ Line.cpp：L
 
 extreme(p, v) 返回使 dot(p[i], v) 最大的顶点下标。
 tangent(p, a) 返回过点 a 的两条切线 {右切点, 左切点}。

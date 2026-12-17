@@ -1,6 +1,9 @@
 /*
 圆与简单多边形的交（Circle_Polygon.cpp）
-依赖 Circle.cpp（其依赖 Point.cpp、Line.cpp）。
+Circle_Polygon.cpp
+└─ Circle.cpp：C（in、inter）
+   ├─ Point.cpp：P（-）、eps、sgn、ang、cross、dis
+   └─ Line.cpp：L、S
 需 T = double。
 
 area_inter(C c, vector<P> p) 返回圆 c 与简单多边形 p 的公共面积。

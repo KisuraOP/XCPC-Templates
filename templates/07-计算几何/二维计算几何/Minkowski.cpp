@@ -1,6 +1,7 @@
 /*
 闵可夫斯基和（Minkowski.cpp）
-依赖 Point.cpp。
+Minkowski.cpp
+└─ Point.cpp：P（+、-、==、!=）、T、ang_cmp、cross、half、sgn
 
 minkowski(a, b) 返回 a 与 b 的闵可夫斯基和，顶点按逆时针排列，从 y 最小、再 x 最小的点开始。
 要求 a、b 为逆时针凸多边形。
