@@ -3,19 +3,19 @@
 依赖 Point.cpp。
 仅支持整数坐标。
 
-p[1..n] 为逆时针简单多边形，n >= 3，边界无三连续共线，允许非连续共线。
+p[0..n-1] 为逆时针简单多边形，n >= 3，边界无三连续共线，允许非连续共线。
 vector<array<int, 3>> ans = triangulate(p);
-返回 n - 2 个三角形，顶点编号按逆时针排列。
+返回 n - 2 个三角形，顶点编号为 0..n-1，按逆时针排列。
 时间复杂度 O(n^2)。
 */
 vector<array<int, 3>> triangulate(vector<P> p) {
-	int n = p.size() - 1;
+	int n = p.size();
 	vector<array<int, 3>> ans;
-	vector<int> L(n + 1), R(n + 1), q;
-	vector<char> ok(n + 1, 1);
-	for (int i = 1; i <= n; i++) {
-		L[i] = i == 1 ? n : i - 1;
-		R[i] = i == n ? 1 : i + 1;
+	vector<int> L(n), R(n), q;
+	vector<char> ok(n, 1);
+	for (int i = 0; i < n; i++) {
+		L[i] = (i + n - 1) % n;
+		R[i] = (i + 1) % n;
 	}
 	auto in = [&](int a, int b, int c, int w) {
 		return cross(p[b] - p[a], p[w] - p[a]) >= 0
@@ -34,7 +34,7 @@ vector<array<int, 3>> triangulate(vector<P> p) {
 		}
 		return true;
 	};
-	for (int i = 1; i <= n; i++) {
+	for (int i = 0; i < n; i++) {
 		if (ear(i)) {
 			q.push_back(i);
 		}
@@ -61,7 +61,7 @@ vector<array<int, 3>> triangulate(vector<P> p) {
 			}
 		}
 	}
-	int i = 1;
+	int i = 0;
 	while (!ok[i]) {
 		i++;
 	}

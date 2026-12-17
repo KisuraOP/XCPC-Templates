@@ -3,30 +3,30 @@
 依赖 Point.cpp。
 仅支持整数坐标。
 
-p[1..n] 为逆时针简单多边形，n >= 3，边界无三连续共线，允许非连续共线。
+p[0..n-1] 为逆时针简单多边形，n >= 3，边界无三连续共线，允许非连续共线。
 vector<array<int, 3>> ans = triangulate(p);
-返回 n - 2 个三角形，顶点编号按逆时针排列。
+返回 n - 2 个三角形，顶点编号为 0..n-1，按逆时针排列。
 时间复杂度 O(n log n)。
 */
 using i128 = __int128;
 vector<array<int, 3>> triangulate(vector<P> p) {
-	int n = p.size() - 1, qv = 0;
-	auto it = minmax_element(p.begin() + 1, p.end());
+	int n = p.size(), qv = 0;
+	auto it = minmax_element(p.begin(), p.end());
 	i128 M = it.second->x - it.first->x + 1;
-	vector<i128> Y(n + 1);
-	for (int i = 1; i <= n; i++) {
+	vector<i128> Y(n);
+	for (int i = 0; i < n; i++) {
 		Y[i] = p[i].y * M + p[i].x;
 	}
 	auto crs = [&](int a, int b, int c) -> i128 {
 		return (i128)(p[b].x - p[a].x) * (p[c].y - p[a].y) - (i128)(p[b].y - p[a].y) * (p[c].x - p[a].x);
 	};
-	vector<int> lo(n + 1), hi(n + 1);
-	for (int e = 1; e <= n; e++) {
-		lo[e] = Y[e] < Y[e % n + 1] ? e : e % n + 1;
-		hi[e] = Y[e] > Y[e % n + 1] ? e : e % n + 1;
+	vector<int> lo(n), hi(n);
+	for (int e = 0; e < n; e++) {
+		lo[e] = Y[e] < Y[(e + 1) % n] ? e : (e + 1) % n;
+		hi[e] = Y[e] > Y[(e + 1) % n] ? e : (e + 1) % n;
 	}
 	auto ty = [&](int v) {
-		int a = (v + n - 2) % n + 1, b = v % n + 1;
+		int a = (v + n - 1) % n, b = (v + 1) % n;
 		if ((Y[a] > Y[v]) != (Y[b] > Y[v])) {
 			return Y[a] > Y[v] ? 4 : 5;
 		}
@@ -36,9 +36,9 @@ vector<array<int, 3>> triangulate(vector<P> p) {
 		return Y[a] > Y[b];
 	};
 	vector<int> o(n);
-	iota(o.begin(), o.end(), 1);
+	iota(o.begin(), o.end(), 0);
 	sort(o.begin(), o.end(), cmpy);
-	vector<int> h(n + 1);
+	vector<int> h(n);
 	vector<array<int, 2>> d;
 	auto cmp = [&](int a, int b) {
 		if (a < 0 || b < 0) {
@@ -59,7 +59,7 @@ vector<array<int, 3>> triangulate(vector<P> p) {
 	};
 	set<int, decltype(cmp)> s(cmp);
 	for (auto v : o) {
-		int e1 = (v + n - 2) % n + 1, e2 = v, t = ty(v);
+		int e1 = (v + n - 1) % n, e2 = v, t = ty(v);
 		if (t <= 1) {
 			if (t == 1) {
 				qv = v;
@@ -98,14 +98,14 @@ vector<array<int, 3>> triangulate(vector<P> p) {
 		}
 	}
 	vector<array<int, 2>> e;
-	for (int i = 1; i <= n; i++) {
-		e.push_back({i, i % n + 1});
+	for (int i = 0; i < n; i++) {
+		e.push_back({i, (i + 1) % n});
 	}
 	e.insert(e.end(), d.begin(), d.end());
 	sort(e.begin(), e.end());
 	e.erase(unique(e.begin(), e.end()), e.end());
 	int E = e.size();
-	vector<vector<int>> g(n + 1);
+	vector<vector<int>> g(n);
 	vector<int> to(2 * E), nx(2 * E);
 	for (int i = 0; i < E; i++) {
 		g[e[i][0]].push_back(2 * i);
@@ -113,7 +113,7 @@ vector<array<int, 3>> triangulate(vector<P> p) {
 		to[2 * i] = e[i][1];
 		to[2 * i + 1] = e[i][0];
 	}
-	for (int u = 1; u <= n; u++) {
+	for (int u = 0; u < n; u++) {
 		sort(g[u].begin(), g[u].end(), [&](int x, int y) {
 			return (to[x] - u + n) % n < (to[y] - u + n) % n;
 		});
@@ -123,8 +123,7 @@ vector<array<int, 3>> triangulate(vector<P> p) {
 		}
 	}
 	vector<char> vs(2 * E);
-	int k0 = lower_bound(e.begin(), e.end(), array<int, 2>{1, 2}) - e.begin();
-	for (int x = 2 * k0 + 1; !vs[x]; x = nx[x]) {
+	for (int x = 1; !vs[x]; x = nx[x]) {
 		vs[x] = 1;
 	}
 	vector<array<int, 3>> ans;
