@@ -7,9 +7,6 @@ t.add(a, m);
 int ans = t.calc();
 返回答案。
 */
-int Lcm(int x, int y) {
-	return x / __gcd(x, y) * y;
-}
 int exgcd(int a, int b, int &x, int &y) {
 	if (!b) {
 		x = 1;
@@ -26,39 +23,20 @@ int inv(int x, int m) {
 }
 
 struct CRT {
-	int n = -1;
-	int A = 0, M = 0;
-	vector<int> a, m;
-
-	bool merge(int x, int y) {
-		M = Lcm(m[x], m[y]);
-		int d = __gcd(m[x], m[y]);
-		int t1, t2;
-		if ((a[y] - a[x]) % d) {
+	int A = 0, M = 1;
+	void add(int a, int m) {
+		if (A == inf) {
+			return;
+		}
+		int d = __gcd(M, m);
+		if ((a - A) % d) {
 			A = inf;
-			return false;
+			return;
 		}
-		A = ((a[y] - a[x]) % m[y] + m[y]) % m[y] / d;
-		A = (A * inv(m[x] / d, m[y] / d) % m[y] + m[y]) % m[y];
-		A = (A * m[x] + a[x]);
-		A = (A % M + M) % M;
-		a[y] = A;
-		m[y] = M;
-		return true;
-	}
-	void add(int x, int P) {
-		n++;
-		a.push_back(x);
-		m.push_back(P);
-		if (n == 0) {
-			A = x % P;
-			if (A < 0) {
-				A += P;
-			}
-		}
-		if (n > 0 && A != inf) {
-			merge(n - 1, n);
-		}
+		m /= d;
+		int t = (a - A) / d % m * inv(M / d, m) % m;
+		A += (t + m) % m * M;
+		M *= m;
 	}
 	int calc() {
 		return A;

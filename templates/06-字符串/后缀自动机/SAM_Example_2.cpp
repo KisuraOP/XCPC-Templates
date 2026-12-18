@@ -7,21 +7,12 @@ int getLCS(string s, string t) {
 	int len = 0, res = 0;
 	for (int i = 0, p = 1; i < t.size(); i++) {
 		int c = t[i] - 'a';
-		if (G.next(p, c)) {
-			len++;
-			p = G.next(p, c);
-		} else {
-			while (p && G.next(p, c) == 0) {
-				p = G.link(p);
-			}
-			if (p) {
-				len = G.len(p) + 1;
-				p = G.next(p, c);
-			} else {
-				len = 0;
-				p = 1;
-			}
+		while (p && !G.next(p, c)) {
+			p = G.link(p);
+			len = G.len(p);
 		}
+		p = G.next(p, c);
+		len++;
 		res = max(res, len);
 	}
 	return res;

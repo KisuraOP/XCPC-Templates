@@ -16,10 +16,7 @@ int diam(PseudoTree &g) {
 		int k = g.cir[c].size() - 1, s = 0;
 		deque<array<int, 2>> q;
 		for (int i = 1; i <= 2 * k; i++) {
-			int x = g.cir[c][(i - 1) % k + 1];
-			if (i > 1) {
-				s += g.e[g.ce[c][(i - 2) % k + 1]][2];
-			}
+			int j = (i - 1) % k + 1, x = g.cir[c][j];
 			while (!q.empty() && i - q.front()[0] >= k) {
 				q.pop_front();
 			}
@@ -30,6 +27,7 @@ int diam(PseudoTree &g) {
 				q.pop_back();
 			}
 			q.push_back({i, mx[x] - s});
+			s += g.e[g.ce[c][j]][2];
 		}
 	}
 	return accumulate(ans.begin(), ans.end(), 0LL);

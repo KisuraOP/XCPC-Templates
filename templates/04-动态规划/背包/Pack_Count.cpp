@@ -29,15 +29,8 @@ void delall(vector<int> &f, int w) {
 	}
 }
 void count(vector<int> &f, int w, int c) {
-	auto g = f;
-	for (int r = 0; r < w && r < f.size(); r++) {
-		int s = 0;
-		for (int j = r; j < f.size(); j += w) {
-			s = (s + g[j]) % mod;
-			if ((j - r) / w > c) {
-				s = (s - g[j - (c + 1) * w] + mod) % mod;
-			}
-			f[j] = s;
-		}
+	addall(f, w);
+	if (c < (f.size() - 1) / w) {
+		delall(f, (c + 1) * w);
 	}
 }

@@ -243,9 +243,10 @@ vector<int> poly_exp(vector<int> a, int n) {
 
 // 计算 A(x)^k mod x^n
 vector<int> poly_pow(vector<int> a, int k, int n) {
-	shrink(a);
-	if (a.empty() || (a.size() == 1 && a[0] == 0)) {
-		return vector<int>(n, 0);
+	if (!k) {
+		vector<int> res{1};
+		res.resize(n);
+		return res;
 	}
 	int d = -1;
 	for(int i = 0; i < a.size(); i++) {

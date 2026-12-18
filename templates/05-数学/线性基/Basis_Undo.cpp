@@ -37,9 +37,7 @@ struct Node {
 	int getans() {
 		int res = 0;
 		for (int i = n; i >= 0; i--) {
-			if ((res ^ p[i]) > res) {
-				res ^= p[i];
-			}
+			res = max(res, res ^ p[i]);
 		}
 		return res;
 	}

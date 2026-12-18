@@ -167,18 +167,14 @@ struct KDT {
 		}
 	}
 	void add_all(Pt& A, Pt& B, const Tag& v) { // 区域改
-		for (int i = 0; i < 35; i++) {
-			if (rt[i]) {
-				add(rt[i], A, B, v);
-			}
+		for (auto u : rt) {
+			add(u, A, B, v);
 		}
 	}
 	Info ask_all(Pt& A, Pt& B) { // 区域查
 		Info res;
-		for (int i = 0; i < 35; i++) {
-			if (rt[i]) {
-				res = res + ask(rt[i], A, B);
-			}
+		for (auto u : rt) {
+			res = res + ask(u, A, B);
 		}
 		return res;
 	}

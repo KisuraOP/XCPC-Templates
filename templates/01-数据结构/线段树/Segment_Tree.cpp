@@ -9,11 +9,7 @@ struct Info {
 int ta[N << 2], tc[N << 2];
 
 Info operator+(const Info &a, const Info &b) {
-	Info c;
-	c.sum = a.sum + b.sum;
-	c.mx = max(a.mx, b.mx);
-	c.mn = min(a.mn, b.mn);
-	return c;
+	return {a.sum + b.sum, max(a.mx, b.mx), min(a.mn, b.mn)};
 };
 
 #define ls (p << 1)

@@ -12,7 +12,7 @@ seg.PtoS(x, l, r, w);
 seg.StoP(l, r, x, w);
 连一条线段 [l, r] 向点 x 的单向边。
 
-线段向线段连边：需要在初始化时预留额外空间，每次建一个虚点，线段向虚点连边再连向另一条线段即可。
+线段向线段连边：每次建一个虚点，线段向虚点连边再连向另一条线段即可。
 */
 
 struct SegEdge {
@@ -27,17 +27,13 @@ struct SegEdge {
 		adj.resize(all + 1);
 		id.resize(n + 1);
 		build(1, 1, n);
-		init(n);
-	}
-	void init(int n) {
-		for (int i = 1; i <= n; i++) {
-			adj[id[i]].push_back({id[i] + K, 0});
-			adj[id[i] + K].push_back({id[i], 0});
-		}
 	}
 	void build(int p, int l, int r) {
 		if (l == r) {
-			return id[l] = p, void();
+			id[l] = p;
+			adj[p].push_back({p + K, 0});
+			adj[p + K].push_back({p, 0});
+			return;
 		}
 		adj[p].push_back({p << 1, 0});
 		adj[p].push_back({p << 1 | 1, 0});

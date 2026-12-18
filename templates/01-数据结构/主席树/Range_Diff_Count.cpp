@@ -5,16 +5,6 @@ struct Node {
 } t[N];
 
 int tot = 0;
-int build(int l, int r) {
-	int p = ++tot;
-	if (l == r) {
-		return p;
-	}
-	int mid = l + r >> 1;
-	t[p].l = build(l, mid);
-	t[p].r = build(mid + 1, r);
-	return p;
-}
 int insert(int p, int i, int l, int r, int x) {
 	int q = ++tot;
 	t[q] = t[p];
@@ -49,7 +39,6 @@ void solve() {
 	}
 
 	vector<int> rt(n + 1);
-	rt[0] = build(1, n);
 	vector<int> lst(1e6 + 1);
 	for (int i = 1; i <= n; i++) {
 		if (lst[a[i]] == 0) {

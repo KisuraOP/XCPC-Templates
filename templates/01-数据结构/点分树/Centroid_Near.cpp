@@ -23,7 +23,7 @@ struct CNear : CTree {
 			if (on[x]) {
 				s[p].insert(d);
 			} else {
-				s[p].erase(s[p].find(d));
+				s[p].extract(d);
 			}
 		});
 	}

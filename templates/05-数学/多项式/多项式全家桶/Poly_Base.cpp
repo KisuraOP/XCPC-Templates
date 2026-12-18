@@ -39,12 +39,8 @@ vector<int> poly_deriv(vector<int> a) {
 	shrink(a);
 	return a;
 }
-vector<int> invt;
+vector<int> invt{0, 1};
 void pre_inv(int n) {
-	if (invt.empty()) {
-		invt.resize(2);
-		invt[1] = 1;
-	}
 	int sz = invt.size();
 	if (n <= sz) {
 		return;

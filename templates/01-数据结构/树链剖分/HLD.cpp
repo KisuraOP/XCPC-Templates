@@ -27,15 +27,13 @@ struct HLD {
 		dep[x] = dep[f] + 1;
 		fa[x] = f;
 		sz[x] = 1;
-		int mx = 0;
 		for (auto y : adj[x]) {
 			if (y == f) {
 				continue;
 			}
 			dfs1(y, x);
 			sz[x] += sz[y];
-			if (sz[y] > mx) {
-				mx = sz[y];
+			if (sz[y] > sz[son[x]]) {
 				son[x] = y;
 			}
 		}

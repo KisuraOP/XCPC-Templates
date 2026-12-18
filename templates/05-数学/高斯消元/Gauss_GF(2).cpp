@@ -47,28 +47,15 @@ Node gauss(vector<vector<int>> &ori, int m) {
 		}
 		r++;
 	}
-	for (int i = 0; i < n; i++) {
-		bool all0 = true;
-		for (int j = 0; j < m; j++) {
-			if (a[i][j]) {
-				all0 = false;
-				break;
-			}
-		}
-		if (all0 && a[i][m]) {
+	for (int i = r; i < n; i++) {
+		if (a[i][m]) {
 			return {r, m - r, false, {}};
 		}
 	}
-	vector<int> x(m, 0);
-	for (int c = m - 1; c >= 0; c--) {
+	vector<int> x(m);
+	for (int c = 0; c < m; c++) {
 		if (wh[c] != -1) {
-			int v = a[wh[c]][m];
-			for (int j = c + 1; j < m; j++) {
-				if (a[wh[c]][j]) {
-					v ^= x[j];
-				}
-			}
-			x[c] = v;
+			x[c] = a[wh[c]][m];
 		}
 	}
 	return {r, m - r, true, x};

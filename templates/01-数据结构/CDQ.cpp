@@ -19,13 +19,7 @@ struct Fenwick {
 struct Node {
 	int a, b, c, id;
 	bool friend operator < (const Node &x, const Node &y) {
-		if (x.a != y.a) {
-			return x.a < y.a;
-		}
-		if (x.b != y.b) {
-			return x.b < y.b;
-		}
-		return x.c < y.c;
+		return tie(x.a, x.b, x.c) < tie(y.a, y.b, y.c);
 	}
 };
 

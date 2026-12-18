@@ -61,7 +61,7 @@ struct DSU {
 		int ru = find(u), rv = find(v);
 		int gu = g[u], gv = g[v], bu = b[u], bv = b[v];
 		int t = add(sub(w, bu, mod), mul(k, bv, mod), mod);
-		if (ru == rv) {
+		if (ru == rv || k == 0) {
 			int d = sub(gu, mul(k, gv, mod), mod);
 			if (d == 0) {
 				return t == 0;
@@ -74,40 +74,22 @@ struct DSU {
 			val[ru] = need;
 			return true;
 		}
-		if (k == 0) {
-			int need = mul(t, inv(gu, mod), mod);
-			if (fix[ru]) {
-				return val[ru] == need;
-			}
-			fix[ru] = 1;
-			val[ru] = need;
-			return true;
+		int h = mul(k, gv, mod);
+		if (fix[ru] != fix[rv] ? fix[ru] : siz[ru] > siz[rv]) {
+			swap(ru, rv);
+			swap(gu, h);
+			t = sub(0, t, mod);
 		}
-		if (fix[ru] != fix[rv] ? fix[rv] : siz[ru] <= siz[rv]) {
-			int ig = inv(gu, mod);
-			int x = mul(mul(k, gv, mod), ig, mod);
-			int y = mul(t, ig, mod);
-			if (fix[ru] && fix[rv] && val[ru] != add(mul(x, val[rv], mod), y, mod)) {
-				return false;
-			}
-			f[ru] = rv;
-			g[ru] = x;
-			b[ru] = y;
-			siz[rv] += siz[ru];
-			fix[ru] = 0;
-		} else {
-			int ik = inv(mul(k, gv, mod), mod);
-			int x = mul(gu, ik, mod);
-			int y = sub(0, mul(t, ik, mod), mod);
-			if (fix[ru] && fix[rv] && val[rv] != add(mul(x, val[ru], mod), y, mod)) {
-				return false;
-			}
-			f[rv] = ru;
-			g[rv] = x;
-			b[rv] = y;
-			siz[ru] += siz[rv];
-			fix[rv] = 0;
+		int ig = inv(gu, mod);
+		int x = mul(h, ig, mod), y = mul(t, ig, mod);
+		if (fix[ru] && fix[rv] && val[ru] != add(mul(x, val[rv], mod), y, mod)) {
+			return false;
 		}
+		f[ru] = rv;
+		g[ru] = x;
+		b[ru] = y;
+		siz[rv] += siz[ru];
+		fix[ru] = 0;
 		return true;
 	}
 };

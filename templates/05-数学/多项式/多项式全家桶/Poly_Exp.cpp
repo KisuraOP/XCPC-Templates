@@ -15,16 +15,10 @@ vector<int> poly_exp(vector<int> a, int n) {
 		auto lb = poly_log(b, k);
 		vector<int> c(a.begin(), a.begin() + min((int)a.size(), k));
 		c.resize(k, 0);
-		for (int i = 0; i < k; ++i) {
-			c[i] -= lb[i];
-			if (c[i] < 0) {
-				c[i] += mod;
-			}
+		for (int i = 1; i < k; i++) {
+			c[i] = (c[i] - lb[i] + mod) % mod;
 		}
-		c[0] += 1;
-		if (c[0] >= mod) {
-			c[0] -= mod;
-		}
+		c[0] = 1;
 		b = b * c;
 		b.resize(k);
 	}

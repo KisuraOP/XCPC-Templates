@@ -3,36 +3,32 @@
 
 // 计算 A(x)^k mod x^n
 vector<int> poly_pow(vector<int> a, int k, int n) {
-	shrink(a);
-	if (a.empty() || a.size() == 1 && a[0] == 0) {
-		return vector<int>(n, 0);
+	if (!k) {
+		vector<int> res{1};
+		res.resize(n);
+		return res;
 	}
-	int d = -1;
-	for(int i = 0; i < a.size(); i++) {
-		if (a[i] != 0) {
-			d = i;
-			break;
-		}
+	int m = a.size(), d = 0;
+	while (d < m && !a[d]) {
+		d++;
 	}
-	if (d == -1 || d * k >= n) {
-		return vector<int>(n, 0);
+	if (d == m || d * k >= n) {
+		return vector<int>(n);
 	}
-	int c = a[d];
-	int c_inv = qpow(c, mod - 2);
-	vector<int> ap(a.size() - d);
-	for(int i = 0; i < ap.size(); i++) {
-		ap[i] = a[i + d] * c_inv % mod;
+	a.erase(a.begin(), a.begin() + d);
+	int c = a[0], inv = qpow(c, mod - 2);
+	for (auto &x : a) {
+		x = x * inv % mod;
 	}
-	ap = poly_log(ap, n);
-	for(auto &x : ap) {
+	a = poly_log(a, n);
+	for (auto &x : a) {
 		x = x * k % mod;
 	}
-	ap = poly_exp(ap, n);
+	a = poly_exp(a, n - d * k);
 	int ck = qpow(c, k);
-	vector<int> res(n, 0);
-	for(int i = 0; i + d * k < n && i < ap.size(); i++) {
-		res[i + d * k] = ap[i] * ck % mod;
+	for (auto &x : a) {
+		x = x * ck % mod;
 	}
-	return res;
+	a.insert(a.begin(), d * k, 0);
+	return a;
 }
-

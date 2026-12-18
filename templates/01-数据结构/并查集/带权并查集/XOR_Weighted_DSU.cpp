@@ -19,21 +19,19 @@ struct DSU {
 		return find(x) == find(y);
 	}
 	bool merge(int x, int y, int w) {
-		if (same(x, y)) {
+		int a = find(x), b = find(y);
+		if (a == b) {
 			if ((g[x] ^ g[y]) != w) {
 				ok = 0;
 			}
 			return false;
 		}
-		int xx = x, yy = y;
-		x = find(x);
-		y = find(y);
-		if (siz[x] < siz[y]) {
-			swap(x, y);
+		if (siz[a] < siz[b]) {
+			swap(a, b);
 		}
-		siz[x] += siz[y];
-		f[y] = x;
-		g[y] = (g[xx] ^ g[yy] ^ w);
+		siz[a] += siz[b];
+		f[b] = a;
+		g[b] = g[x] ^ g[y] ^ w;
 		cnt--;
 		return true;
 	}

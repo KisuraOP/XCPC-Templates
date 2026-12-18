@@ -58,8 +58,7 @@ struct Centroid {
 	template<class F>
 	void walk(int x, int p, int d, F &&f) {
 		f(x, d);
-		for (int i = adj[x].size() - 1; i >= 0; i--) {
-			auto [y, w] = adj[x][i];
+		for (auto [y, w] : adj[x]) {
 			if (y != p && !del[y]) {
 				walk(y, x, d + w, f);
 			}

@@ -40,12 +40,8 @@ vector<int> sub(vector<int> a, const vector<int> &b) {
 	int t = 0;
 	for (int i = 0; i < a.size(); i++) {
 		a[i] -= t + (i < b.size() ? b[i] : 0);
-		if (a[i] < 0) {
-			a[i] += 10;
-			t = 1;
-		} else {
-			t = 0;
-		}
+		t = a[i] < 0;
+		a[i] += 10 * t;
 	}
 	trim(a);
 	return a;

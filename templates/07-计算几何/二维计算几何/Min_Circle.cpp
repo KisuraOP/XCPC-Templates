@@ -23,16 +23,10 @@ C min_circle(vector<P> p) {
 		P u = b - a, v = c - a;
 		double z = 2 * cross(u, v);
 		if (z == 0) {
-			C best = diam(a, b);
-			C q = diam(a, c);
-			if (q.r > best.r) {
-				best = q;
-			}
-			q = diam(b, c);
-			if (q.r > best.r) {
-				best = q;
-			}
-			return best;
+			auto cmp = [](C a, C b) {
+				return a.r < b.r;
+			};
+			return max({diam(a, b), diam(a, c), diam(b, c)}, cmp);
 		}
 		P o = a + P(v.y * len2(u) - u.y * len2(v), u.x * len2(v) - v.x * len2(u)) / z;
 		return C(o, dis(o, a));

@@ -117,27 +117,9 @@ def generate_latex_for_item(directory, item, depth, prefix=""):
             latex_parts.extend([read_file(posixpath.join(directory, item["code-post"])), "\n"])
         return "\n".join(latex_parts)
 
-    latex_parts = [prefix, heading]
-    for code_type in ["code-pre", "code", "code-post"]:
-        if code_type not in item:
-            continue
-
-        file_path = posixpath.join(directory, item[code_type])
-
-        if code_type == "code":
-            if not posixpath.isfile(file_path):
-                raise FileNotFoundError(f"{code_type} 文件不存在：{file_path}")
-
-            caption = escape_latex_special_chars(item.get("caption", ""))
-            latex_parts.append(
-                f"\\lstinputlisting[caption={{{caption}}}]{{{file_path}}}\n"
-            )
-        else:
-            contents = read_file(file_path)
-            latex_parts.append(contents)
-            latex_parts.append("\n")
-
-    return "\n".join(latex_parts)
+    if "code-post" in item:
+        return "\n".join([prefix, heading, read_file(posixpath.join(directory, item["code-post"])), "\n"])
+    return "\n".join([prefix, heading])
 
 
 def entries(directory, depth=0):

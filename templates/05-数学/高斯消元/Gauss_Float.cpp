@@ -48,7 +48,6 @@ vector<double> gauss(vector<vector<int>> &ori) {
 	for (int j = n - 1; j > 0; j--) {
 		for (int i = 0; i < j; i++) {
 			a[i][n] -= a[j][n] * a[i][j];
-			a[i][j] -= a[j][j] * a[i][j];
 		}
 	}
 	for (int i = 0; i < n; i++) {

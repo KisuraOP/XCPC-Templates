@@ -10,11 +10,10 @@ int minrep(const string &s) {
 		if (a == b) {
 			k++;
 		} else {
-			if (a > b) {
-				i += k + 1;
-			} else {
-				j += k + 1;
+			if (a < b) {
+				swap(i, j);
 			}
+			i += k + 1;
 			if (i == j) {
 				j++;
 			}

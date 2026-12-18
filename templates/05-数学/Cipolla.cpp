@@ -57,9 +57,6 @@ struct Cipolla {
 		};
 		P res = cqpow({a, 1}, (p + 1) / 2);
 		int x1 = res[0], x2 = p - x1;
-		if (x1 == x2) {
-			return {x1};
-		}
 		if (x1 > x2) {
 			swap(x1, x2);
 		}

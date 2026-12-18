@@ -19,21 +19,14 @@ struct Info {
 	}
 };
 Info operator+(const Info &a, const Info &b) {
-	Info c;
 	if (!a.pos) {
 		return b;
 	}
 	if (!b.pos) {
 		return a;
 	}
-	if (a.sum >= b.sum) {
-		c.pos = a.pos;
-		c.sum = a.sum;
-	} else  {
-		c.pos = b.pos;
-		c.sum = b.sum;
-	}
-	return c;
+	return a.sum >= b.sum ? a : b;
+
 }
 
 // 依赖 SegTree_Merge.cpp。
@@ -62,10 +55,7 @@ struct Info {
 	}
 };
 Info operator+(const Info &a, const Info &b) {
-	Info c;
-	c.sum = a.sum + b.sum;
-	c.len = a.len + b.len;
-	return c;
+	return {a.sum + b.sum, a.len + b.len};
 }
 
 // 依赖 SegTree_Merge.cpp。
@@ -100,10 +90,7 @@ struct Info {
 	}
 };
 Info operator+(const Info &a, const Info &b) {
-	Info c;
-	c.sum = a.sum + b.sum;
-	c.len = a.len + b.len;
-	return c;
+	return {a.sum + b.sum, a.len + b.len};
 }
 
 // 依赖 SegTree_Merge.cpp。
@@ -135,8 +122,5 @@ struct Info {
 	}
 };
 Info operator+(const Info &a, const Info &b) {
-	Info c;
-	c.sum = a.sum + b.sum;
-	c.len = a.len + b.len;
-	return c;
+	return {a.sum + b.sum, a.len + b.len};
 }

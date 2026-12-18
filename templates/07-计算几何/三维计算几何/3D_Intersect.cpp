@@ -75,21 +75,16 @@ int seg_inter(L3 u, L3 v, P3 &p, P3 &q) {
 			}
 		}
 		sort(c.begin(), c.end());
-		vector<P3> d;
-		for (auto x : c) {
-			if (d.empty() || dis(d.back(), x) > eps) {
-				d.push_back(x);
-			}
-		}
-		if (d.empty()) {
+		if (c.empty()) {
 			return 0;
 		}
-		if (d.size() == 1) {
-			p = q = d[0];
+		p = c.front();
+		q = c.back();
+		if (dis(p, q) <= eps) {
+			q = p;
 			return 2;
 		}
-		p = d.front(), q = d.back();
-		return dis(p, q) <= eps ? 2 : 3;
+		return 3;
 	}
 	if (sgn(det(a, b, v.a - u.a)) != 0) {
 		return 0;

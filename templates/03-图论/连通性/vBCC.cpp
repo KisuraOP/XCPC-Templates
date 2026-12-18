@@ -69,15 +69,12 @@ struct vBCC {
 
 						auto [u, v] = edges[e];
 
-						if (mark[u] != flag) {
-							scc[cnt].push_back(u);
-							c[u].push_back(cnt);
-							mark[u] = flag;
-						}
-						if (mark[v] != flag) {
-							scc[cnt].push_back(v);
-							c[v].push_back(cnt);
-							mark[v] = flag;
+						for (auto z : {u, v}) {
+							if (mark[z] != flag) {
+								scc[cnt].push_back(z);
+								c[z].push_back(cnt);
+								mark[z] = flag;
+							}
 						}
 						if (e == eid) {
 							break;

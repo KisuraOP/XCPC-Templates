@@ -16,12 +16,6 @@ struct P {
 	friend P operator - (const P &a, const P &b) {
 		return P(a.x - b.x, a.y - b.y);
 	}
-	friend P operator * (const P &a, const int &b) {
-		return P(a.x * b, a.y * b);
-	}
-	friend P operator * (const int &a, const P &b) {
-		return P(a * b.x, a * b.y);
-	}
 	friend P operator * (const P &a, const F &b) {
 		return P(a.x * b, a.y * b);
 	}

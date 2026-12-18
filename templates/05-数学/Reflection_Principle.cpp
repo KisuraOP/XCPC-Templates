@@ -37,22 +37,13 @@ int solve(int n, int m, int a, int b) {
 	if (v >= 0 || u <= 0 || m >= n + u || m <= n + v) {
 		return 0;
 	}
-	int ans = C(n + m, n);
-	auto dfs = [&](auto self, int x, int y, int t, int l1, int l2) -> int {
-		int l = (t & 1) ? l1 : l2;
-		int nx = y - l, ny = x + l;
-		if (n - nx < 0 || n - nx > n + m) {
-			return 0;
-		}
-		int cur = C(n + m, n - nx);
-		int nxt = self(self, nx, ny, t + 1, l1, l2);
-		if (t & 1) {
-			return (mod - cur + nxt) % mod;
-		} else {
-			return (cur + nxt) % mod;
-		}
-	};
-	ans = (ans + dfs(dfs, 0, 0, 1, u, v)) % mod;
-	ans = (ans + dfs(dfs, 0, 0, 1, v, u)) % mod;
+	int ans = 0;
+	int w = u - v;
+	for (int i = n % w; i <= n + m; i += w) {
+		ans = (ans + C(n + m, i)) % mod;
+	}
+	for (int i = (n + u) % w; i <= n + m; i += w) {
+		ans = (ans - C(n + m, i) + mod) % mod;
+	}
 	return ans;
 }

@@ -12,41 +12,30 @@ int res = t.get();
 */
 
 struct Node {
-	multiset<int> s1;
-	multiset<int, greater<int>> s2;
-	int n = 0;
+	multiset<int> a, b;
 	void update() {
-		if (s1.size() > s2.size() + 1) {
-			s2.insert(*s1.begin());
-			s1.extract(s1.begin());
+		if (a.size() > b.size() + 1) {
+			b.insert(a.extract(prev(a.end())));
 		}
-		if (s2.size() > s1.size()) {
-			s1.insert(*s2.begin());
-			s2.extract(s2.begin());
+		if (b.size() > a.size()) {
+			a.insert(b.extract(b.begin()));
 		}
 	}
 	void insert(int x) {
-		n++;
-		if (s1.empty() || x >= *s1.begin()) {
-			s1.insert(x);
+		if (b.empty() || x <= *b.begin()) {
+			a.insert(x);
 		} else {
-			s2.insert(x);
+			b.insert(x);
 		}
 		update();
 	}
 	void erase(int x) {
-		n--;
-		if (s2.find(x) != s2.end()) {
-			s2.extract(x);
-		} else {
-			s1.extract(x);
+		if (a.extract(x).empty()) {
+			b.extract(x);
 		}
 		update();
 	}
 	int get() {
-		if (n % 2 == 0 && s2.size()) {
-			return *s2.begin();
-		}
-		return *s1.begin();
+		return *a.rbegin();
 	}
 };

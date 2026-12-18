@@ -15,6 +15,9 @@ T closest_pair(vector<P> p) {
 	}
 	sort(p.begin(), p.end());
 	vector<P> q(n);
+	auto by_y = [](P a, P b) {
+		return tie(a.y, a.x) < tie(b.y, b.x);
+	};
 	auto solve = [&](auto self, int l, int r) -> T {
 		if (r - l <= 3) {
 			T d = numeric_limits<T>::max();
@@ -26,9 +29,7 @@ T closest_pair(vector<P> p) {
 					}
 				}
 			}
-			sort(p.begin() + l, p.begin() + r, [](P a, P b) {
-				return a.y != b.y ? a.y < b.y : a.x < b.x;
-			});
+			sort(p.begin() + l, p.begin() + r, by_y);
 			return sgn(d) == 0 ? 0 : d;
 		}
 		int m = (l + r) / 2;
@@ -41,23 +42,9 @@ T closest_pair(vector<P> p) {
 		if (sgn(d) == 0) {
 			return 0;
 		}
-		int i = l, j = m, k = l;
-		while (i < m && j < r) {
-			if (p[i].y != p[j].y ? p[i].y < p[j].y : p[i].x < p[j].x) {
-				q[k++] = p[i++];
-			} else {
-				q[k++] = p[j++];
-			}
-		}
-		while (i < m) {
-			q[k++] = p[i++];
-		}
-		while (j < r) {
-			q[k++] = p[j++];
-		}
-		for (i = l; i < r; i++) {
-			p[i] = q[i];
-		}
+		merge(p.begin() + l, p.begin() + m, p.begin() + m, p.begin() + r, q.begin() + l, by_y);
+		copy(q.begin() + l, q.begin() + r, p.begin() + l);
+		int i, j;
 		int s = 0;
 		for (i = l; i < r; i++) {
 			T dx = p[i].x - mx;

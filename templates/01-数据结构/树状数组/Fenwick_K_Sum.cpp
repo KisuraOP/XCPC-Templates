@@ -14,7 +14,7 @@ int res = fen.maxSum(k);
 */
 
 struct Fenwick {
-	int n;
+	int n, tot = 0, all = 0;
 	vector<int> a, c, s;
 	Fenwick(vector<int> v) {
 		sort(v.begin(), v.end());
@@ -25,6 +25,8 @@ struct Fenwick {
 		s.assign(n + 1, 0);
 	}
 	void add(int x, int d) {
+		tot += d;
+		all += d * x;
 		int p = lower_bound(a.begin(), a.end(), x) - a.begin() + 1;
 		for (int i = p; i <= n; i += i & -i) {
 			c[i] += d;
@@ -47,11 +49,6 @@ struct Fenwick {
 		return res + (got < k ? (k - got) * a[pos] : 0);
 	}
 	int maxSum(int k) {
-		int tot = 0, all = 0;
-		for (int i = n; i > 0; i -= i & -i) {
-			tot += c[i];
-			all += s[i];
-		}
 		return all - minSum(tot - k);
 	}
 };

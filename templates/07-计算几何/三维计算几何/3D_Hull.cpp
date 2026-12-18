@@ -69,7 +69,7 @@ vector<array<int, 3>> hull(vector<P3> p) {
 			continue;
 		}
 		int F = f.size();
-		vector<char> vis(F);
+		vector<array<int, 3>> nf;
 		set<pair<int, int>> hz;
 		auto cut = [&](int x, int y) {
 			if (!hz.erase({y, x})) {
@@ -79,18 +79,10 @@ vector<array<int, 3>> hull(vector<P3> p) {
 		for (int j = 0; j < F; j++) {
 			int x = f[j][0], y = f[j][1], z = f[j][2];
 			if (det(p[y] - p[x], p[z] - p[x], p[i] - p[x]) > 0) {
-				vis[j] = 1;
 				cut(x, y);
 				cut(y, z);
 				cut(z, x);
-			}
-		}
-		if (hz.empty()) {
-			continue;
-		}
-		vector<array<int, 3>> nf;
-		for (int j = 0; j < F; j++) {
-			if (!vis[j]) {
+			} else {
 				nf.push_back(f[j]);
 			}
 		}

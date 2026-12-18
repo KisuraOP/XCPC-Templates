@@ -9,17 +9,9 @@ int solve(int n, vector<array<int, 2>> &seg) {
 	for (int i = 1; i <= n; i++) {
 		d.merge(i, 2 * n + 1 - i, 1);
 	}
+	int cnt = n;
 	for (auto &[l, r] : seg) {
-		d.merge(l, 2 * n + 1 - r, (r - l) / 2 + 1);
-	}
-	vector<int> vis(2 * n + 1);
-	int cnt = 0;
-	for (int i = 1; i <= n; i++) {
-		int x = d.find(i);
-		if (!vis[x]) {
-			vis[x] = 1;
-			cnt++;
-		}
+		cnt -= d.merge(l, 2 * n + 1 - r, (r - l) / 2 + 1);
 	}
 	int res = 1;
 	for (int i = 0; i < cnt; i++) {

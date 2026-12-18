@@ -15,20 +15,18 @@ vector<int> sumdis(PseudoTree &g) {
 	for (int c = 1; c < g.cir.size(); c++) {
 		int k = g.cir[c].size() - 1, len = 0, tot = 0;
 		vector<int> d(2 * k + 1), s(2 * k + 1), t(2 * k + 1);
-		for (int i = 1; i <= k; i++) {
-			int x = g.cir[c][i];
-			cnt[c] += sz[x];
-			tot += sub[x];
-			len += g.e[g.ce[c][i]][2];
-		}
 		for (int i = 1; i <= 2 * k; i++) {
 			int x = g.cir[c][(i - 1) % k + 1];
-			if (i > 1) {
-				d[i] = d[i - 1] + g.e[g.ce[c][(i - 2) % k + 1]][2];
+			if (i <= k) {
+				tot += sub[x];
 			}
+			d[i] = len;
+			len += g.e[g.ce[c][(i - 1) % k + 1]][2];
 			s[i] = s[i - 1] + sz[x];
 			t[i] = t[i - 1] + sz[x] * d[i];
 		}
+		cnt[c] = s[k];
+		len = d[k + 1];
 		for (int i = 1, j = 1; i <= k; i++) {
 			j = max(j, i);
 			while (j + 1 < i + k && d[j + 1] - d[i] <= len / 2) {

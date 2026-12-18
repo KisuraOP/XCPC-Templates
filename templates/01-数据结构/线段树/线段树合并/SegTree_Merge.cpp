@@ -26,13 +26,7 @@ struct Merge_SegTree {
 		del.push_back(p);
 	}
 	void pushup(int p) {
-		tr[p] = Info();
-		if (lc[p]) {
-			tr[p] = tr[p] + tr[lc[p]];
-		}
-		if (rc[p]) {
-			tr[p] = tr[p] + tr[rc[p]];
-		}
+		tr[p] = tr[lc[p]] + tr[rc[p]];
 	}
 	void apply(int p, const Tag &x) {
 		if (p) {
@@ -94,12 +88,6 @@ struct Merge_SegTree {
 		}
 		pushdown(p);
 		int mid = l + r >> 1;
-		if (qr <= mid) {
-			return query(lc[p], l, mid, ql, qr);
-		}
-		if (ql > mid) {
-			return query(rc[p], mid + 1, r, ql, qr);
-		}
 		return query(lc[p], l, mid, ql, qr) + query(rc[p], mid + 1, r, ql, qr);
 	}
 	Info query(int rt, int ql, int qr) {

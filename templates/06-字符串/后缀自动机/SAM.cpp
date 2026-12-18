@@ -23,9 +23,8 @@ struct SAM {
 				return q;
 			}
 			int r = newNode();
+			t[r] = t[q];
 			t[r].len = t[p].len + 1;
-			t[r].link = t[q].link;
-			t[r].next = t[q].next;
 			t[q].link = r;
 			while (t[p].next[c] == q) {
 				t[p].next[c] = r;

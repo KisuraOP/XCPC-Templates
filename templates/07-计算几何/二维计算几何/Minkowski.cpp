@@ -27,25 +27,14 @@ vector<P> mink_norm(vector<P> p) {
 	for (int i = 0; i < n; i++) {
 		s += cross(q[i] - q[0], q[(i + 1) % n] - q[0]);
 	}
-	if (sgn(s) == 0) {
-		P lo = q[0], hi = q[0];
-		for (auto x : q) {
-			if (x.y < lo.y || (x.y == lo.y && x.x < lo.x)) {
-				lo = x;
-			}
-			if (x.y > hi.y || (x.y == hi.y && x.x > hi.x)) {
-				hi = x;
-			}
-		}
-		return {lo, hi};
+	auto by_y = [](P a, P b) {
+		return tie(a.y, a.x) < tie(b.y, b.x);
+	};
+	auto [lo, hi] = minmax_element(q.begin(), q.end(), by_y);
+	if (!sgn(s)) {
+		return {*lo, *hi};
 	}
-	int k = 0;
-	for (int i = 1; i < n; i++) {
-		if (q[i].y < q[k].y || (q[i].y == q[k].y && q[i].x < q[k].x)) {
-			k = i;
-		}
-	}
-	rotate(q.begin(), q.begin() + k, q.end());
+	rotate(q.begin(), lo, q.end());
 	vector<P> r;
 	for (auto x : q) {
 		while (r.size() >= 2 && sgn(cross(r[r.size() - 1] - r[r.size() - 2], x - r.back())) == 0) {

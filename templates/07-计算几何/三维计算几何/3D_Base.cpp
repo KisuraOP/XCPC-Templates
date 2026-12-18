@@ -74,9 +74,7 @@ P3 cross(P3 a, P3 b) {
 }
 
 T det(P3 a, P3 b, P3 c) {
-	return a.x * (b.y * c.z - b.z * c.y)
-		- a.y * (b.x * c.z - b.z * c.x)
-		+ a.z * (b.x * c.y - b.y * c.x);
+	return dot(a, cross(b, c));
 }
 
 T len2(P3 a) {

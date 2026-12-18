@@ -53,13 +53,12 @@ vector<int> mul(vector<int> a, int b) {
 
 vector<int> div(const vector<int> &a, int b) {
 	i128 t = 0;
-	vector<int> c;
+	auto c = a;
 	for (int i = a.size() - 1; i >= 0; i--) {
 		t = t * 10 + a[i];
-		c.push_back(t / b);
+		c[i] = t / b;
 		t %= b;
 	}
-	reverse(c.begin(), c.end());
 	trim(c);
 	return c;
 }

@@ -138,12 +138,10 @@ struct Tag {
 	}
 };
 struct Info {
-	int cnt[64]; // 维护每一位上 1 的个数
+	int cnt[64] = {}; // 维护每一位上 1 的个数
 	Info() {
-		memset(cnt, 0, sizeof(cnt));
 	}
 	Info(int x) {
-		memset(cnt, 0, sizeof(cnt));
 		for (int i = 0; i < 64; i++) {
 			if ((x >> i) & 1) {
 				cnt[i] = 1;

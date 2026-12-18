@@ -110,21 +110,16 @@ int seg_inter(S a, S b, P &p, P &q) {
 			}
 		}
 		sort(c.begin(), c.end());
-		vector<P> d;
-		for (auto x : c) {
-			if (d.empty() || dis(d.back(), x) > eps) {
-				d.push_back(x);
-			}
-		}
-		if (d.empty()) {
+		if (c.empty()) {
 			return 0;
 		}
-		if (d.size() == 1) {
-			p = q = d[0];
+		p = c.front();
+		q = c.back();
+		if (dis(p, q) <= eps) {
+			q = p;
 			return 2;
 		}
-		p = d.front(), q = d.back();
-		return dis(p, q) <= eps ? 2 : 3;
+		return 3;
 	}
 	if (on_seg(a.a, b)) {
 		p = q = a.a;

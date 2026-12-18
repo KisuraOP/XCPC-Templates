@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 while true; do
 	./gen > test.in
 	./my < test.in > test.out

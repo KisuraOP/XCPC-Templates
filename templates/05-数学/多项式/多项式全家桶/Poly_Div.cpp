@@ -17,11 +17,7 @@ pair<vector<int>, vector<int>> poly_div(vector<int> a, vector<int> b) {
 	auto qr = ar * br_inv;
 	qr.resize(len);
 	reverse(qr.begin(), qr.end());
-	auto qb = qr * b;
-	auto r = a - qb;
-	shrink(qr);
-	shrink(r);
-	return {qr, r};
+	return {qr, a - qr * b};
 }
 vector<int> operator%(vector<int> a, vector<int> b) {
 	return poly_div(a, b).second;

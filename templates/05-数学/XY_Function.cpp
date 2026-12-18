@@ -21,28 +21,16 @@ bool func(int a, int b, int c) {
 	if (c % d) {
 		return false;
 	}
-	x = x * c / d;
-	y = y * c / d;
-	int tx = b / d;
-	int ty = a / d;
-	int k = (1 - x) / tx;
-	if (x + tx * k < 1) {
-		k++;
+	int tx = b / d, ty = a / d;
+	x = (x * (c / d) % tx + tx) % tx;
+	min_x = x ? x : tx;
+	y = (c - a * min_x) / b;
+	min_y = (y % ty + ty) % ty;
+	if (!min_y) {
+		min_y = ty;
 	}
-	x += tx * k;
-	y -= ty * k;
-	if (y <= 0) { // no solution for positive intergers
-		num_x = 0;
-		min_y = y % ty + ty;
-		min_x = x;
-		max_y = -1;
-		max_x = -1;
-	} else {
-		num_x = (y - 1) / ty + 1;
-		min_x = x;
-		max_y = y;
-		min_y = (y - 1) % ty + 1;
-		max_x = x + (y - 1) / ty * tx;
-	}
+	num_x = y > 0 ? (y - 1) / ty + 1 : 0;
+	max_x = num_x ? min_x + (num_x - 1) * tx : -1;
+	max_y = num_x ? y : -1;
 	return true;
 }

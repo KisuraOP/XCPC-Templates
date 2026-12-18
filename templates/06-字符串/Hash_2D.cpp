@@ -42,19 +42,16 @@ struct Hash_2D {
 			p1y[i] = Mul(p1y[i - 1], B1_y, P1);
 			p2y[i] = Mul(p2y[i - 1], B2_y, P2);
 		}
-		vector h1(n + 1, vector<int>(m + 1)), h2(h1);
+		H1.assign(n + 1, vector<int>(m + 1));
+		H2 = H1;
 		for (int i = 1; i <= n; i++) {
+			int x = 0, y = 0;
 			for (int j = 1; j <= m; j++) {
-				h1[i][j] = Add(Mul(h1[i][j - 1], B1_x, P1), a[i - 1][j - 1] + 1, P1);
-				h2[i][j] = Add(Mul(h2[i][j - 1], B2_x, P2), a[i - 1][j - 1] + 1, P2);
-			}
-		}
-		H1.assign(n + 1, vector<int>(m + 1, 0));
-		H2.assign(n + 1, vector<int>(m + 1, 0));
-		for (int i = 1; i <= n; i++) {
-			for (int j = 1; j <= m; j++) {
-				H1[i][j] = Add(Mul(H1[i - 1][j], B1_y, P1), h1[i][j], P1);
-				H2[i][j] = Add(Mul(H2[i - 1][j], B2_y, P2), h2[i][j], P2);
+				int v = a[i - 1][j - 1] + 1;
+				x = Add(Mul(x, B1_x, P1), v, P1);
+				y = Add(Mul(y, B2_x, P2), v, P2);
+				H1[i][j] = Add(Mul(H1[i - 1][j], B1_y, P1), x, P1);
+				H2[i][j] = Add(Mul(H2[i - 1][j], B2_y, P2), y, P2);
 			}
 		}
 	}

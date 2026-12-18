@@ -66,6 +66,7 @@ struct Johnson {
 			}
 			vis[x] = true;
 			for(auto [y, w] : adj[x]) {
+				w += h[x] - h[y];
 				if(dis[y] > dis[x] + w) {
 					dis[y] = dis[x] + w;
 					q.push({-dis[y], y});
@@ -78,11 +79,6 @@ struct Johnson {
 		if (!spfa(0)) {
 			return ans;
 		}
-		for (int x = 1; x <= n; x++) {
-			for (auto &[y, w] : adj[x]) {
-				w += h[x] - h[y];
-			}
-		}
 		for (int i = 1; i <= n; i++) {
 			dijkstra(i);
 			for (int j = 1; j <= n; j++) {
@@ -91,11 +87,6 @@ struct Johnson {
 				} else {
 					ans[i][j] = dis[j] + (h[j] - h[i]);
 				}
-			}
-		}
-		for (int x = 1; x <= n; x++) {
-			for (auto &[y, w] : adj[x]) {
-				w -= h[x] - h[y];
 			}
 		}
 		return ans;

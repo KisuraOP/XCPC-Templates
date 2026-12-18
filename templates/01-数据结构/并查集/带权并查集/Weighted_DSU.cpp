@@ -5,7 +5,7 @@ DSU d(n, m);
 模 m 意义，m = 0 时为精确整数差。
 
 bool ok = d.merge(u, v, w);
-加入约束，返回是否与已有约束相容。矛盾时返回 false，且不修改结构。
+加入约束，返回是否与已有约束相容。矛盾时返回 false，且不加入约束。
 
 int x = d.val(u);
 返回根取 0 时的 a[u]。
@@ -40,16 +40,16 @@ struct DSU {
 	bool merge(int x, int y, int w) {
 		w = norm(w);
 		int fx = find(x), fy = find(y);
+		int t = norm(d[x] - d[y] - w);
 		if (fx == fy) {
-			return norm(d[x] - d[y] - w) == 0;
+			return t == 0;
 		}
 		if (siz[fx] < siz[fy]) {
 			swap(fx, fy);
-			swap(x, y);
-			w = norm(-w);
+			t = norm(-t);
 		}
 		f[fy] = fx;
-		d[fy] = norm(d[x] - d[y] - w);
+		d[fy] = t;
 		siz[fx] += siz[fy];
 		return true;
 	}

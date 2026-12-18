@@ -2,125 +2,118 @@
 圆面积并（Circle_Union.cpp）
 Circle_Union.cpp
 └─ Circle.cpp：C
-   ├─ Point.cpp：P（+、-、*、/）、eps、cross、dis、pi
+   ├─ Point.cpp：P（==）、pi
    └─ Line.cpp
-需 T = double。
+需 T = double 和 __float128，注意精度问题。
 
 area_union(vector<C> c) 返回 ans，ans[i] 为至少被 i+1 个圆覆盖的面积。
-复杂度 O(n^2 log n)。
+时间复杂度 O(n^2 log n)。
 */
 vector<double> area_union(vector<C> c) {
 	int n = c.size();
 	vector<double> ans(n);
 	vector<C> v;
+	vector<int> mul;
+	int m = 0;
 	for (auto x : c) {
-		if (x.r > eps) {
-			v.push_back(x);
+		if (x.r <= 0) {
+			continue;
 		}
+		int j = 0;
+		while (j < m && !(v[j].o == x.o && v[j].r == x.r)) {
+			j++;
+		}
+		if (j == m) {
+			v.push_back(x);
+			mul.push_back(0);
+			m++;
+		}
+		mul[j]++;
 	}
-	int m = v.size();
-	if (m == 0) {
+	if (!m) {
 		return ans;
 	}
-	P o;
-	for (auto x : v) {
-		o = o + x.o;
-	}
-	o = o / m;
-	for (C &x : v) {
-		x.o = x.o - o;
-	}
-	vector<int> id(m, -1), mul(m);
+	using Q = __float128;
+	vector<Q> sum(n);
 	for (int i = 0; i < m; i++) {
-		if (id[i] != -1) {
-			continue;
-		}
-		id[i] = i;
-		int k = 1;
-		for (int j = i + 1; j < m; j++) {
-			if (id[j] == -1 && dis(v[i].o, v[j].o) <= eps && fabsl(v[i].r - v[j].r) <= eps) {
-				id[j] = i;
-				k++;
+		Q r = v[i].r, x = v[i].o.x, y = v[i].o.y;
+		int cnt = 0;
+		auto key = [](Q x, Q y) {
+			if (y > 0) {
+				return pair<int, Q>(1, -x / y);
 			}
-		}
-		mul[i] = k;
-	}
-	vector<double> diff(n + 1);
-	for (int i = 0; i < m; i++) {
-		if (id[i] != i) {
-			continue;
-		}
-		C ci = v[i];
-		int base = 0;
-		vector<pair<double, int>> ev;
+			if (y < 0) {
+				return pair<int, Q>(3, -x / y);
+			}
+			return pair<int, Q>(x > 0 ? 0 : 2, 0);
+		};
+		vector<tuple<pair<int, Q>, int, Q, Q>> ev;
 		for (int j = 0; j < m; j++) {
-			if (id[j] == i) {
+			if (i == j) {
 				continue;
 			}
-			double d = dis(ci.o, v[j].o);
-			if (d + ci.r <= v[j].r + eps) {
-				base++;
-				continue;
-			}
-			if (d >= ci.r + v[j].r - eps || d + v[j].r <= ci.r + eps) {
-				continue;
-			}
-			double co = (d + (ci.r - v[j].r) * (ci.r + v[j].r) / d) / (2 * ci.r);
-			co = max(-1.0L, min(1.0L, co));
-			double a = acosl(co);
-			double b = atan2l(v[j].o.y - ci.o.y, v[j].o.x - ci.o.x);
-			if (b < 0) {
-				b += 2 * pi;
-			}
-			double l = b - a, r = b + a;
-			if (l < 0) {
-				l += 2 * pi;
-			}
-			if (r >= 2 * pi) {
-				r -= 2 * pi;
-			}
-			if (l == r) {
-				if (co < 0) {
-					base++;
+			Q dx = v[j].o.x - x, dy = v[j].o.y - y;
+			Q d = dx * dx + dy * dy;
+			Q u = r + v[j].r, w = r - v[j].r;
+			if (d <= w * w) {
+				if (w < 0) {
+					cnt += mul[j];
 				}
 				continue;
 			}
-			if (l > r) {
-				base++;
+			if (d >= u * u) {
+				continue;
 			}
-			ev.push_back({l, 1});
-			ev.push_back({r, -1});
+			Q z = (u * u - d) * (d - w * w);
+			Q h = sqrtl(z);
+			h = (h + z / h) / 2;
+			Q t = (d + u * w) / (2 * d);
+			h /= 2 * d;
+			Q a = dx * t + dy * h, b = dy * t - dx * h;
+			Q c = dx * t - dy * h, e = dy * t + dx * h;
+			auto l = key(a, b), p = key(c, e);
+			if (l == p) {
+				if (t < 0) {
+					cnt += mul[j];
+				}
+				continue;
+			}
+			if (l > p) {
+				cnt += mul[j];
+			}
+			ev.emplace_back(l, mul[j], a, b);
+			ev.emplace_back(p, -mul[j], c, e);
 		}
 		sort(ev.begin(), ev.end());
-		auto add_arc = [&](double l, double r, int cnt) {
-			P p = ci.o + P(cosl(l), sinl(l)) * ci.r;
-			P q = ci.o + P(cosl(r), sinl(r)) * ci.r;
-			double val = (cross(ci.o, q - p) + ci.r * ci.r * (r - l)) / 2;
-			diff[cnt] += val;
-			diff[cnt + mul[i]] -= val;
-		};
-		int cur = base;
-		double pre = 0;
-		int ne = ev.size();
-		for (int e = 0; e < ne;) {
-			double a = ev[e].first;
-			if (a > pre) {
-				add_arc(pre, a, cur);
+		ev.emplace_back(pair<int, Q>(4, 0), 0, r, 0);
+		x -= v[0].o.x;
+		y -= v[0].o.y;
+		Q a = r, b = 0;
+		auto pre = key(a, b);
+		for (auto [ang, delta, c, e] : ev) {
+			double t = atan2l(a * e - b * c, a * c + b * e);
+			if (t < 0 || (pre.first == 0 && ang.first == 4)) {
+				t += 2 * pi;
 			}
-			while (e < ne && ev[e].first == a) {
-				cur += ev[e].second;
-				e++;
+			double s = t - sinl(t);
+			if (t < 0.01L) {
+				double z = t * t;
+				s = t * z * (1.L / 6 - z * (1.L / 120 - z / 5040));
 			}
-			pre = a;
-		}
-		if (pre < 2 * pi) {
-			add_arc(pre, 2 * pi, cur);
+			Q area = ((x + a) * (y + e) - (y + b) * (x + c) + r * r * s) / 2;
+			if (ang > pre) {
+				for (int k = cnt; k < cnt + mul[i]; k++) {
+					sum[k] += area;
+				}
+			}
+			cnt += delta;
+			a = c;
+			b = e;
+			pre = ang;
 		}
 	}
-	double sum = 0;
 	for (int i = 0; i < n; i++) {
-		sum += diff[i];
-		ans[i] = sum;
+		ans[i] = sum[i];
 	}
 	return ans;
 }

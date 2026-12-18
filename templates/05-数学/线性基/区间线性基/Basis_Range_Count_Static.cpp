@@ -25,16 +25,14 @@ struct Basis {
 			if (!(x >> i & 1)) {
 				continue;
 			}
-			if (!p[r][i]) {
-				p[r][i] = x;
-				pos[r][i] = t;
-				break;
-			}
 			if (pos[r][i] < t) {
 				swap(pos[r][i], t);
 				swap(p[r][i], x);
 			}
 			x ^= p[r][i];
+			if (!t) {
+				break;
+			}
 		}
 	}
 	int query(int l, int r) const {

@@ -84,11 +84,7 @@ struct Node {
 		tc[p] = inf;
 		ta[p] = 0;
 		if (l == r) {
-			sum[p] = mx[p] = mn[p] = a[l];
-			sx[p] = -inf;
-			sn[p] = inf;
-			cx[p] = cn[p] = 1;
-			return ;
+			return Cover(p, a[l]);
 		}
 		build(ls, l, mid, a);
 		build(rs, mid + 1, r, a);

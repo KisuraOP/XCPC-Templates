@@ -27,17 +27,15 @@ struct TwoSat {
 	bool work() {
 		vector<int> dfn(2 * n + 1), low(2 * n + 1);
 		vector<int> stk(2 * n + 1), c(2 * n + 1);
-		vector<bool> vis(2 * n + 1, false);
 		int tim = 0, top = 0, cnt = 0;
 		function<void(int)> tarjan = [&](int x) {
 			dfn[x] = low[x] = ++tim;
-			vis[x] = true;
 			stk[++top] = x;
 			for (auto y : adj[x]) {
 				if (!dfn[y]) {
 					tarjan(y);
 					low[x] = min(low[x], low[y]);
-				} else if (vis[y]) {
+				} else if (!c[y]) {
 					low[x] = min(low[x], dfn[y]);
 				}
 			}
@@ -46,7 +44,6 @@ struct TwoSat {
 				++cnt;
 				do{
 					now = stk[top--];
-					vis[now] = false;
 					c[now] = cnt;
 				} while (x != now);
 			}
@@ -60,7 +57,7 @@ struct TwoSat {
 			if (c[i] == c[i + n]) {
 				return false;
 			}
-			ans[i] = c[i] > c[i + n] ? 1ll : 0ll;
+			ans[i] = c[i] > c[i + n];
 		}
 		return true;
 	}

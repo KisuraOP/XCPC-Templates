@@ -96,31 +96,16 @@ vector<array<int, 3>> dmst(int n, int rt, vector<array<int, 3>> e) {
 			}
 		}
 	}
-	vector<vector<int>> up(__lg(tot) + 1, vector<int>(tot + 1));
-	vector<int> dep(tot + 1);
-	for (int x = tot; x >= 1; x--) {
-		up[0][x] = fa[x];
-		dep[x] = dep[fa[x]] + 1;
-	}
-	for (int j = 1; j <= __lg(tot); j++) {
-		for (int x = 1; x <= tot; x++) {
-			up[j][x] = up[j - 1][up[j - 1][x]];
-		}
-	}
-	for (int i = tot; i > n; i--) {
-		int p = in[i], v = e[p - 1][2];
-		int d = dep[v] - dep[i] - 1;
-		for (int j = 0; d; j++, d >>= 1) {
-			if (d & 1) {
-				v = up[j][v];
-			}
-		}
-		in[v] = p;
-	}
+	vector<int> used(tot + 1);
 	vector<array<int, 3>> ans;
-	for (int y = 1; y <= n; y++) {
-		if (y != rt) {
-			ans.push_back(e[in[y] - 1]);
+	for (int i = tot; i >= 1; i--) {
+		if (i == rt || used[i]) {
+			continue;
+		}
+		auto p = e[in[i] - 1];
+		ans.push_back(p);
+		for (int x = p[2]; x && !used[x]; x = fa[x]) {
+			used[x] = 1;
 		}
 	}
 	return ans;

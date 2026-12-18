@@ -13,17 +13,16 @@ int v = neighbor(x, y);
 */
 using P = array<int, 2>;
 struct rmqLCA {
-	int n, tim;
-	vector<int> dfn, dis, dep, tin, tout;
+	int n;
+	vector<int> dfn, dis, dep;
 	vector<int> up[21];
 	vector<P> st[21];
-	rmqLCA(vector<vector<P>> &adj, int rt = 1): n(adj.size() - 1), dfn(n + 1), dis(n + 1), dep(n + 1), tin(n + 1), tout(n + 1), tim(0) {
+	rmqLCA(vector<vector<P>> &adj, int rt = 1): n(adj.size() - 1), dfn(n + 1), dis(n + 1), dep(n + 1) {
 		for (int i = 0; i < 21; i++) {
 			up[i].assign(n + 1, 0);
 		}
 		auto dfs = [&](auto self, int x, int f, int d, int w) -> void {
 			dfn[x] = st[0].size();
-			tin[x] = ++tim;
 			dis[x] = w;
 			dep[x] = d;
 			up[0][x] = f;
@@ -34,7 +33,6 @@ struct rmqLCA {
 					st[0].push_back({d, x});
 				}
 			}
-			tout[x] = tim;
 		};
 		dfs(dfs, rt, 0, 0, 0);
 		int sz = st[0].size();
@@ -46,9 +44,7 @@ struct rmqLCA {
 		}
 		for (int i = 1; i < 21; i++) {
 			for (int j = 1; j <= n; j++) {
-				if (up[i - 1][j] != 0) {
-					up[i][j] = up[i - 1][up[i - 1][j]];
-				}
+				up[i][j] = up[i - 1][up[i - 1][j]];
 			}
 		}
 	}
@@ -72,10 +68,10 @@ struct rmqLCA {
 				x = up[i][x];
 			}
 		}
-		return x == 0 ? -1 : x;
+		return x;
 	}
 	bool is_ancestor(int x, int y) {
-		return tin[x] <= tin[y] && tout[x] >= tout[y];
+		return LCA(x, y) == x;
 	}
 	int neighbor(int x, int v) {
 		return is_ancestor(x, v) ? jump(v, dep[v] - dep[x] - 1) : up[0][x];

@@ -14,72 +14,38 @@ tangent(p, l) 返回与直线 l 平行的两条切线的 {右侧切点, 左侧�
 
 T = double 时注意精度问题。
 */
-int extreme(vector<P> &p, P v) {
-	int n = p.size();
-	auto check = [&](int i) {
-		return sgn(dot(p[(i + 1) % n] - p[i], v)) >= 0;
-	};
-	bool c0 = check(0);
-	if (!c0 && check(n - 1)) {
+template<class F>
+int peak(int n, F cmp) {
+	bool c0 = cmp(0, 1 % n) >= 0;
+	if (!c0 && cmp(n - 1, 0) >= 0) {
 		return 0;
 	}
-	auto ok = [&](int i) {
-		if (i == 0) {
-			return true;
-		}
-		bool c = check(i);
-		T t = dot(p[i] - p[0], v);
-		if (i == 1 && c == c0 && sgn(t) == 0) {
-			return true;
-		}
-		return c != (c == c0 && sgn(t) <= 0);
-	};
-	int l = 0, r = n - 1;
+	int l = 1, r = n - 1;
 	while (l < r) {
-		int m = (l + r) / 2;
-		if (ok(m)) {
-			l = m + 1;
+		int i = (l + r) / 2;
+		bool c = cmp(i, i + 1) >= 0;
+		int t = cmp(0, i);
+		if ((i == 1 && c == c0 && !t) || c != (c == c0 && t <= 0)) {
+			l = i + 1;
 		} else {
-			r = m;
+			r = i;
 		}
 	}
-	return l;
+	return l % n;
+}
+
+int extreme(vector<P> &p, P v) {
+	auto cmp = [&](int i, int j) {
+		return sgn(dot(p[j] - p[i], v));
+	};
+	return peak(p.size(), cmp);
 }
 
 int tangent_one(vector<P> &p, P a, int s) {
-	int n = p.size();
-	auto check = [&](int i) {
-		T c = cross(p[i] - a, p[(i + 1) % n] - p[i]);
-		return s > 0 ? sgn(c) >= 0 : sgn(c) <= 0;
+	auto cmp = [&](int i, int j) {
+		return s * sgn(cross(p[i] - a, p[j] - p[i]));
 	};
-	bool c0 = check(0);
-	if (!c0 && check(n - 1)) {
-		return 0;
-	}
-	auto ok = [&](int i) {
-		if (i == 0) {
-			return true;
-		}
-		bool c = check(i);
-		T t = cross(p[0] - a, p[i] - p[0]);
-		if (s < 0) {
-			t = -t;
-		}
-		if (i == 1 && c == c0 && sgn(t) == 0) {
-			return true;
-		}
-		return c != (c == c0 && sgn(t) <= 0);
-	};
-	int l = 0, r = n - 1;
-	while (l < r) {
-		int m = (l + r) / 2;
-		if (ok(m)) {
-			l = m + 1;
-		} else {
-			r = m;
-		}
-	}
-	return l;
+	return peak(p.size(), cmp);
 }
 
 pair<int, int> tangent(vector<P> &p, P a) {

@@ -61,27 +61,19 @@ struct DSU {
 		if (fix[ru] && fix[rv] && val[ru] != x * val[rv] + y) {
 			return false;
 		}
-		if (siz[ru] <= siz[rv]) {
-			if (fix[ru] && !fix[rv]) {
-				fix[rv] = 1;
-				val[rv] = (val[ru] - y) * x;
-			}
-			f[ru] = rv;
-			s[ru] = x;
-			b[ru] = y;
-			siz[rv] += siz[ru];
-			fix[ru] = 0;
-		} else {
-			if (fix[rv] && !fix[ru]) {
-				fix[ru] = 1;
-				val[ru] = (val[rv] - z) * x;
-			}
-			f[rv] = ru;
-			s[rv] = x;
-			b[rv] = z;
-			siz[ru] += siz[rv];
-			fix[rv] = 0;
+		if (siz[ru] > siz[rv]) {
+			swap(ru, rv);
+			swap(y, z);
 		}
+		if (fix[ru] && !fix[rv]) {
+			fix[rv] = 1;
+			val[rv] = (val[ru] - y) * x;
+		}
+		f[ru] = rv;
+		s[ru] = x;
+		b[ru] = y;
+		siz[rv] += siz[ru];
+		fix[ru] = 0;
 		return true;
 	}
 };
