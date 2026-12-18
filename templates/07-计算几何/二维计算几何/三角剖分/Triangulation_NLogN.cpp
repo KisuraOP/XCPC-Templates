@@ -1,7 +1,7 @@
 /*
 三角剖分（Triangulation_NLogN.cpp）
 Triangulation_NLogN.cpp
-└─ Point.cpp：P（<）
+└─ Point.cpp：P（<、-）
 仅支持整数坐标。
 
 p[0..n-1] 为逆时针简单多边形，n >= 3，边界无三连续共线，允许非连续共线。
@@ -11,169 +11,69 @@ vector<array<int, 3>> ans = triangulate(p);
 */
 using i128 = __int128;
 vector<array<int, 3>> triangulate(vector<P> p) {
-	int n = p.size(), qv = 0;
-	auto it = minmax_element(p.begin(), p.end());
-	i128 M = it.second->x - it.first->x + 1;
-	vector<i128> Y(n);
-	for (int i = 0; i < n; i++) {
-		Y[i] = p[i].y * M + p[i].x;
-	}
-	auto crs = [&](int a, int b, int c) -> i128 {
-		return (i128)(p[b].x - p[a].x) * (p[c].y - p[a].y) - (i128)(p[b].y - p[a].y) * (p[c].x - p[a].x);
-	};
-	vector<int> lo(n), hi(n);
-	for (int e = 0; e < n; e++) {
-		lo[e] = Y[e] < Y[(e + 1) % n] ? e : (e + 1) % n;
-		hi[e] = Y[e] > Y[(e + 1) % n] ? e : (e + 1) % n;
-	}
-	auto ty = [&](int v) {
-		int a = (v + n - 1) % n, b = (v + 1) % n;
-		if ((Y[a] > Y[v]) != (Y[b] > Y[v])) {
-			return Y[a] > Y[v] ? 4 : 5;
-		}
-		return (Y[a] > Y[v] ? 2 : 0) + (crs(a, v, b) <= 0);
-	};
-	auto cmpy = [&](int a, int b) {
-		return Y[a] > Y[b];
+	int n = p.size();
+	vector<array<int, 3>> ans;
+	auto crs = [&](int a, int b, int c) {
+		P u = p[b] - p[a], v = p[c] - p[a];
+		return (i128)u.x * v.y - (i128)u.y * v.x;
 	};
 	vector<int> o(n);
 	iota(o.begin(), o.end(), 0);
-	sort(o.begin(), o.end(), cmpy);
-	vector<int> h(n);
-	vector<array<int, 2>> d;
 	auto cmp = [&](int a, int b) {
-		if (a < 0 || b < 0) {
-			if (a < 0 && b < 0) {
-				return false;
-			}
-			int e = a < 0 ? b : a;
-			return (crs(lo[e], hi[e], qv) < 0) != (a < 0);
-		}
-		int x = lo[a], y = lo[b];
-		if (Y[x] > Y[y]) {
-			return crs(y, hi[b], x) > 0;
-		}
-		if (Y[x] < Y[y]) {
-			return crs(x, hi[a], y) < 0;
-		}
-		return crs(x, hi[a], hi[b]) < 0;
+		return p[a] < p[b];
 	};
-	set<int, decltype(cmp)> s(cmp);
+	sort(o.begin(), o.end(), cmp);
+	using E = pair<int, int>;
+	auto less = [&](E a, E b) {
+		auto [x, y] = a;
+		auto [u, v] = b;
+		if (x == u) {
+			return crs(x, y, v) > 0;
+		}
+		return cmp(x, u) ? crs(x, y, u) > 0 : crs(u, v, x) < 0;
+	};
+	set<E, decltype(less)> s(less);
+	vector<vector<int>> q(n);
+	auto add = [&](E e, int v) {
+		auto [a, b] = e;
+		bool low = (a + 1) % n == b;
+		auto &t = q[low ? a : b];
+		while (t.size() > 1) {
+			int x = t.back(), y = t[t.size() - 2];
+			if (!low) {
+				swap(x, y);
+			}
+			if (crs(v, x, y) <= 0) {
+				break;
+			}
+			ans.push_back({v, x, y});
+			t.pop_back();
+		}
+		t.push_back(v);
+	};
 	for (auto v : o) {
-		int e1 = (v + n - 1) % n, e2 = v, t = ty(v);
-		if (t <= 1) {
-			if (t == 1) {
-				qv = v;
-				int el = *prev(s.lower_bound(-1));
-				d.push_back({v, h[el]});
-				h[el] = v;
-			}
-			s.insert(e1);
-			s.insert(e2);
-			h[e2] = v;
-		} else if (t >= 4) {
-			int eo = t == 4 ? e1 : e2, en = t == 4 ? e2 : e1;
-			int el = t == 4 ? e1 : *prev(s.find(e2));
-			if (ty(h[el]) == 3) {
-				d.push_back({v, h[el]});
-			}
-			if (t == 5) {
-				h[el] = v;
-			}
-			s.erase(eo);
-			s.insert(en);
-			h[en] = v;
-		} else {
-			if (ty(h[e1]) == 3) {
-				d.push_back({v, h[e1]});
-			}
-			if (t == 3) {
-				int el = *prev(s.find(e2));
-				if (ty(h[el]) == 3) {
-					d.push_back({v, h[el]});
-				}
-				h[el] = v;
-			}
-			s.erase(e1);
-			s.erase(e2);
-		}
-	}
-	vector<array<int, 2>> e;
-	for (int i = 0; i < n; i++) {
-		e.push_back({i, (i + 1) % n});
-	}
-	e.insert(e.end(), d.begin(), d.end());
-	sort(e.begin(), e.end());
-	e.erase(unique(e.begin(), e.end()), e.end());
-	int E = e.size();
-	vector<vector<int>> g(n);
-	vector<int> to(2 * E), nx(2 * E);
-	for (int i = 0; i < E; i++) {
-		g[e[i][0]].push_back(2 * i);
-		g[e[i][1]].push_back(2 * i + 1);
-		to[2 * i] = e[i][1];
-		to[2 * i + 1] = e[i][0];
-	}
-	for (int u = 0; u < n; u++) {
-		sort(g[u].begin(), g[u].end(), [&](int x, int y) {
-			return (to[x] - u + n) % n < (to[y] - u + n) % n;
-		});
-		int m = g[u].size();
-		for (int i = 0; i < m; i++) {
-			nx[g[u][i] ^ 1] = g[u][(i + m - 1) % m];
-		}
-	}
-	vector<char> vs(2 * E);
-	for (int x = 1; !vs[x]; x = nx[x]) {
-		vs[x] = 1;
-	}
-	vector<array<int, 3>> ans;
-	auto put = [&](int a, int b, int c) {
-		if (crs(a, b, c) < 0) {
-			swap(b, c);
-		}
-		ans.push_back({a, b, c});
-	};
-	for (int i = 0; i < 2 * E; i++) {
-		if (vs[i]) {
-			continue;
-		}
-		vector<int> f;
-		for (int x = i; !vs[x]; x = nx[x]) {
-			vs[x] = 1;
-			f.push_back(to[x ^ 1]);
-		}
-		int k = min_element(f.begin(), f.end(), cmpy) - f.begin();
-		int bt = max_element(f.begin(), f.end(), cmpy) - f.begin();
-		deque<int> q(1, f[k]);
-		int a = (k + 1) % f.size(), b = (k + f.size() - 1) % f.size();
-		while (a != bt || b != bt) {
-			int u, s = 0;
-			if (b == bt || (a != bt && Y[f[a]] > Y[f[b]])) {
-				u = f[a];
-				a = (a + 1) % f.size();
-			} else {
-				u = f[b];
-				b = (b + f.size() - 1) % f.size();
-				s = 1;
-			}
-			if (s == 0) {
-				while (q.size() >= 2 && crs(u, q[0], q[1]) < 0) {
-					put(u, q[0], q[1]);
-					q.pop_front();
-				}
-				q.push_front(u);
-			} else {
-				while (q.size() >= 2 && crs(q[q.size() - 2], q.back(), u) < 0) {
-					put(q[q.size() - 2], q.back(), u);
-					q.pop_back();
-				}
-				q.push_back(u);
+		int a = (v + n - 1) % n, b = (v + 1) % n;
+		bool l = cmp(a, v), r = cmp(b, v);
+		for (auto u : {a, b}) {
+			if (cmp(u, v)) {
+				add({u, v}, v);
+				s.erase({u, v});
 			}
 		}
-		int qs = q.size();
-		for (int j = 0; j + 1 < qs; j++) {
-			put(f[bt], q[j], q[j + 1]);
+		if (l != r || crs(a, v, b) < 0) {
+			auto it = s.lower_bound({v, v});
+			if (!l || r) {
+				add(*prev(it), v);
+			}
+			if (!r || l) {
+				add(*it, v);
+			}
+		}
+		for (auto u : {a, b}) {
+			if (cmp(v, u)) {
+				s.emplace(v, u);
+				add({v, u}, v);
+			}
 		}
 	}
 	return ans;
