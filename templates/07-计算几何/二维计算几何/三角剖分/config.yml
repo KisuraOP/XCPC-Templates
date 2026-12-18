@@ -1,7 +1,9 @@
 contents:
   - name: 耳切法 O(n^2)
     code: Triangulation_Ear.cpp
-  - name: O(n log n)
+  - name: 简单多边形三角剖分 O(n log n)
     code: Triangulation_NLogN.cpp
+  - name: 点集 Delaunay 三角剖分 O(n log n)
+    code: Triangulation_Points.cpp
   - name: 编号已有的三角剖分
     code: Triangulation.cpp
