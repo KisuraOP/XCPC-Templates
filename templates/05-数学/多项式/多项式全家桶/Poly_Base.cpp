@@ -42,12 +42,9 @@ vector<int> poly_deriv(vector<int> a) {
 vector<int> invt{0, 1};
 void pre_inv(int n) {
 	int sz = invt.size();
-	if (n <= sz) {
-		return;
-	}
-	invt.resize(n);
+	invt.resize(max(sz, n));
 	for (int i = sz; i < n; i++) {
-		invt[i] = (mod - invt[mod % i] * (mod / i) % mod) % mod;
+		invt[i] = mod - invt[mod % i] * (mod / i) % mod;
 	}
 }
 vector<int> poly_integral(vector<int> a) {

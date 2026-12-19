@@ -18,21 +18,19 @@ vector<int> poly_interpolate(const vector<array<int, 2>> &p) {
 	if (n == 1) {
 		return {(p[0][1] % mod + mod) % mod};
 	}
-	vector<int> X(n), Y(n);
+	vector<int> X(n);
 	for (int i = 0; i < n; ++i) {
 		X[i] = (p[i][0] % mod + mod) % mod;
-		Y[i] = (p[i][1] % mod + mod) % mod;
 	}
 	ptr.assign(4 * n, {});
 	build_ptr(1, 0, n - 1, X);
-	vector<int> F = poly_deriv(ptr[1]);
-	vector<int> G(n), V(n);
-	calc_ptr(F, 1, 0, n - 1, X, G);
+	vector<int> G(n);
+	calc_ptr(poly_deriv(ptr[1]), 1, 0, n - 1, X, G);
 	for (int i = 0; i < n; ++i) {
-		int inv = qpow(G[i], mod - 2);
-		V[i] = Y[i] * inv % mod;
+		int y = (p[i][1] % mod + mod) % mod;
+		G[i] = y * qpow(G[i], mod - 2) % mod;
 	}
-	auto res = solve_interp(1, 0, n - 1, V);
+	auto res = solve_interp(1, 0, n - 1, G);
 	res.resize(n, 0);
 	return res;
 }

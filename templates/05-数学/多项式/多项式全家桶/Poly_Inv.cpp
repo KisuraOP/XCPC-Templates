@@ -6,21 +6,18 @@ vector<int> poly_inv(const vector<int> &a, int n) {
 		return {};
 	}
 	vector<int> b = {qpow(a[0], mod - 2)};
-	int k = 1;
-	while (k < n) {
-		k <<= 1;
-		vector<int> c(a.begin(), a.begin() + min((int)a.size(), k));
-		c = c * b;
-		c.resize(k);
-		for (auto &x : c) {
-			x = mod - x;
+	int m = a.size();
+	for (int k = 1; k < n; k <<= 1) {
+		vector<int> c(a.begin(), a.begin() + min(m, 2 * k));
+		c.resize(4 * k);
+		b.resize(4 * k);
+		dft(c);
+		dft(b);
+		for (int i = 0; i < 4 * k; i++) {
+			b[i] = b[i] * (mod + 2 - b[i] * c[i] % mod) % mod;
 		}
-		c[0] += 2;
-		if (c[0] >= mod) {
-			c[0] -= mod;
-		}
-		b = b * c;
-		b.resize(k);
+		idft(b);
+		b.resize(2 * k);
 	}
 	b.resize(n);
 	return b;

@@ -6,15 +6,14 @@ vector<int> poly_shift(const vector<int> &A, int c) {
 	}
 	init(d);
 	vector<int> f(d + 1), g(d + 1);
-	for (int i = 0; i <= d; i++) {
+	for (int i = 0, t = 1; i <= d; i++, t = t * c % mod) {
 		f[d - i] = A[i] * fac[i] % mod;
-		g[i] = qpow(c, i) * invfac[i] % mod;
+		g[i] = t * invfac[i] % mod;
 	}
 	auto h = f * g;
-	vector<int> B(d + 1);
 	for (int j = 0; j <= d; j++) {
-		B[j] = h[d - j] * invfac[j] % mod;
+		f[j] = h[d - j] * invfac[j] % mod;
 	}
-	return B;
+	return f;
 }
 

@@ -9,17 +9,14 @@ pair<vector<int>, vector<int>> poly_div(vector<int> a, vector<int> b) {
 	if (n < m) {
 		return {{0}, a};
 	}
-	auto ar = a, br = b;
-	reverse(ar.begin(), ar.end());
-	reverse(br.begin(), br.end());
 	int len = n - m + 1;
-	auto br_inv = poly_inv(br, len);
-	auto qr = ar * br_inv;
+	vector<int> ar(a.rbegin(), a.rbegin() + len), br(b.rbegin(), b.rend());
+	auto qr = ar * poly_inv(br, len);
 	qr.resize(len);
 	reverse(qr.begin(), qr.end());
 	return {qr, a - qr * b};
 }
-vector<int> operator%(vector<int> a, vector<int> b) {
+vector<int> operator%(const vector<int> &a, const vector<int> &b) {
 	return poly_div(a, b).second;
 }
 int eval(const vector<int> &F, int x) {

@@ -13,35 +13,21 @@ int qpow(int k, int n) {
 
 // ---------- 多项式乘法 (NTT) ----------
 
-const int Ginv = qpow(G, mod - 2);
-vector<int> rt = {0, 1}, irt = {0, 1};
+vector<int> rt{0, 1};
 
 void init_rt(int n) {
-	int sz = rt.size();
-	if (sz >= n) {
-		return;
-	}
-	while (sz < n) {
-		sz <<= 1;
-	}
-	rt.resize(sz);
-	irt.resize(sz);
-	for (int k = 2; k < sz; k <<= 1) {
+	for (int k = rt.size(); k < n; k <<= 1) {
+		rt.resize(2 * k);
 		int z = qpow(G, (mod - 1) / (2 * k));
-		int iz = qpow(Ginv, (mod - 1) / (2 * k));
-		for (int j = 0; j < k; j += 2) {
-			rt[k + j] = rt[(k >> 1) + (j >> 1)];
-			rt[k + j + 1] = rt[k + j] * z % mod;
-			irt[k + j] = irt[(k >> 1) + (j >> 1)];
-			irt[k + j + 1] = irt[k + j] * iz % mod;
+		for (int j = k; j < 2 * k; j += 2) {
+			rt[j] = rt[j >> 1];
+			rt[j + 1] = rt[j] * z % mod;
 		}
 	}
 }
 void dft(vector<int> &a) {
 	int n = a.size();
-	if (rt.size() < n) {
-		init_rt(n);
-	}
+	init_rt(n);
 	for (int k = n >> 1; k > 0; k >>= 1) {
 		for (int i = 0; i < n; i += 2 * k) {
 			const int* w = &rt[k];
@@ -57,9 +43,12 @@ void dft(vector<int> &a) {
 }
 void idft(vector<int> &a) {
 	int n = a.size();
+	if (n < 2) {
+		return;
+	}
 	for (int k = 1; k < n; k <<= 1) {
 		for (int i = 0; i < n; i += 2 * k) {
-			const int* w = &irt[k];
+			const int* w = &rt[k];
 			for (int j = 0; j < k; j++) {
 				int u = a[i + j];
 				int v = a[i + j + k] * w[j] % mod;
@@ -69,7 +58,8 @@ void idft(vector<int> &a) {
 			}
 		}
 	}
-	int inv = qpow(n, mod - 2);
+	reverse(a.begin() + 1, a.end());
+	int inv = mod - (mod - 1) / n;
 	for (int i = 0; i < n; i++) {
 		a[i] = a[i] * inv % mod;
 	}

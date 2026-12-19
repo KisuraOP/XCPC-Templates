@@ -4,23 +4,16 @@
 // 要求: a[0] == 0
 vector<int> poly_exp(vector<int> a, int n) {
 	assert(a.empty() || a[0] == 0);
-	if (n == 0) {
-		return {};
-	}
-	vector<int> b = {1};
-	a.resize(n);
-	int k = 1;
-	while (k < n) {
-		k <<= 1;
-		auto lb = poly_log(b, k);
-		vector<int> c(a.begin(), a.begin() + min((int)a.size(), k));
-		c.resize(k, 0);
-		for (int i = 1; i < k; i++) {
-			c[i] = (c[i] - lb[i] + mod) % mod;
+	vector<int> b{1};
+	int m = a.size();
+	for (int k = 1; k < n; k <<= 1) {
+		auto c = poly_log(b, 2 * k);
+		for (int i = 1; i < 2 * k; i++) {
+			c[i] = ((i < m ? a[i] : 0) - c[i] + mod) % mod;
 		}
 		c[0] = 1;
 		b = b * c;
-		b.resize(k);
+		b.resize(2 * k);
 	}
 	b.resize(n);
 	return b;
