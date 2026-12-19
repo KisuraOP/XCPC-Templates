@@ -6,7 +6,7 @@ void exgcd(int a, int b, int &d, int &x, int &y) {
 		x = 1;
 		y = 0;
 	} else {
-		exgcd(b, a%b, d, y, x);
+		exgcd(b, a % b, d, y, x);
 		y -= x * (a / b);
 	}
 }
