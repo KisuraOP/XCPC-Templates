@@ -20,18 +20,17 @@ for (int i = 0; i < n - 3; i++) {
 	E.push_back({x, y});
 	Add(x, y);
 }
-for (int x = 1; x <= n; x++) {
-	sort(adj[x].begin(), adj[x].end());
-	for (auto &y : adj[x]) {
-		if (y > n) {
-			y -= n;
+for (int i = 1; i <= n; i++) {
+	auto &v = adj[i];
+	sort(v.begin(), v.end());
+	for (auto &x : v) {
+		if (x > n) {
+			x -= n;
 		}
 	}
-}
-for (int i = 1; i <= n; i++) {
-	for (int j = 1; j < adj[i].size(); j++) {
-		int x = adj[i][j - 1];
-		int y = adj[i][j];
+	int m = v.size();
+	for (int j = 1; j < m; j++) {
+		int x = v[j - 1], y = v[j];
 		pv[y][x] = i;
 	}
 }

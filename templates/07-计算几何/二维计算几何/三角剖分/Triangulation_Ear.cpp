@@ -13,8 +13,8 @@ vector<array<int, 3>> triangulate(vector<P> p) {
 	int n = p.size();
 	vector<array<int, 3>> ans;
 	vector<int> L(n), R(n), q;
-	vector<char> ok(n, 1);
 	for (int i = 0; i < n; i++) {
+		q.push_back(i);
 		L[i] = (i + n - 1) % n;
 		R[i] = (i + 1) % n;
 	}
@@ -35,37 +35,19 @@ vector<array<int, 3>> triangulate(vector<P> p) {
 		}
 		return true;
 	};
-	for (int i = 0; i < n; i++) {
-		if (ear(i)) {
-			q.push_back(i);
-		}
-	}
-	int cnt = n;
-	while (cnt > 3) {
-		while (!q.empty() && (!ok[q.back()] || !ear(q.back()))) {
+	for (int cnt = n; cnt > 2; cnt--) {
+		while (R[q.back()] < 0 || !ear(q.back())) {
 			q.pop_back();
 		}
 		int v = q.back();
 		q.pop_back();
 		int a = L[v], b = R[v];
 		ans.push_back({a, v, b});
-		ok[v] = 0;
+		R[v] = -1;
 		R[a] = b;
 		L[b] = a;
-		cnt--;
-		if (cnt > 3) {
-			if (ear(a)) {
-				q.push_back(a);
-			}
-			if (ear(b)) {
-				q.push_back(b);
-			}
-		}
+		q.push_back(a);
+		q.push_back(b);
 	}
-	int i = 0;
-	while (!ok[i]) {
-		i++;
-	}
-	ans.push_back({i, R[i], R[R[i]]});
 	return ans;
 }

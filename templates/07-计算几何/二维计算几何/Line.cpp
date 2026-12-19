@@ -1,7 +1,7 @@
 /*
 直线与线段（Line.cpp）
 Line.cpp
-└─ Point.cpp：P（+、-、*、<）、T、cross、dot、eps、len、sgn
+└─ Point.cpp：P（+、-、*、<）、T、cross、dot、eps、len、dis、sgn
 
 L l(p, q) 表示过 p、q 的有向直线，p -> q 左侧为正向半平面。
 S s(p, q) 表示线段 pq。
@@ -33,11 +33,11 @@ int side(L l, P p) {
 }
 
 bool on_line(P p, L l) {
-	return sgn(cross(l.b - l.a, p - l.a)) == 0;
+	return side(l, p) == 0;
 }
 
 bool on_seg(P p, S s) {
-	if (sgn(cross(s.b - s.a, p - s.a)) != 0) {
+	if (!on_line(p, L(s.a, s.b))) {
 		return false;
 	}
 	return min(s.a.x, s.b.x) - eps <= p.x && p.x <= max(s.a.x, s.b.x) + eps
@@ -45,10 +45,7 @@ bool on_seg(P p, S s) {
 }
 
 bool on_seg_strict(P p, S s) {
-	if (len(s.b - s.a) <= eps) {
-		return false;
-	}
-	return dis(p, s.a) > eps && dis(p, s.b) > eps && on_seg(p, s);
+	return len(s.b - s.a) > eps && dis(p, s.a) > eps && dis(p, s.b) > eps && on_seg(p, s);
 }
 
 P line_inter(L a, L b) {
@@ -78,23 +75,13 @@ bool seg_line(S s, L l) {
 int seg_inter(S a, S b, P &p, P &q) {
 	p = q = P();
 	P u = a.b - a.a, v = b.b - b.a;
-	if (len(u) <= eps && len(v) <= eps) {
-		if (dis(a.a, b.a) <= eps) {
-			p = q = a.a;
-			return 2;
+	double la = len(u), lb = len(v);
+	if (la <= eps || lb <= eps) {
+		if (la > eps) {
+			swap(a, b);
 		}
-		return 0;
-	}
-	if (len(u) <= eps) {
-		if (on_seg(a.a, b)) {
+		if (la <= eps && lb <= eps ? dis(a.a, b.a) <= eps : on_seg(a.a, b)) {
 			p = q = a.a;
-			return 2;
-		}
-		return 0;
-	}
-	if (len(v) <= eps) {
-		if (on_seg(b.a, a)) {
-			p = q = b.a;
 			return 2;
 		}
 		return 0;
@@ -121,26 +108,17 @@ int seg_inter(S a, S b, P &p, P &q) {
 		}
 		return 3;
 	}
-	if (on_seg(a.a, b)) {
-		p = q = a.a;
-		return 2;
+	for (auto [x, y] : {pair{a, b}, pair{b, a}}) {
+		for (auto z : {x.a, x.b}) {
+			if (on_seg(z, y)) {
+				p = q = z;
+				return 2;
+			}
+		}
 	}
-	if (on_seg(a.b, b)) {
-		p = q = a.b;
-		return 2;
-	}
-	if (on_seg(b.a, a)) {
-		p = q = b.a;
-		return 2;
-	}
-	if (on_seg(b.b, a)) {
-		p = q = b.b;
-		return 2;
-	}
-	int x1 = sgn(cross(u, b.a - a.a)), x2 = sgn(cross(u, b.b - a.a));
-	int y1 = sgn(cross(v, a.a - b.a)), y2 = sgn(cross(v, a.b - b.a));
-	if (x1 * x2 < 0 && y1 * y2 < 0) {
-		p = q = line_inter(L(a.a, a.b), L(b.a, b.b));
+	L x(a.a, a.b), y(b.a, b.b);
+	if (side(x, b.a) * side(x, b.b) < 0 && side(y, a.a) * side(y, a.b) < 0) {
+		p = q = line_inter(x, y);
 		return 1;
 	}
 	return 0;

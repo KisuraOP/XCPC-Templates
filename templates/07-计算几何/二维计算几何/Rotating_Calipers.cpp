@@ -1,76 +1,49 @@
 /*
 旋转卡壳（Rotating_Calipers.cpp）
 Rotating_Calipers.cpp
-└─ Point.cpp：P（-、<）、T、cross、dis2、len、len2、sgn
+└─ Point.cpp：P（-、<、==）、T、dis2、len
 
-diameter(p) 返回 p 的直径平方。
-width(p) 返回 p 的最小宽度。
-p 为逆时针凸多边形。
-复杂度 O(n)。
-
-T = double 时注意精度问题。
+p 为逆时针凸多边形，T = double 时注意精度问题。
+diameter(p) 返回直径平方，width(p) 返回最小宽度。
+calipers(p) 同时返回 {直径平方, 最小宽度}。
+时间复杂度 O(n)。
 */
-T diameter(vector<P> &p) {
+pair<T, double> calipers(vector<P> &p) {
 	int n = p.size();
-	if (n == 0) {
-		return 0;
+	if (n < 2) {
+		return {0, 0};
 	}
-	T ar = 0;
-	for (int i = 0; i < n; i++) {
-		ar += cross(p[i] - p[0], p[(i + 1) % n] - p[0]);
-	}
-	if (sgn(ar) == 0) {
-		P lo = p[0], hi = p[0];
-		for (auto x : p) {
-			if (x < lo) {
-				lo = x;
-			}
-			if (hi < x) {
-				hi = x;
-			}
-		}
-		return dis2(lo, hi);
-	}
-	T ans = 0;
+	auto [lo, hi] = minmax_element(p.begin(), p.end());
+	T d = dis2(*lo, *hi);
+	double w = numeric_limits<double>::max();
 	int j = 1;
 	for (int i = 0; i < n; i++) {
-		int ni = (i + 1) % n;
-		P e = p[ni] - p[i];
-		if (sgn(len2(e)) == 0) {
+		P a = p[i], b = p[(i + 1) % n];
+		if (a == b) {
 			continue;
 		}
-		ans = max(ans, max(dis2(p[j], p[i]), dis2(p[j], p[ni])));
-		while (sgn(cross(e, p[(j + 1) % n] - p[i]) - cross(e, p[j] - p[i])) >= 0) {
-			j = (j + 1) % n;
-			ans = max(ans, max(dis2(p[j], p[i]), dis2(p[j], p[ni])));
+		P e = b - a;
+		auto det = [&](P u, P v) -> T {
+			using R = __float128;
+			return (R(b.x) - a.x) * (R(v.y) - u.y) - (R(b.y) - a.y) * (R(v.x) - u.x);
+		};
+		while (true) {
+			P x = p[j % n];
+			d = max({d, dis2(a, x), dis2(b, x)});
+			if (j + 1 >= i + n || det(x, p[(j + 1) % n]) < 0) {
+				w = min(w, det(a, x) / len(e));
+				break;
+			}
+			j++;
 		}
 	}
-	return ans;
+	return {d, *lo == *hi ? 0 : w};
+}
+
+T diameter(vector<P> &p) {
+	return calipers(p).first;
 }
 
 double width(vector<P> &p) {
-	int n = p.size();
-	T ar = 0;
-	for (int i = 0; i < n; i++) {
-		ar += cross(p[i] - p[0], p[(i + 1) % n] - p[0]);
-	}
-	if (sgn(ar) == 0) {
-		return 0;
-	}
-	double ans = numeric_limits<double>::max();
-	int j = 1;
-	for (int i = 0; i < n; i++) {
-		int ni = (i + 1) % n;
-		P e = p[ni] - p[i];
-		if (sgn(len2(e)) == 0) {
-			continue;
-		}
-		T h = cross(e, p[j] - p[i]);
-		while (sgn(cross(e, p[(j + 1) % n] - p[i]) - h) >= 0) {
-			j = (j + 1) % n;
-			h = cross(e, p[j] - p[i]);
-		}
-		ans = min(ans, h / len(e));
-	}
-	return ans;
+	return calipers(p).second;
 }

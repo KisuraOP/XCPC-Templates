@@ -51,11 +51,8 @@ double dis(P3 p, P3 a, P3 b) {
 double dis(L3 u, L3 v) {
 	P3 a = u.b - u.a, b = v.b - v.a;
 	double la = len(a), lb = len(b);
-	if (la <= eps && lb <= eps) {
-		return dis(u.a, v.a);
-	}
 	if (la <= eps) {
-		return dis(u.a, v);
+		return lb <= eps ? dis(u.a, v.a) : dis(u.a, v);
 	}
 	if (lb <= eps) {
 		return dis(v.a, u);
@@ -75,20 +72,19 @@ double angle(P3 a, P3 b) {
 	return atan2l(cross_len(a, b), dot(a, b));
 }
 
-double angle(L3 u, L3 v) {
-	P3 a = u.b - u.a, b = v.b - v.a;
+double acute_angle(P3 a, P3 b) {
 	if (is_zero(a) || is_zero(b)) {
 		return 0;
 	}
 	return atan2l(cross_len(a, b), fabsl(dot(a, b)));
 }
 
+double angle(L3 u, L3 v) {
+	return acute_angle(u.b - u.a, v.b - v.a);
+}
+
 double angle(Plane u, Plane v) {
-	P3 a = normal(u), b = normal(v);
-	if (is_zero(a) || is_zero(b)) {
-		return 0;
-	}
-	return atan2l(cross_len(a, b), fabsl(dot(a, b)));
+	return acute_angle(normal(u), normal(v));
 }
 
 double angle(L3 l, Plane s) {

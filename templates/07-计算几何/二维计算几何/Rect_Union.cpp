@@ -9,8 +9,8 @@ long long rect_union(vector<array<int, 4>> a) {
 	vector<array<int, 4>> e;
 	vector<int> y;
 	for (auto r : a) {
-		int x1 = min(r[0], r[2]), x2 = max(r[0], r[2]);
-		int y1 = min(r[1], r[3]), y2 = max(r[1], r[3]);
+		auto [x1, x2] = minmax(r[0], r[2]);
+		auto [y1, y2] = minmax(r[1], r[3]);
 		if (x1 == x2 || y1 == y2) {
 			continue;
 		}
@@ -26,8 +26,7 @@ long long rect_union(vector<array<int, 4>> a) {
 	sort(y.begin(), y.end());
 	y.erase(unique(y.begin(), y.end()), y.end());
 	int m = y.size() - 1;
-	vector<int> c(4 * m + 4);
-	vector<long long> len(4 * m + 4);
+	vector<int> c(4 * m), len(4 * m);
 	auto add = [&](auto self, int p, int l, int r, int L, int R, int v) -> void {
 		if (L <= l && r <= R) {
 			c[p] += v;
@@ -46,15 +45,13 @@ long long rect_union(vector<array<int, 4>> a) {
 			len[p] = l == r ? 0 : len[p * 2] + len[p * 2 + 1];
 		}
 	};
-	long long ans = 0;
-	int k = e.size();
-	for (int i = 0; i < k; i++) {
-		if (i > 0) {
-			ans += (e[i][0] - e[i - 1][0]) * len[1];
-		}
-		int l = lower_bound(y.begin(), y.end(), e[i][1]) - y.begin();
-		int r = lower_bound(y.begin(), y.end(), e[i][2]) - y.begin() - 1;
-		add(add, 1, 0, m - 1, l, r, e[i][3]);
+	int ans = 0, last = e[0][0];
+	for (auto [x, a, b, d] : e) {
+		ans += (x - last) * len[1];
+		last = x;
+		int l = lower_bound(y.begin(), y.end(), a) - y.begin();
+		int r = lower_bound(y.begin(), y.end(), b) - y.begin();
+		add(add, 1, 0, m - 1, l, r - 1, d);
 	}
 	return ans;
 }

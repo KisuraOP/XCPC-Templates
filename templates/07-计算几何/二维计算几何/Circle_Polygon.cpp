@@ -30,18 +30,13 @@ double area_inter(C c, vector<P> p) {
 			continue;
 		}
 		vector<P> t = c.inter(L(a, b));
-		if (ia) {
+		if (ia || ib) {
 			if (t.empty()) {
 				continue;
 			}
-			P q = t.back();
-			ans += cross(u, q - c.o) / 2 + s * c.r * c.r * ang(q - c.o, v) / 2;
-		} else if (ib) {
-			if (t.empty()) {
-				continue;
-			}
-			P q = t.front();
-			ans += cross(q - c.o, v) / 2 + s * c.r * c.r * ang(u, q - c.o) / 2;
+			P q = (ia ? t.back() : t.front()) - c.o;
+			double z = ia ? cross(u, q) : cross(q, v);
+			ans += z / 2 + s * c.r * c.r * ang(q, ia ? v : u) / 2;
 		} else if (t.size() == 2 && dis(c.o, S(a, b)) <= c.r + eps) {
 			ans += cross(t[0] - c.o, t[1] - c.o) / 2;
 			ans += s * c.r * c.r * (ang(u, t[0] - c.o) + ang(v, t[1] - c.o)) / 2;

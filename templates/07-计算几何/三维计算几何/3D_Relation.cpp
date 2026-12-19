@@ -26,7 +26,7 @@ bool coplanar(P3 a, P3 b, P3 c, P3 d) {
 }
 
 bool on_line(P3 p, L3 l) {
-	return is_zero(cross(l.b - l.a, p - l.a));
+	return collinear(l.a, l.b, p);
 }
 
 bool on_seg(P3 p, L3 l) {
@@ -46,7 +46,7 @@ bool on_seg_strict(P3 p, L3 l) {
 }
 
 bool on_plane(P3 p, Plane s) {
-	return sgn(det(s.b - s.a, s.c - s.a, p - s.a)) == 0;
+	return coplanar(s.a, s.b, s.c, p);
 }
 
 int side(Plane s, P3 p) {
@@ -61,32 +61,30 @@ int axis(P3 a) {
 }
 
 T proj_ori(P3 a, P3 b, P3 c, int k) {
-	if (k == 0) {
-		return (b.y - a.y) * (c.z - a.z) - (b.z - a.z) * (c.y - a.y);
-	}
+	P3 n = cross(b - a, c - a);
 	if (k == 1) {
-		return (b.x - a.x) * (c.z - a.z) - (b.z - a.z) * (c.x - a.x);
+		return -n.y;
 	}
-	return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+	return k == 0 ? n.x : n.z;
 }
 
-bool in_tri(P3 p, P3 a, P3 b, P3 c) {
+bool in_tri_impl(P3 p, P3 a, P3 b, P3 c, bool strict) {
 	P3 n = cross(b - a, c - a);
 	if (is_zero(n)) {
-		return on_seg(p, far_pair(a, b, c));
+		return !strict && on_seg(p, far_pair(a, b, c));
 	}
-	if (sgn(det(b - a, c - a, p - a)) != 0) {
+	if (!coplanar(a, b, c, p)) {
 		return false;
 	}
-	int k = axis(n);
-	int o = sgn(proj_ori(a, b, c, k));
+	int k = axis(n), o = sgn(proj_ori(a, b, c, k));
 	int x = sgn(proj_ori(a, b, p, k));
 	int y = sgn(proj_ori(b, c, p, k));
 	int z = sgn(proj_ori(c, a, p, k));
-	if (o > 0) {
-		return x >= 0 && y >= 0 && z >= 0;
-	}
-	return x <= 0 && y <= 0 && z <= 0;
+	return min({o * x, o * y, o * z}) >= strict;
+}
+
+bool in_tri(P3 p, P3 a, P3 b, P3 c) {
+	return in_tri_impl(p, a, b, c, false);
 }
 
 bool in_tri(P3 p, Plane s) {
@@ -94,19 +92,7 @@ bool in_tri(P3 p, Plane s) {
 }
 
 bool in_tri_strict(P3 p, P3 a, P3 b, P3 c) {
-	P3 n = cross(b - a, c - a);
-	if (is_zero(n) || sgn(det(b - a, c - a, p - a)) != 0) {
-		return false;
-	}
-	int k = axis(n);
-	int o = sgn(proj_ori(a, b, c, k));
-	int x = sgn(proj_ori(a, b, p, k));
-	int y = sgn(proj_ori(b, c, p, k));
-	int z = sgn(proj_ori(c, a, p, k));
-	if (o > 0) {
-		return x > 0 && y > 0 && z > 0;
-	}
-	return x < 0 && y < 0 && z < 0;
+	return in_tri_impl(p, a, b, c, true);
 }
 
 bool in_tri_strict(P3 p, Plane s) {
@@ -126,8 +112,7 @@ bool opposite_side(P3 p1, P3 p2, L3 l) {
 }
 
 bool same_side(P3 p1, P3 p2, Plane s) {
-	int a = side(s, p1), b = side(s, p2);
-	return a != 0 && b != 0 && a == b;
+	return side(s, p1) * side(s, p2) > 0;
 }
 
 bool opposite_side(P3 p1, P3 p2, Plane s) {

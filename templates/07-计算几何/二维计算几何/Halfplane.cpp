@@ -1,117 +1,89 @@
 /*
 半平面交（Halfplane.cpp）
 Halfplane.cpp
-├─ Point.cpp：P（-、<）、T、ang_cmp、cross、dis、dot、eps、len2、sgn
-└─ Line.cpp：L、dis、line_inter、side
-需 T = double。
+├─ Point.cpp：P（-、==、<）、T、half
+└─ Line.cpp：L
+需 T = double，注意精度问题。
 
-halfplane(l, lim = 1e9) 返回若干有向直线的左半平面交（限制在 [-lim, lim]^2 内），顶点按逆时针排列。
-lim 为坐标绝对值上限。
-复杂度 O(n log n)。
+halfplane(l, lim = 1e9) 返回有向直线左侧与 [-lim, lim]^2 的交。
+忽略零方向，顶点按逆时针排列，无面积时返回空。
+时间复杂度 O(n log n)。
 */
-bool hp_out(L a, L b, L c) {
-	P x = line_inter(b, c);
-	return side(a, x) < 0;
-}
-
 vector<P> halfplane(vector<L> l, T lim = 1e9) {
 	if (lim <= 0) {
 		return {};
 	}
-	l.push_back(L(P(-lim, -lim), P(lim, -lim)));
-	l.push_back(L(P(lim, -lim), P(lim, lim)));
-	l.push_back(L(P(lim, lim), P(-lim, lim)));
-	l.push_back(L(P(-lim, lim), P(-lim, -lim)));
-	vector<L> ls;
-	for (auto x : l) {
-		if (sgn(len2(x.b - x.a)) != 0) {
-			ls.push_back(x);
+	P a(-lim, -lim), b(lim, -lim), c(lim, lim), d(-lim, lim);
+	l.insert(l.end(), {L(a, b), L(b, c), L(c, d), L(d, a)});
+	using R = __float128;
+	struct H {
+		R a, b, c;
+	};
+	vector<H> h;
+	vector<tuple<int, R, R, int>> ord;
+	for (auto [u, v] : l) {
+		if (u == v) {
+			continue;
 		}
+		P e = v - u;
+		R x = R(u.y) - v.y, y = R(v.x) - u.x;
+		R z = R(u.y) * v.x - R(u.x) * v.y;
+		R k = x ? y / x : -numeric_limits<T>::infinity();
+		R t = x ? x : y;
+		ord.emplace_back(half(e), k, -z / (t < 0 ? -t : t), h.size());
+		h.push_back({x, y, z});
 	}
-	sort(ls.begin(), ls.end(), [](L a, L b) {
-		P u = a.b - a.a, v = b.b - b.a;
-		if (cross(u, v) == 0 && dot(u, v) > 0) {
-			return side(a, b.a) < 0;
+	sort(ord.begin(), ord.end());
+	auto meet = [](H u, H v) {
+		return H{u.c * v.b - u.b * v.c, u.a * v.c - u.c * v.a, u.a * v.b - u.b * v.a};
+	};
+	auto out = [&](H u, H v, H w) {
+		auto [x, y, z] = meet(u, v);
+		R a = w.a * x, b = w.b * y, c = w.c * z;
+		R err = max({a, -a, b, -b, c, -c}) * 1e-31L;
+		return a + b - c <= err;
+	};
+	deque<H> q;
+	int n = ord.size();
+	for (int i = 0; i < n; i++) {
+		auto [s, k, t, id] = ord[i];
+		if (i && get<0>(ord[i - 1]) == s && get<1>(ord[i - 1]) == k) {
+			continue;
 		}
-		return ang_cmp(u, v);
-	});
-	deque<L> q;
-	for (int i = 0; i < ls.size(); i++) {
-		P v = ls[i].b - ls[i].a;
-		if (i > 0) {
-			P w = ls[i - 1].b - ls[i - 1].a;
-			if (cross(w, v) == 0 && dot(w, v) > 0) {
-				continue;
-			}
-		}
-		while (q.size() > 1 && hp_out(ls[i], q.back(), q[q.size() - 2])) {
+		H w = h[id];
+		while (q.size() > 1 && out(q[q.size() - 2], q.back(), w)) {
 			q.pop_back();
 		}
-		while (q.size() > 1 && hp_out(ls[i], q[0], q[1])) {
+		while (q.size() > 1 && out(q[0], q[1], w)) {
 			q.pop_front();
 		}
-		if (!q.empty() && cross(q.back().b - q.back().a, v) <= 0) {
+		if (!q.empty() && meet(q.back(), w).c <= 0) {
 			return {};
 		}
-		q.push_back(ls[i]);
+		q.push_back(w);
 	}
-	while (q.size() > 1 && hp_out(q[0], q.back(), q[q.size() - 2])) {
+	while (q.size() > 2 && out(q[q.size() - 2], q.back(), q.front())) {
 		q.pop_back();
 	}
-	while (q.size() > 1 && hp_out(q.back(), q[0], q[1])) {
+	while (q.size() > 2 && out(q[0], q[1], q.back())) {
 		q.pop_front();
 	}
-	if (q.size() < 3) {
+	vector<P> p;
+	n = q.size();
+	if (n < 3 || meet(q.back(), q.front()).c <= 0) {
 		return {};
 	}
-	for (int i = 0; i < q.size(); i++) {
-		L a = q[i], b = q[(i + 1) % q.size()];
-		if (sgn(cross(a.b - a.a, b.b - b.a)) == 0) {
-			return {};
-		}
+	for (int i = 0; i < n; i++) {
+		auto [x, y, z] = meet(q[i], q[(i + 1) % n]);
+		p.emplace_back(x / z, y / z);
 	}
-	vector<P> r;
-	for (int i = 0; i < q.size(); i++) {
-		r.push_back(line_inter(q[i], q[(i + 1) % q.size()]));
+	p.erase(unique(p.begin(), p.end()), p.end());
+	if (p.front() == p.back()) {
+		p.pop_back();
 	}
-	vector<P> c;
-	for (auto x : r) {
-		if (c.empty() || dis(c.back(), x) > eps) {
-			c.push_back(x);
-		}
-	}
-	while (c.size() > 1 && dis(c.front(), c.back()) <= eps) {
-		c.pop_back();
-	}
-	if (c.size() < 3) {
+	if (p.size() < 3) {
 		return {};
 	}
-	int k = 0;
-	for (int i = 1; i < c.size(); i++) {
-		if (c[i] < c[k]) {
-			k = i;
-		}
-	}
-	rotate(c.begin(), c.begin() + k, c.end());
-	vector<P> s;
-	for (auto x : c) {
-		while (s.size() >= 2 && sgn(cross(s.back() - s[s.size() - 2], x - s.back())) == 0) {
-			s.pop_back();
-		}
-		s.push_back(x);
-	}
-	while (s.size() >= 3 && sgn(cross(s.back() - s[s.size() - 2], s[0] - s.back())) == 0) {
-		s.pop_back();
-	}
-	if (s.size() < 3) {
-		return {};
-	}
-	T a2 = 0;
-	for (int i = 0; i < s.size(); i++) {
-		a2 += cross(s[i] - s[0], s[(i + 1) % s.size()] - s[0]);
-	}
-	if (sgn(a2) == 0) {
-		return {};
-	}
-	return s;
+	rotate(p.begin(), min_element(p.begin(), p.end()), p.end());
+	return p;
 }

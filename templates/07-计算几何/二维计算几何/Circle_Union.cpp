@@ -30,20 +30,14 @@ vector<double> area_union(vector<C> c) {
 		}
 		mul[j]++;
 	}
-	if (!m) {
-		return ans;
-	}
 	using Q = __float128;
 	vector<Q> sum(n);
 	for (int i = 0; i < m; i++) {
 		Q r = v[i].r, x = v[i].o.x, y = v[i].o.y;
 		int cnt = 0;
 		auto key = [](Q x, Q y) {
-			if (y > 0) {
-				return pair<int, Q>(1, -x / y);
-			}
-			if (y < 0) {
-				return pair<int, Q>(3, -x / y);
+			if (y != 0) {
+				return pair<int, Q>(y > 0 ? 1 : 3, -x / y);
 			}
 			return pair<int, Q>(x > 0 ? 0 : 2, 0);
 		};
@@ -72,14 +66,11 @@ vector<double> area_union(vector<C> c) {
 			Q a = dx * t + dy * h, b = dy * t - dx * h;
 			Q c = dx * t - dy * h, e = dy * t + dx * h;
 			auto l = key(a, b), p = key(c, e);
-			if (l == p) {
-				if (t < 0) {
-					cnt += mul[j];
-				}
-				continue;
-			}
-			if (l > p) {
+			if (l > p || (l == p && t < 0)) {
 				cnt += mul[j];
+			}
+			if (l == p) {
+				continue;
 			}
 			ev.emplace_back(l, mul[j], a, b);
 			ev.emplace_back(p, -mul[j], c, e);

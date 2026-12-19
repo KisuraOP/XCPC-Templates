@@ -20,14 +20,9 @@ pair<bool, int> winding(P a, vector<P> p) {
 		if (on_seg(a, S(u, v))) {
 			return {true, 0};
 		}
-		if (sgn(u.y - a.y) <= 0) {
-			if (sgn(v.y - a.y) > 0 && side(L(u, v), a) > 0) {
-				w++;
-			}
-		} else {
-			if (sgn(v.y - a.y) <= 0 && side(L(u, v), a) < 0) {
-				w--;
-			}
+		bool x = sgn(u.y - a.y) > 0, y = sgn(v.y - a.y) > 0;
+		if (x != y && side(L(u, v), a) == y - x) {
+			w += y - x;
 		}
 	}
 	return {false, w};
@@ -39,6 +34,5 @@ bool in_poly(P a, vector<P> p) {
 }
 
 bool in_poly_strict(P a, vector<P> p) {
-	auto [on, w] = winding(a, p);
-	return !on && w != 0;
+	return winding(a, p).second != 0;
 }

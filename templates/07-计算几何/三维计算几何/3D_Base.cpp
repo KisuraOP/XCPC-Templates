@@ -35,7 +35,7 @@ struct P3 {
 		return P3(a.x * k, a.y * k, a.z * k);
 	}
 	friend P3 operator * (T k, P3 a) {
-		return P3(a.x * k, a.y * k, a.z * k);
+		return a * k;
 	}
 	friend P3 operator / (P3 a, T k) {
 		return P3(a.x / k, a.y / k, a.z / k);
@@ -43,11 +43,8 @@ struct P3 {
 	friend bool operator == (P3 a, P3 b) {
 		return a.x == b.x && a.y == b.y && a.z == b.z;
 	}
-	friend bool operator != (P3 a, P3 b) {
-		return !(a == b);
-	}
 	friend bool operator < (P3 a, P3 b) {
-		return a.x != b.x ? a.x < b.x : (a.y != b.y ? a.y < b.y : a.z < b.z);
+		return tie(a.x, a.y, a.z) < tie(b.x, b.y, b.z);
 	}
 };
 
@@ -86,7 +83,7 @@ double len(P3 a) {
 }
 
 double dis(P3 a, P3 b) {
-	return sqrtl(len2(a - b));
+	return len(a - b);
 }
 
 double cross_len(P3 a, P3 b) {

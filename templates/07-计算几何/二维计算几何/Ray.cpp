@@ -19,10 +19,7 @@ bool on_ray(P p, Ray r) {
 	if (len(v) <= eps) {
 		return dis(p, r.a) <= eps;
 	}
-	if (sgn(cross(v, p - r.a)) != 0) {
-		return false;
-	}
-	return sgn(dot(p - r.a, v)) >= 0;
+	return sgn(cross(v, p - r.a)) == 0 && sgn(dot(p - r.a, v)) >= 0;
 }
 
 pair<bool, P> ray_inter(Ray r, L l) {
@@ -31,10 +28,8 @@ pair<bool, P> ray_inter(Ray r, L l) {
 		return {false, P()};
 	}
 	if (sgn(cross(v, w)) == 0) {
-		if (on_line(r.a, l)) {
-			return {true, r.a};
-		}
-		return {false, P()};
+		bool ok = on_line(r.a, l);
+		return {ok, ok ? r.a : P()};
 	}
 	P z = line_inter(L(r.a, r.b), l);
 	if (sgn(dot(z - r.a, v)) >= 0) {
@@ -46,16 +41,12 @@ pair<bool, P> ray_inter(Ray r, L l) {
 pair<bool, P> ray_inter(Ray r, S s) {
 	P v = r.b - r.a, w = s.b - s.a;
 	if (len(v) <= eps) {
-		if (on_seg(r.a, s)) {
-			return {true, r.a};
-		}
-		return {false, P()};
+		bool ok = on_seg(r.a, s);
+		return {ok, ok ? r.a : P()};
 	}
 	if (len(w) <= eps) {
-		if (on_ray(s.a, r)) {
-			return {true, s.a};
-		}
-		return {false, P()};
+		bool ok = on_ray(s.a, r);
+		return {ok, ok ? s.a : P()};
 	}
 	if (sgn(cross(v, w)) == 0) {
 		if (sgn(cross(v, s.a - r.a)) != 0) {
@@ -64,16 +55,13 @@ pair<bool, P> ray_inter(Ray r, S s) {
 		if (on_seg(r.a, s)) {
 			return {true, r.a};
 		}
-		P best;
-		double d = numeric_limits<T>::max();
-		for (auto x : {s.a, s.b}) {
-			if (on_ray(x, r) && dis(x, r.a) < d) {
-				d = dis(x, r.a);
-				best = x;
-			}
+		if (dis(s.b, r.a) < dis(s.a, r.a)) {
+			swap(s.a, s.b);
 		}
-		if (d < numeric_limits<T>::max()) {
-			return {true, best};
+		for (auto x : {s.a, s.b}) {
+			if (on_ray(x, r)) {
+				return {true, x};
+			}
 		}
 		return {false, P()};
 	}

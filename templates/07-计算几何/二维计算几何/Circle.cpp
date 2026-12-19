@@ -38,14 +38,11 @@ struct C {
 		if (d > r + eps) {
 			return 0;
 		}
-		if (fabsl(d - r) <= eps) {
-			return 1;
-		}
-		return 2;
+		return fabsl(d - r) <= eps ? 1 : 2;
 	}
 	int rel(C c) {
-		double d = dis(o, c.o);
-		if (d <= eps && fabsl(r - c.r) <= eps) {
+		double d = dis(o, c.o), w = fabsl(r - c.r);
+		if (d <= eps && w <= eps) {
 			return -1;
 		}
 		if (d > r + c.r + eps) {
@@ -54,13 +51,10 @@ struct C {
 		if (fabsl(d - r - c.r) <= eps) {
 			return 1;
 		}
-		if (fabsl(d - fabsl(r - c.r)) <= eps) {
+		if (fabsl(d - w) <= eps) {
 			return 3;
 		}
-		if (d < fabsl(r - c.r) - eps) {
-			return 4;
-		}
-		return 2;
+		return d < w - eps ? 4 : 2;
 	}
 	vector<P> inter(L l) {
 		int t = rel(l);
@@ -76,6 +70,12 @@ struct C {
 		double h = sqrtl(max(0.0L, (r - d) * (r + d)));
 		return {p - u * h, p + u * h};
 	}
+	pair<T, T> chord(C c, T d) {
+		T u = d - r;
+		T a = (c.r - u) * (c.r + u);
+		T h = sqrtl(max(0.L, a * (4 * r * d - a))) / (2 * d);
+		return {(r - c.r) * (r + c.r) / (2 * d), h};
+	}
 	vector<P> inter(C c) {
 		int t = rel(c);
 		if (t == -1 || t == 0 || t == 4) {
@@ -83,15 +83,11 @@ struct C {
 		}
 		double d = dis(o, c.o);
 		P e = (c.o - o) / d;
-		double p = (r - c.r) * (r + c.r) / (2 * d);
+		auto [p, h] = chord(c, d);
 		double x = d / 2 + p;
 		if (t == 1 || t == 3) {
 			return {o + e * x};
 		}
-		double u = d - r;
-		double A = (c.r - u) * (c.r + u);
-		double B = 4 * r * d - A;
-		double h = sqrtl(max(0.0L, A * B)) / (2 * d);
 		P q(-e.y * h, e.x * h);
 		return {o + e * x - q, o + e * x + q};
 	}
@@ -104,13 +100,9 @@ struct C {
 			return 0;
 		}
 		double d = dis(o, c.o);
-		double p = (r - c.r) * (r + c.r) / (2 * d);
+		auto [p, h] = chord(c, d);
 		double x1 = d / 2 + p;
 		double x2 = d / 2 - p;
-		double u = d - r;
-		double A = (c.r - u) * (c.r + u);
-		double B = 4 * r * d - A;
-		double h = sqrtl(max(0.0L, A * B)) / (2 * d);
 		auto seg = [](double a) {
 			if (a < 0.01L) {
 				double z = a * a;

@@ -11,22 +11,22 @@ T = double 时注意精度问题。
 */
 bool seg_in_poly(S s, vector<P> &p) {
 	int n = p.size();
-	if (n == 0) {
+	if (!in_poly(s.a, p)) {
 		return false;
 	}
 	if (len(s.b - s.a) <= eps) {
-		return in_poly(s.a, p);
+		return true;
+	}
+	if (!in_poly(s.b, p)) {
+		return false;
 	}
 	T a2 = 0;
 	for (int i = 0; i < n; i++) {
 		a2 += cross(p[i] - p[0], p[(i + 1) % n] - p[0]);
 	}
 	int o = sgn(a2);
-	if (o == 0) {
-		return in_poly(s.a, p) && in_poly(s.b, p);
-	}
-	if (!in_poly(s.a, p) || !in_poly(s.b, p)) {
-		return false;
+	if (!o) {
+		return true;
 	}
 	auto cr = [&](P a, P b) {
 		return o * sgn(cross(a, b));
@@ -51,18 +51,14 @@ bool seg_in_poly(S s, vector<P> &p) {
 			return false;
 		}
 		if (on_seg(u, s)) {
-			if (dis(u, s.a) > eps && !cone(u, w, v, s.a - u)) {
-				return false;
-			}
-			if (dis(u, s.b) > eps && !cone(u, w, v, s.b - u)) {
-				return false;
+			for (auto x : {s.a, s.b}) {
+				if (dis(u, x) > eps && !cone(u, w, v, x - u)) {
+					return false;
+				}
 			}
 		}
 		int c = cr(v - u, s.b - s.a);
-		if (on_seg_strict(s.a, S(u, v)) && c < 0) {
-			return false;
-		}
-		if (on_seg_strict(s.b, S(u, v)) && c > 0) {
+		if ((c < 0 && on_seg_strict(s.a, S(u, v))) || (c > 0 && on_seg_strict(s.b, S(u, v)))) {
 			return false;
 		}
 	}

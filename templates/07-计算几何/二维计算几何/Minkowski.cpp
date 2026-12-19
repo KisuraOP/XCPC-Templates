@@ -1,7 +1,7 @@
 /*
 闵可夫斯基和（Minkowski.cpp）
 Minkowski.cpp
-└─ Point.cpp：P（+、-、==、!=）、T、ang_cmp、cross、half、sgn
+└─ Point.cpp：P（+、-、==）、T、ang_cmp、cross、half、sgn
 
 minkowski(a, b) 返回 a 与 b 的闵可夫斯基和，顶点按逆时针排列，从 y 最小、再 x 最小的点开始。
 要求 a、b 为逆时针凸多边形。
@@ -9,13 +9,8 @@ minkowski(a, b) 返回 a 与 b 的闵可夫斯基和，顶点按逆时针排列�
 
 T = double 时注意精度问题。
 */
-vector<P> mink_norm(vector<P> p) {
-	vector<P> q;
-	for (auto x : p) {
-		if (q.empty() || x != q.back()) {
-			q.push_back(x);
-		}
-	}
+vector<P> mink_norm(vector<P> q) {
+	q.erase(unique(q.begin(), q.end()), q.end());
 	while (q.size() > 1 && q.back() == q.front()) {
 		q.pop_back();
 	}
@@ -54,41 +49,33 @@ vector<P> minkowski(vector<P> a, vector<P> b) {
 	if (a.empty() || b.empty()) {
 		return {};
 	}
+	if (b.size() == 1) {
+		swap(a, b);
+	}
 	if (a.size() == 1) {
-		for (P &x : b) {
+		for (auto &x : b) {
 			x = x + a[0];
 		}
 		return b;
 	}
-	if (b.size() == 1) {
-		for (P &x : a) {
-			x = x + b[0];
+	auto edges = [](vector<P> &p) {
+		int n = p.size();
+		vector<P> e;
+		for (int i = 0; i < n; i++) {
+			e.push_back(p[(i + 1) % n] - p[i]);
 		}
-		return a;
-	}
+		return e;
+	};
+	auto ea = edges(a), eb = edges(b);
 	int n = a.size(), m = b.size();
-	vector<P> ea(n), eb(m);
-	for (int i = 0; i < n; i++) {
-		ea[i] = a[(i + 1) % n] - a[i];
-	}
-	for (int i = 0; i < m; i++) {
-		eb[i] = b[(i + 1) % m] - b[i];
-	}
 	P u = a[0] + b[0];
-	vector<P> r;
-	r.push_back(u);
+	vector<P> r{u};
 	int i = 0, j = 0;
 	while (i < n || j < m) {
 		P e;
-		if (i == n) {
-			e = eb[j++];
-		} else if (j == m) {
-			e = ea[i++];
-		} else if (sgn(cross(ea[i], eb[j])) == 0 && half(ea[i]) == half(eb[j])) {
-			e = ea[i] + eb[j];
-			i++;
-			j++;
-		} else if (ang_cmp(ea[i], eb[j])) {
+		if (i < n && j < m && !sgn(cross(ea[i], eb[j])) && half(ea[i]) == half(eb[j])) {
+			e = ea[i++] + eb[j++];
+		} else if (j == m || (i < n && ang_cmp(ea[i], eb[j]))) {
 			e = ea[i++];
 		} else {
 			e = eb[j++];

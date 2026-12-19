@@ -40,7 +40,7 @@ struct P {
 		return P(a.x * k, a.y * k);
 	}
 	friend P operator * (T k, P a) {
-		return P(a.x * k, a.y * k);
+		return a * k;
 	}
 	friend P operator / (P a, T k) {
 		return P(a.x / k, a.y / k);
@@ -48,11 +48,8 @@ struct P {
 	friend bool operator == (P a, P b) {
 		return a.x == b.x && a.y == b.y;
 	}
-	friend bool operator != (P a, P b) {
-		return !(a == b);
-	}
 	friend bool operator < (P a, P b) {
-		return a.x != b.x ? a.x < b.x : a.y < b.y;
+		return tie(a.x, a.y) < tie(b.x, b.y);
 	}
 	void read() {
 		cin >> x >> y;
@@ -80,7 +77,7 @@ T dis2(P a, P b) {
 }
 
 double dis(P a, P b) {
-	return sqrtl(dis2(a, b));
+	return len(a - b);
 }
 
 double ang(P a, P b) {

@@ -37,18 +37,15 @@ vector<L> tangent(C c, P p) {
 }
 
 vector<L> tangent(C a, C b) {
+	if (a.r <= eps && b.r <= eps) {
+		T d = dis(a.o, b.o);
+		if (d <= eps) {
+			return {};
+		}
+		return {L(a.o, a.o + (b.o - a.o) / d)};
+	}
 	if (a.r <= eps || b.r <= eps) {
-		if (a.r <= eps && b.r <= eps) {
-			if (dis(a.o, b.o) <= eps) {
-				return {};
-			}
-			P u = (b.o - a.o) / len(b.o - a.o);
-			return {L(a.o, a.o + u)};
-		}
-		if (a.r <= eps) {
-			return tangent(b, a.o);
-		}
-		return tangent(a, b.o);
+		return a.r <= eps ? tangent(b, a.o) : tangent(a, b.o);
 	}
 	int t = a.rel(b);
 	if (t == -1 || t == 4) {
@@ -59,9 +56,9 @@ vector<L> tangent(C a, C b) {
 	P n0(-e.y, e.x);
 	vector<L> ls;
 	auto add = [&](double k) {
-		k = max(-1.0L, min(1.0L, k));
+		k = clamp(k, -1.L, 1.L);
 		double h = sqrtl(max(0.0L, (1 - k) * (1 + k)));
-		for (int z = -1; z <= 1; z += 2) {
+		for (auto z : {-1, 1}) {
 			P n = e * k + n0 * (h * z);
 			P p = a.o + n * a.r;
 			ls.push_back(L(p, p + P(-n.y, n.x)));
@@ -71,15 +68,14 @@ vector<L> tangent(C a, C b) {
 		P p = (a.o + e * (a.r * sa) + b.o + e * (b.r * sb)) / 2;
 		ls.push_back(L(p, p + P(-e.y, e.x)));
 	};
-	if (t == 0) {
+	if (t != 3) {
 		add((a.r - b.r) / d);
+	}
+	if (t == 0) {
 		add((a.r + b.r) / d);
 	} else if (t == 1) {
-		add((a.r - b.r) / d);
 		contact(1, -1);
-	} else if (t == 2) {
-		add((a.r - b.r) / d);
-	} else {
+	} else if (t == 3) {
 		T s = a.r >= b.r ? 1 : -1;
 		contact(s, s);
 	}

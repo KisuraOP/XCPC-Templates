@@ -45,30 +45,20 @@ int in_convex(vector<P> &p, P a) {
 		}
 		return toleft(p[l + 1] - p[l], a - p[l]) > 0 ? 1 : 0;
 	}
-	bool on = false;
-	if (sgn(dot(q, p[1] - p[0])) > 0) {
-		int l = 1, r = n - 1;
-		while (l < r) {
-			int m = (l + r + 1) / 2;
-			if (toleft(p[m] - p[0], q) == 0 && sgn(dot(p[m] - p[0], q)) > 0) {
+	auto check = [&](int l, int r) {
+		if (sgn(dot(q, p[l] - p[0])) <= 0) {
+			return false;
+		}
+		while (abs(l - r) > 1) {
+			int m = l + (r - l) / 2;
+			P v = p[m] - p[0];
+			if (!toleft(v, q) && sgn(dot(v, q)) > 0) {
 				l = m;
 			} else {
-				r = m - 1;
-			}
-		}
-		on = on_seg(a, S(p[0], p[l]));
-	}
-	if (sgn(dot(q, p[n - 1] - p[0])) > 0) {
-		int l = 1, r = n - 1;
-		while (l < r) {
-			int m = (l + r) / 2;
-			if (toleft(p[m] - p[0], q) == 0 && sgn(dot(p[m] - p[0], q)) > 0) {
 				r = m;
-			} else {
-				l = m + 1;
 			}
 		}
-		on = on || on_seg(a, S(p[0], p[l]));
-	}
-	return on ? -1 : 0;
+		return on_seg(a, S(p[0], p[l]));
+	};
+	return check(1, n) || check(n - 1, 0) ? -1 : 0;
 }

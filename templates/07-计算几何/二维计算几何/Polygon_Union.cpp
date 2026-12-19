@@ -1,202 +1,93 @@
 /*
 多边形面积并（Polygon_Union.cpp）
 Polygon_Union.cpp
-├─ Point.cpp：P（+、-、/）、T、cross、dis、dot、eps、len、sgn
-└─ Line.cpp：L、dis、line_inter、side
-需 T = double。
+├─ Point.cpp：P（==）、T
+└─ Line.cpp：L
+需 T = double 和 __float128，注意精度问题。
 
-area_union(pg) 返回 ans，ans[i] 为至少被 i+1 个多边形覆盖的面积。
-复杂度 O(E^2 log E)，E 为总边数。
+area_union(pg) 返回 ans，ans[i] 为至少被 i+1 个简单多边形覆盖的面积。
+时间复杂度 O(n + E^2 log E)，n 为多边形个数，E 为总边数。
 */
 vector<double> area_union(vector<vector<P>> pg) {
+	using R = __float128;
+	auto det = [](P a, P b, P c) {
+		return (R(b.x) - a.x) * (R(c.y) - a.y) - (R(b.y) - a.y) * (R(c.x) - a.x);
+	};
 	int n = pg.size();
-	vector<double> ans(n);
-	P base(0, 0);
-	bool has = false;
-	for (auto &v : pg) {
-		for (P &x : v) {
-			if (!has) {
-				base = x;
-				has = true;
-			}
-			x = x - base;
-		}
-	}
+	vector<L> edges;
+	vector<int> owner;
 	for (int i = 0; i < n; i++) {
-		int m = pg[i].size();
-		T a2 = 0;
-		for (int k = 0; k < m; k++) {
-			a2 += cross(pg[i][k] - pg[i][0], pg[i][(k + 1) % m] - pg[i][0]);
+		auto &p = pg[i];
+		int m = p.size();
+		R s = 0;
+		for (int j = 0; j < m; j++) {
+			s += det(p[0], p[j], p[(j + 1) % m]);
 		}
-		int o = sgn(a2);
-		if (o == 0) {
-			pg[i].clear();
-		} else if (o < 0) {
-			reverse(pg[i].begin(), pg[i].end());
+		if (!s) {
+			continue;
 		}
-	}
-	struct Seg {
-		P a, b;
-		bool up;
-	};
-	struct Ev {
-		T t;
-		P p;
-		int d;
-	};
-	vector<vector<Seg>> segs(n);
-	for (int i = 0; i < n; i++) {
-		int m = pg[i].size();
-		for (int k = 0; k < m; k++) {
-			P a = pg[i][k], b = pg[i][(k + 1) % m];
-			if (len(b - a) <= eps) {
-				continue;
-			}
-			L le(a, b);
-			vector<Ev> ev = {{0, a, 0}, {1, b, 0}};
-			for (int j = 0; j < n; j++) {
-				if (j == i) {
-					continue;
-				}
-				int mj = pg[j].size();
-				for (int l = 0; l < mj; l++) {
-					P u = pg[j][l], v = pg[j][(l + 1) % mj];
-					if (len(v - u) <= eps) {
-						continue;
-					}
-					int ca = side(le, u), cb = side(le, v);
-					if (ca == 0 && cb == 0) {
-						ev.push_back({0, u, 0});
-						ev.push_back({0, v, 0});
-					} else if (ca < 0 && cb >= 0) {
-						ev.push_back({0, cb == 0 ? v : line_inter(le, L(u, v)), -1});
-					} else if (ca >= 0 && cb < 0) {
-						ev.push_back({0, ca == 0 ? u : line_inter(le, L(u, v)), 1});
-					}
-				}
-			}
-			P dir = b - a;
-			T dd = dot(dir, dir), elen = len(dir);
-			int sz = ev.size();
-			for (int l = 0; l < sz; l++) {
-				ev[l].t = dot(ev[l].p - a, dir) / dd;
-			}
-			sort(ev.begin(), ev.end(), [](Ev x, Ev y) {
-				return x.t < y.t;
-			});
-			vector<Ev> g;
-			for (int l = 0; l < sz; ) {
-				int r = l + 1;
-				while (r < sz && fabsl(ev[r].t - ev[l].t) * elen <= eps) {
-					r++;
-				}
-				P s;
-				int d = 0;
-				for (int q = l; q < r; q++) {
-					s = s + ev[q].p;
-					d += ev[q].d;
-				}
-				s = s / (r - l);
-				T t = (ev[l].t + ev[r - 1].t) / 2;
-				if (fabsl(t) * elen <= eps) {
-					s = a;
-					t = 0;
-				} else if (fabsl(1 - t) * elen <= eps) {
-					s = b;
-					t = 1;
-				}
-				g.push_back({t, s, d});
-				l = r;
-			}
-			int sum = 0;
-			int ng = g.size();
-			for (int l = 0; l + 1 < ng; l++) {
-				sum += g[l].d;
-				if (sum >= 0 && sum < n && g[l].t >= 0 && g[l + 1].t <= 1 && g[l].t < g[l + 1].t) {
-					segs[sum].push_back({g[l].p, g[l + 1].p, false});
-				}
+		if (s < 0) {
+			reverse(p.begin(), p.end());
+		}
+		for (int j = 0; j < m; j++) {
+			P a = p[j], b = p[(j + 1) % m];
+			if (a != b) {
+				edges.emplace_back(a, b);
+				owner.push_back(i);
 			}
 		}
 	}
-	double CELL = 4 * eps;
-	auto cell = [&](T z) {
-		return (int)floorl(z / CELL);
-	};
-	for (int i = 0; i < n; i++) {
-		auto &v = segs[i];
-		int m = v.size();
-		vector<int> fa(m), rep(m, -1);
-		iota(fa.begin(), fa.end(), 0);
-		auto find = [&](auto self, int x) -> int {
-			return fa[x] == x ? x : fa[x] = self(self, fa[x]);
+	vector<R> sum(n);
+	int m = edges.size();
+	for (int i = 0; i < m; i++) {
+		auto [a, b] = edges[i];
+		vector<pair<R, int>> ev = {{0, 0}, {1, 0}};
+		auto pos = [&](P p) {
+			if (abs(b.x - a.x) > abs(b.y - a.y)) {
+				return (R(p.x) - a.x) / (R(b.x) - a.x);
+			}
+			return (R(p.y) - a.y) / (R(b.y) - a.y);
 		};
-		map<pair<int, int>, vector<int>> buck;
+		auto add = [&](R t, int v) {
+			ev.emplace_back(clamp(t, R(0), R(1)), v);
+		};
 		for (int j = 0; j < m; j++) {
-			int ax = cell(v[j].a.x), ay = cell(v[j].a.y);
-			for (int dx = -1; dx <= 1; dx++) {
-				for (int dy = -1; dy <= 1; dy++) {
-					auto it = buck.find({ax + dx, ay + dy});
-					if (it == buck.end()) {
-						continue;
-					}
-					for (auto k : it->second) {
-						bool same = dis(v[j].a, v[k].a) <= eps && dis(v[j].b, v[k].b) <= eps;
-						bool rev = dis(v[j].a, v[k].b) <= eps && dis(v[j].b, v[k].a) <= eps;
-						if (same || rev) {
-							fa[find(find, j)] = find(find, k);
-						}
-					}
-				}
-			}
-			buck[{ax, ay}].push_back(j);
-			int bx = cell(v[j].b.x), by = cell(v[j].b.y);
-			if (bx != ax || by != ay) {
-				buck[{bx, by}].push_back(j);
-			}
-		}
-		vector<int> bp(m), bm(m), pp(m), pm(m);
-		for (int j = 0; j < m; j++) {
-			int r = find(find, j);
-			if (rep[r] == -1) {
-				rep[r] = j;
-			}
-			int k = rep[r];
-			bool same = dis(v[j].a, v[k].a) <= eps && dis(v[j].b, v[k].b) <= eps;
-			if (same) {
-				if (v[j].up) {
-					pp[r]++;
-				} else {
-					bp[r]++;
-				}
-			} else {
-				if (v[j].up) {
-					pm[r]++;
-				} else {
-					bm[r]++;
-				}
-			}
-		}
-		for (int j = 0; j < m; j++) {
-			if (rep[j] == -1) {
+			if (owner[i] == owner[j]) {
 				continue;
 			}
-			int k = rep[j];
-			int up = (bp[j] > 0 ? 1 : 0) + pp[j];
-			int dn = (bm[j] > 0 ? 1 : 0) + pm[j];
-			int net = up - dn;
-			if (net != 0) {
-				ans[i] += cross(v[k].a, v[k].b) * net;
-			}
-			for (int t = 1; t < bp[j] && i + t < n; t++) {
-				segs[i + t].push_back({v[k].a, v[k].b, true});
-			}
-			for (int t = 1; t < bm[j] && i + t < n; t++) {
-				segs[i + t].push_back({v[k].b, v[k].a, true});
+			auto [u, v] = edges[j];
+			R x = det(a, b, u), y = det(a, b, v);
+			if (!x && !y) {
+				R l = pos(u), r = pos(v);
+				if (j < i || l > r) {
+					add(l, 1);
+					add(r, -1);
+				}
+			} else if ((x < 0) != (y < 0)) {
+				R z = det(u, v, a), w = det(u, v, b);
+				R t;
+				if (!x || !y || z == w || (i < j && z && w)) {
+					t = (x * pos(v) - y * pos(u)) / (x - y);
+				} else {
+					t = z / (z - w);
+				}
+				add(t, x < 0 ? -1 : 1);
 			}
 		}
+		sort(ev.begin(), ev.end());
+		int cnt = 0;
+		R last = 0, s = det(edges[0].a, a, b);
+		for (auto [t, v] : ev) {
+			if (t > last && 0 <= cnt && cnt < n) {
+				sum[cnt] += (t - last) * s;
+			}
+			cnt += v;
+			last = t;
+		}
 	}
+	vector<double> ans(n);
 	for (int i = 0; i < n; i++) {
-		ans[i] = fabsl(ans[i]) / 2;
+		ans[i] = fabsl(sum[i] / 2);
 	}
 	return ans;
 }

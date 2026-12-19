@@ -12,28 +12,20 @@ T = double 时注意精度问题。
 */
 vector<array<int, 3>> hull(vector<P3> p) {
 	int n = p.size();
-	vector<char> dup(n);
 	set<P3> seen;
+	vector<int> id;
 	for (int i = 0; i < n; i++) {
-		if (!seen.insert(p[i]).second) {
-			dup[i] = 1;
+		if (seen.insert(p[i]).second) {
+			id.push_back(i);
 		}
 	}
-	int a = 0, b = -1, c = -1, d = -1;
-	for (int i = 1; i < n; i++) {
-		if (!dup[i]) {
-			b = i;
-			break;
-		}
-	}
-	if (b < 0) {
+	if (id.size() < 4) {
 		return {};
 	}
-	for (int i = 0; i < n; i++) {
-		if (dup[i] || i == a || i == b) {
-			continue;
-		}
-		if (!is_zero(cross(p[b] - p[a], p[i] - p[a]))) {
+	int a = 0, b = id[1], c = -1, d = -1;
+	P3 u = p[b] - p[a];
+	for (auto i : id) {
+		if (!is_zero(cross(u, p[i] - p[a]))) {
 			c = i;
 			break;
 		}
@@ -41,11 +33,8 @@ vector<array<int, 3>> hull(vector<P3> p) {
 	if (c < 0) {
 		return {};
 	}
-	for (int i = 0; i < n; i++) {
-		if (dup[i] || i == a || i == b || i == c) {
-			continue;
-		}
-		if (det(p[b] - p[a], p[c] - p[a], p[i] - p[a]) != 0) {
+	for (auto i : id) {
+		if (i != a && i != b && i != c && det(u, p[c] - p[a], p[i] - p[a]) != 0) {
 			d = i;
 			break;
 		}
@@ -64,11 +53,10 @@ vector<array<int, 3>> hull(vector<P3> p) {
 	add(a, b, d, c);
 	add(a, c, d, b);
 	add(b, c, d, a);
-	for (int i = 0; i < n; i++) {
-		if (dup[i] || i == a || i == b || i == c || i == d) {
+	for (auto i : id) {
+		if (i == a || i == b || i == c || i == d) {
 			continue;
 		}
-		int F = f.size();
 		vector<array<int, 3>> nf;
 		set<pair<int, int>> hz;
 		auto cut = [&](int x, int y) {
@@ -76,14 +64,13 @@ vector<array<int, 3>> hull(vector<P3> p) {
 				hz.insert({x, y});
 			}
 		};
-		for (int j = 0; j < F; j++) {
-			int x = f[j][0], y = f[j][1], z = f[j][2];
+		for (auto [x, y, z] : f) {
 			if (det(p[y] - p[x], p[z] - p[x], p[i] - p[x]) > 0) {
 				cut(x, y);
 				cut(y, z);
 				cut(z, x);
 			} else {
-				nf.push_back(f[j]);
+				nf.push_back({x, y, z});
 			}
 		}
 		for (auto [x, y] : hz) {

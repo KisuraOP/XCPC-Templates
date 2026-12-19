@@ -42,23 +42,12 @@ int seg_inter(L3 u, L3 v, P3 &p, P3 &q) {
 	p = q = P3();
 	P3 a = u.b - u.a, b = v.b - v.a;
 	double la = len(a), lb = len(b);
-	if (la <= eps && lb <= eps) {
-		if (dis(u.a, v.a) <= eps) {
-			p = q = u.a;
-			return 2;
+	if (la <= eps || lb <= eps) {
+		if (la > eps) {
+			swap(u, v);
 		}
-		return 0;
-	}
-	if (la <= eps) {
-		if (on_seg(u.a, v)) {
+		if (la <= eps && lb <= eps ? dis(u.a, v.a) <= eps : on_seg(u.a, v)) {
 			p = q = u.a;
-			return 2;
-		}
-		return 0;
-	}
-	if (lb <= eps) {
-		if (on_seg(v.a, u)) {
-			p = q = v.a;
 			return 2;
 		}
 		return 0;
@@ -89,21 +78,13 @@ int seg_inter(L3 u, L3 v, P3 &p, P3 &q) {
 	if (sgn(det(a, b, v.a - u.a)) != 0) {
 		return 0;
 	}
-	if (on_seg(u.a, v)) {
-		p = q = u.a;
-		return 2;
-	}
-	if (on_seg(u.b, v)) {
-		p = q = u.b;
-		return 2;
-	}
-	if (on_seg(v.a, u)) {
-		p = q = v.a;
-		return 2;
-	}
-	if (on_seg(v.b, u)) {
-		p = q = v.b;
-		return 2;
+	for (auto [x, y] : {pair{u, v}, pair{v, u}}) {
+		for (auto z : {x.a, x.b}) {
+			if (on_seg(z, y)) {
+				p = q = z;
+				return 2;
+			}
+		}
 	}
 	int k = axis(n);
 	int x1 = sgn(proj_ori(u.a, u.b, v.a, k)), x2 = sgn(proj_ori(u.a, u.b, v.b, k));
@@ -121,8 +102,7 @@ int seg_inter(L3 u, L3 v) {
 }
 
 bool seg_inter_strict(L3 u, L3 v) {
-	P3 p, q;
-	return seg_inter(u, v, p, q) == 1;
+	return seg_inter(u, v) == 1;
 }
 
 bool seg_tri_imp(L3 l, Plane s, bool strict) {
@@ -143,12 +123,11 @@ bool seg_tri_imp(L3 l, Plane s, bool strict) {
 			|| seg_inter(l, L3(s.c, s.a)) != 0;
 	}
 	P3 d = l.b - l.a;
-	auto fail = [&](P3 z, P3 x, P3 y) {
-		T u = det(d, z - l.a, x - l.a), v = det(d, z - l.a, y - l.a);
-		int su = sgn(u), sv = sgn(v);
-		return strict ? su * sv >= 0 : su != 0 && su == sv;
+	auto sign = [&](P3 a, P3 b) {
+		return sgn(det(d, a - l.a, b - l.a));
 	};
-	return !fail(s.c, s.a, s.b) && !fail(s.a, s.b, s.c) && !fail(s.b, s.c, s.a);
+	int x = sign(s.a, s.b), y = sign(s.b, s.c), z = sign(s.c, s.a);
+	return min({x, y, z}) >= strict || max({x, y, z}) <= -strict;
 }
 
 bool seg_tri(L3 l, Plane s) {
