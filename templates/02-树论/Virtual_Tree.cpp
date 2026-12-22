@@ -1,7 +1,6 @@
 /*
 VirtualTree G(adj, rt);
 adj 是原树的带权邻接表，1-index。rt 是原树的根，默认为 1。
-adj[x] 中的 {y, w} 表示与 x 相邻的点 y 和边权 w。
 
 auto g = G.build(a);
 a 存放关键点的原树编号，可以有重复。
