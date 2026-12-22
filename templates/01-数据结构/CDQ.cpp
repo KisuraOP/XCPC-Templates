@@ -1,92 +1,51 @@
-struct Fenwick {
-	int n;
-	vector<int> t;
-	Fenwick(int n) : n(n), t(n + 1) {}
-	void add(int i, int x) {
-		for ( ; i <= n; i += i & -i) {
-			t[i] += x;
-		}
-	}
-	int sum(int i) {
-		int res = 0;
-		for ( ; i; i -= i & -i) {
-			res += t[i];
-		}
-		return res;
-	}
-};
+/*
+依赖普通树状数组 Fenwick.cpp，只需构造函数、add 和 sum。
 
-struct Node {
-	int a, b, c, id;
-	bool friend operator < (const Node &x, const Node &y) {
-		return tie(x.a, x.b, x.c) < tie(y.a, y.b, y.c);
-	}
-};
+auto res = solve(a);
+a 是 1-index 的三元组数组。
+res[i] 为满足 j != i 且 a[j] 的三个坐标分别不大于 a[i] 对应坐标的 j 的数量。
 
-// All 1-index
-// res[i] 为满足 j != i && aj <= ai && bj <= bi && cj <= ci 的 j 的数量。
-vector<int> solve(vector<int> &a, vector<int> &b, vector<int> &c) {
+时间复杂度 O(n log^2 n)。
+*/
+vector<int> solve(vector<array<int, 3>> &a) {
 	int n = a.size() - 1;
-	vector<Node> v(n + 1);
-	vector<int> d;
+	vector<pair<array<int, 3>, int>> p(n + 1);
+	vector<int> d, res(n + 1);
 	for (int i = 1; i <= n; i++) {
-		v[i] = {a[i], b[i], c[i], i};
-		d.push_back(c[i]);
+		p[i] = {a[i], i};
+		d.push_back(a[i][2]);
 	}
+	sort(p.begin() + 1, p.end());
 	sort(d.begin(), d.end());
-	d.erase(unique(d.begin(), d.end()), d.end());
-	for (int i = 1; i <= n; i++) {
-		v[i].c = lower_bound(d.begin(), d.end(), v[i].c) - d.begin() + 1;
+	vector<array<int, 3>> v(n + 1);
+	for (int i = n; i >= 1; i--) {
+		auto [x, id] = p[i];
+		if (i < n && x == p[i + 1].first) {
+			res[id] = res[p[i + 1].second] + 1;
+		}
+		int c = lower_bound(d.begin(), d.end(), x[2]) - d.begin() + 1;
+		v[i] = {x[1], c, id};
 	}
-	sort(v.begin() + 1, v.end());
-	vector<Node> ord = v;
-
-	Fenwick fen(d.size());
-	vector<int> res(n + 1);
-	vector<Node> t(n + 1);
-
-	auto cdq = [&] (auto self, int l, int r) -> void {
+	Fenwick fen(n);
+	auto cdq = [&](auto self, int l, int r) -> void {
 		if (l >= r) {
-			return ;
+			return;
 		}
-		int mid = l + r >> 1;
-		self(self, l, mid);
-		self(self, mid + 1, r);
-
-		int i = l, j = mid + 1, k = l;
-
-		while (j <= r) {
-			while (i <= mid && v[i].b <= v[j].b) {
-				fen.add(v[i].c, 1);
-				t[k++] = v[i++];
+		int m = (l + r) / 2;
+		self(self, l, m);
+		self(self, m + 1, r);
+		int i = l;
+		for (int j = m + 1; j <= r; j++) {
+			while (i <= m && v[i][0] <= v[j][0]) {
+				fen.add(v[i++][1], 1);
 			}
-			res[v[j].id] += fen.sum(v[j].c);
-			t[k++] = v[j++];
+			res[v[j][2]] += fen.sum(v[j][1]);
 		}
-		for (int p = l; p < i; p++) {
-			fen.add(v[p].c, -1);
+		while (i > l) {
+			fen.add(v[--i][1], -1);
 		}
-		while (i <= mid) {
-			t[k++] = v[i++];
-		}
-		for (int p = l; p <= r; p++) {
-			v[p] = t[p];
-		}
+		inplace_merge(v.begin() + l, v.begin() + m + 1, v.begin() + r + 1);
 	};
-
 	cdq(cdq, 1, n);
-
-	// 处理完全相同三元组
-	for (int l = 1; l <= n; ) {
-		int r = l, mx = 0;
-		while (r <= n && ord[r].a == ord[l].a && ord[r].b == ord[l].b && ord[r].c == ord[l].c) {
-			mx = max(mx, res[ord[r].id]);
-			r++;
-		}
-		for (int p = l; p < r; p++) {
-			res[ord[p].id] = mx;
-		}
-		l = r;
-	}
 	return res;
 }

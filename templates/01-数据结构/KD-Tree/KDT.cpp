@@ -1,182 +1,136 @@
-// 时间复杂度: 插入摊还 O(log^2 n), 修改、查询 O(log^2 n + n^{1 - 1 / k})
+/*
+KDT<Info, Tag, K, T> t;
+坐标类型为 array<T, K>，T 默认为 int。
 
-template <class Info, typename T = int>
-struct Pt {
-	array<T, 3> x;
-	Info v;
-};
+t.insert(p, v);           插入点 p，点权为 v，重合点分别计入。
+t.query(l, r, tag);       对闭区域 [l, r] 施加标记 tag。
+auto ans = t.query(l, r); 查询该区域，空集返回 Info{}。
 
-template <class Info, class Tag, typename T = int>
+插入平均摊还时间复杂度 O(log^2 n)。
+修改、查询时间复杂度 O(log^2 n + n^(1 - 1/K))。
+*/
+template<class Info, class Tag, int K, class T = int>
 struct KDT {
-	using Pt = Pt<Info, T>;
+	using P = array<T, K>;
 	struct Node {
-		int l = 0, r = 0, sz = 0, has_tag = 0;
-		array<T, 3> mn, mx;
-		Pt p;
-		Info sum;
-		Tag tag;
+		P x, mn, mx;
+		Info v, sum;
+		optional<Tag> tag;
+		int l, r, sz;
 	};
+	vector<Node> tr{1};
+	vector<int> id, rt;
 
-	int K;
-	vector<Node> tr;
-	vector<Pt> buf;
-	vector<int> bin;
-	int rt[35];
-
-	KDT(int k) : K(k) {
-		tr.push_back({});
-		memset(rt, 0, sizeof(rt));
+	void pull(Node &t) {
+		t.sum = t.v + tr[t.l].sum + tr[t.r].sum;
 	}
-	int new_node(Pt& pt) {
-		int u;
-		if (!bin.empty()) {
-			u = bin.back();
-			bin.pop_back();
+	void apply(int u, Tag v) {
+		if (!u) {
+			return;
+		}
+		auto &t = tr[u];
+		t.v.apply(v, 1);
+		t.sum.apply(v, t.sz);
+		if (t.tag) {
+			t.tag->apply(v);
 		} else {
-			u = tr.size();
-			tr.push_back({});
+			t.tag = v;
 		}
-		tr[u].l = tr[u].r = tr[u].has_tag = 0;
-		tr[u].p = pt;
-		tr[u].tag = Tag();
-		up(u);
-		return u;
 	}
-	void up(int u) {
-		tr[u].sz = 1;
-		tr[u].sum = tr[u].p.v;
-		for (int i = 0; i < K; i++) {
-			tr[u].mn[i] = tr[u].mx[i] = tr[u].p.x[i];
+	void down(Node &t) {
+		if (t.tag) {
+			apply(t.l, *t.tag);
+			apply(t.r, *t.tag);
+			t.tag.reset();
 		}
-		for (auto v : {tr[u].l, tr[u].r}) {
-			if (v) {
-				tr[u].sz += tr[v].sz;
-				tr[u].sum = tr[u].sum + tr[v].sum;
+	}
+	void flush(int u) {
+		if (u) {
+			auto &t = tr[u];
+			down(t);
+			flush(t.l);
+			flush(t.r);
+		}
+	}
+	int build(int l, int r, int d) {
+		if (l == r) {
+			return 0;
+		}
+		int m = (l + r) / 2;
+		auto cmp = [&](int i, int j) {
+			return tr[i].x[d] < tr[j].x[d];
+		};
+		nth_element(id.begin() + l, id.begin() + m, id.begin() + r, cmp);
+		auto &t = tr[id[m]];
+		t.sz = r - l;
+		t.l = build(l, m, (d + 1) % K);
+		t.r = build(m + 1, r, (d + 1) % K);
+		t.mn = t.mx = t.x;
+		for (auto u : {t.l, t.r}) {
+			if (u) {
 				for (int i = 0; i < K; i++) {
-					tr[u].mn[i] = min(tr[u].mn[i], tr[v].mn[i]);
-					tr[u].mx[i] = max(tr[u].mx[i], tr[v].mx[i]);
+					t.mn[i] = min(t.mn[i], tr[u].mn[i]);
+					t.mx[i] = max(t.mx[i], tr[u].mx[i]);
 				}
 			}
 		}
+		pull(t);
+		return id[m];
 	}
-	void apply(int u, const Tag& v) {
-		if (u) {
-			tr[u].sum.apply(v, tr[u].sz);
-			tr[u].p.v.apply(v, 1);
-			tr[u].tag.apply(v);
-			tr[u].has_tag = 1;
+	void insert(P x, Info v) {
+		tr.emplace_back();
+		tr.back().x = x;
+		tr.back().v = v;
+		int n = tr.size() - 1;
+		id.push_back(n);
+		int len = 1;
+		while (!rt.empty() && tr[rt.back()].sz == len) {
+			flush(rt.back());
+			rt.pop_back();
+			len *= 2;
 		}
+		rt.push_back(build(n - len, n, 0));
 	}
-	void down(int u) {
-		if (tr[u].has_tag) {
-			apply(tr[u].l, tr[u].tag);
-			apply(tr[u].r, tr[u].tag);
-			tr[u].tag = Tag();
-			tr[u].has_tag = 0;
-		}
-	}
-	bool out(int u, Pt& A, Pt& B) {
-		for (int i = 0; i < K; i++) {
-			if (tr[u].mn[i] > B.x[i] || tr[u].mx[i] < A.x[i]) {
-				return true;
+	Info query(P l, P r, optional<Tag> v = {}) {
+		Info ans{};
+		auto dfs = [&](auto self, int u) -> void {
+			if (!u) {
+				return;
 			}
-		}
-		return false;
-	}
-	bool in(int u, Pt& A, Pt& B) {
-		for (int i = 0; i < K; i++) {
-			if (tr[u].mn[i] < A.x[i] || tr[u].mx[i] > B.x[i]) {
-				return false;
+			auto &t = tr[u];
+			bool all = true, in = true;
+			for (int i = 0; i < K; i++) {
+				if (t.mn[i] > r[i] || t.mx[i] < l[i]) {
+					return;
+				}
+				all &= l[i] <= t.mn[i] && t.mx[i] <= r[i];
+				in &= l[i] <= t.x[i] && t.x[i] <= r[i];
 			}
-		}
-		return true;
-	}
-	bool pt_in(Pt& p, Pt& A, Pt& B) {
-		for (int i = 0; i < K; i++) {
-			if (p.x[i] < A.x[i] || p.x[i] > B.x[i]) {
-				return false;
+			if (all) {
+				if (v) {
+					apply(u, *v);
+				} else {
+					ans = ans + t.sum;
+				}
+				return;
 			}
-		}
-		return true;
-	}
-	void add(int u, Pt& A, Pt& B, const Tag& v) {
-		if (!u || out(u, A, B)) {
-			return ;
-		}
-		if (in(u, A, B)) {
-			return apply(u, v);
-		}
-		down(u);
-		if (pt_in(tr[u].p, A, B)) {
-			tr[u].p.v.apply(v, 1);
-		}
-		add(tr[u].l, A, B, v);
-		add(tr[u].r, A, B, v);
-		up(u);
-	}
-	Info ask(int u, Pt& A, Pt& B) {
-		if (!u || out(u, A, B)) {
-			return Info();
-		}
-		if (in(u, A, B)) {
-			return tr[u].sum;
-		}
-		down(u);
-		Info res;
-		if (pt_in(tr[u].p, A, B)) {
-			res = res + tr[u].p.v;
-		}
-		res = res + ask(tr[u].l, A, B);
-		res = res + ask(tr[u].r, A, B);
-		return res;
-	}
-	void flatten(int u) {
-		if (u) {
-			down(u);
-			flatten(tr[u].l);
-			buf.push_back(tr[u].p);
-			flatten(tr[u].r);
-			bin.push_back(u);
-		}
-	}
-	int build(int L, int R, int d) {
-		if (L > R) {
-			return 0ll;
-		}
-		int mid = L + R >> 1;
-		nth_element(buf.begin() + L, buf.begin() + mid, buf.begin() + R + 1, [&](Pt& a, Pt& b) {
-			return a.x[d] < b.x[d];
-		});
-		int u = new_node(buf[mid]);
-		tr[u].l = build(L, mid - 1, (d + 1) % K);
-		tr[u].r = build(mid + 1, R, (d + 1) % K);
-		up(u);
-		return u;
-	}
-
-	void insert(Pt& pt) { // 插入一个坐标是 pt.x, 权值是 pt.v 的点
-		buf.clear();
-		buf.push_back(pt);
-		for (int i = 0; i < 35; i++) {
-			if (!rt[i]) {
-				rt[i] = build(0, buf.size() - 1, 0);
-				break;
+			down(t);
+			if (in) {
+				if (v) {
+					t.v.apply(*v, 1);
+				} else {
+					ans = ans + t.v;
+				}
 			}
-			flatten(rt[i]);
-			rt[i] = 0;
-		}
-	}
-	void add_all(Pt& A, Pt& B, const Tag& v) { // 区域改
+			self(self, t.l);
+			self(self, t.r);
+			if (v) {
+				pull(t);
+			}
+		};
 		for (auto u : rt) {
-			add(u, A, B, v);
+			dfs(dfs, u);
 		}
-	}
-	Info ask_all(Pt& A, Pt& B) { // 区域查
-		Info res;
-		for (auto u : rt) {
-			res = res + ask(u, A, B);
-		}
-		return res;
+		return ans;
 	}
 };
-

@@ -1,7 +1,4 @@
-/*
-小根 (i, a[i]) 笛卡尔树
-*/
-
+// 小根 (i, a[i]) 笛卡尔树
 vector<int> ls(n + 1), rs(n + 1);
 vector<int> stk(n + 1);
 for (int i = 1, top = 0; i <= n; i++) {

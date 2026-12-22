@@ -1,168 +1,108 @@
-// 依赖 KDT.cpp。
 // 区域点权加，区域点权和
 struct Tag {
-	int add = 0;
-	Tag() : add(0) {}
-	Tag(int x) : add(x) {}
-	void apply(const Tag& oth) {
-		add += oth.add;
+	int add;
+	void apply(Tag t) {
+		add += t.add;
 	}
 };
 struct Info {
 	int sum = 0;
-	Info() : sum(0) {}
-	Info(int x) : sum(x) {}
-	Info operator+(const Info& oth) const {
-		return Info(sum + oth.sum);
+	Info operator+(Info b) {
+		return {sum + b.sum};
 	}
-	void apply(const Tag& tag, int sz) {
-		sum += tag.add * sz;
+	void apply(Tag t, int sz) {
+		sum += t.add * sz;
 	}
 };
 
-// 依赖 KDT.cpp。
 // 区域点权加，区域求最大最小值
-struct Tag {
-	int add = 0;
-	Tag() : add(0) {}
-	Tag(int x) : add(x) {}
-	void apply(const Tag& oth) {
-		add += oth.add;
-	}
-};
 struct Info {
-	int mx, mn;
-	Info() : mx(-inf), mn(inf) {}
-	Info(int x) : mx(x), mn(x) {}
-	Info operator+(const Info& oth) const {
-		Info res;
-		res.mx = max(mx, oth.mx);
-		res.mn = min(mn, oth.mn);
-		return res;
+	int mx = LLONG_MIN, mn = LLONG_MAX;
+	Info operator+(Info b) {
+		return {max(mx, b.mx), min(mn, b.mn)};
 	}
-	void apply(const Tag& tag, int sz) {
-		if (mx != -inf) {
-			mx += tag.add;
-		}
-		if (mn != inf) {
-			mn += tag.add;
-		}
+	void apply(Tag t, int) {
+		mx += t.add;
+		mn += t.add;
 	}
 };
 
-// 依赖 KDT.cpp。
 // 区域点权赋值，区域求和
 struct Tag {
 	int v;
-	Tag() : v(-inf) {}
-	Tag(int x) : v(x) {}
-	void apply(const Tag& oth) {
-		if (oth.v != -inf) {
-			v = oth.v;
-		}
+	void apply(Tag t) {
+		v = t.v;
 	}
 };
 struct Info {
 	int sum = 0;
-	Info() : sum(0) {}
-	Info(int x) : sum(x) {}
-	Info operator+(const Info& oth) const {
-		return Info(sum + oth.sum);
+	Info operator+(Info b) {
+		return {sum + b.sum};
 	}
-	void apply(const Tag& tag, int sz) {
-		if (tag.v != -inf) {
-			sum = tag.v * sz;
-		}
+	void apply(Tag t, int sz) {
+		sum = t.v * sz;
 	}
 };
 
-// 依赖 KDT.cpp。
 // 区域点权赋值，区域求最大值
-struct Tag {
-	int v;
-	Tag() : v(-inf) {}
-	Tag(int x) : v(x) {}
-	void apply(const Tag& oth) {
-		if (oth.v != -inf) {
-			v = oth.v;
-		}
-	}
-};
 struct Info {
-	int mx;
-	Info() : mx(-inf) {}
-	Info(int x) : mx(x) {}
-	Info operator+(const Info& oth) const {
-		Info res;
-		res.mx = max(mx, oth.mx);
-		return res;
+	int mx = LLONG_MIN;
+	Info operator+(Info b) {
+		return {max(mx, b.mx)};
 	}
-	void apply(const Tag& tag, int sz) {
-		if (tag.v != -inf) {
-			mx = tag.v;
-		}
+	void apply(Tag t, int) {
+		mx = t.v;
 	}
 };
 
-// 依赖 KDT.cpp。
 // 区域点权乘法 + 加法，区域求和
 struct Tag {
 	int mul, add;
-	Tag() : mul(1), add(0) {}
-	Tag(int x, int y) : mul(x), add(y) {}
-	void apply(const Tag& oth) {
-		mul = (mul * oth.mul) % mod;
-		add = (add * oth.mul + oth.add) % mod;
+	void apply(Tag t) {
+		mul = mul * t.mul % mod;
+		add = (add * t.mul + t.add) % mod;
 	}
 };
 struct Info {
-	int sum = 0;
-	Info() : sum(0) {}
-	Info(int x) : sum(x % mod) {}
-	Info operator+(const Info& oth) const {
-		return Info((sum + oth.sum) % mod);
+	int sum;
+	Info(int x = 0) : sum(x % mod) {}
+	Info operator+(Info b) {
+		return {sum + b.sum};
 	}
-	void apply(const Tag& tag, int sz) {
-		sum = (sum * tag.mul % mod + tag.add * sz % mod) % mod;
+	void apply(Tag t, int sz) {
+		sum = (sum * t.mul % mod + t.add * sz % mod) % mod;
 	}
 };
 
-// 依赖 KDT.cpp。
 // 区域按位异或，区域求和
 struct Tag {
-	int v = 0;
-	Tag() : v(0) {}
-	Tag(int x) : v(x) {}
-	void apply(const Tag& oth) {
-		v ^= oth.v;
+	int v;
+	void apply(Tag t) {
+		v ^= t.v;
 	}
 };
 struct Info {
-	int cnt[64] = {}; // 维护每一位上 1 的个数
-	Info() {
-	}
-	Info(int x) {
+	int cnt[64] = {};
+	Info(int x = 0) {
 		for (int i = 0; i < 64; i++) {
-			if ((x >> i) & 1) {
-				cnt[i] = 1;
-			}
+			cnt[i] = x >> i & 1;
 		}
 	}
-	Info operator+(const Info& oth) const {
+	Info operator+(Info &b) {
 		Info res;
 		for (int i = 0; i < 64; i++) {
-			res.cnt[i] = cnt[i] + oth.cnt[i];
+			res.cnt[i] = cnt[i] + b.cnt[i];
 		}
 		return res;
 	}
-	void apply(const Tag& tag, int sz) {
+	void apply(Tag t, int sz) {
 		for (int i = 0; i < 64; i++) {
-			if ((tag.v >> i) & 1) {
+			if (t.v >> i & 1) {
 				cnt[i] = sz - cnt[i];
 			}
 		}
 	}
-	int get_sum() const {
+	int get_sum() {
 		int sum = -cnt[63];
 		for (int i = 62; i >= 0; i--) {
 			sum = (sum + cnt[i] / 2) * 2 + cnt[i] % 2;
