@@ -25,7 +25,7 @@ void update(int lst, int now, int pos, int k, int l = -1e9, int r = 1e9) {
 	}
 	ls(now) = ls(lst);
 	rs(now) = rs(lst);
- 	int mid = l + r >> 1;
+	int mid = l + r >> 1;
 	if (pos <= mid) {
 		ls(now) = ++tot;
 		update(ls(lst), ls(now), pos, k, l, mid);
