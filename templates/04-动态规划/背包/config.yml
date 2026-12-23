@@ -13,6 +13,8 @@ contents:
     code: Pack_Subset.cpp
   - name: 子集和：方案恢复
     code: Pack_Subset_Trace.cpp
+  - name: 线性子集和
+    code: Pack_Subset_Linear.cpp
   - name: 用价值当状态
     code: Pack_Value.cpp
   - name: 折半搜索
