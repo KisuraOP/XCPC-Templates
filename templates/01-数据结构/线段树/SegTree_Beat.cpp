@@ -1,190 +1,133 @@
-// 时间复杂度：O(n\log^2 n)。
-struct Node {
-	vector<int> sum, mx, mn, sx, sn, cx, cn;
-	vector<int> tc, ta, L, R;
-	#define N 4 * n + 5
-	Node(int n) : sum(N), mx(N), mn(N), sx(N), sn(N), cx(N), cn(N), tc(N), ta(N), L(N), R(N) {}
+/*
+SegTree t(a);
+a 为 1-index。
 
-	#define ls (p << 1)
-	#define rs (p << 1 | 1)
-	#define mid (L[p] + R[p] >> 1)
+t.add(l, r, v);   区间加 v。
+t.chmin(l, r, v); 将区间内每个数与 v 取较小值。
+t.chmax(l, r, v); 将区间内每个数与 v 取较大值。
+
+auto x = t.query(l, r);
+x.sum、x.mx、x.mn 分别为区间和、最大值、最小值。
+
+建树后执行 m 次操作，总时间复杂度 O((n + m) log^2 n)。
+*/
+struct SegTree {
+	struct Node {
+		int len, sum, mx, mn, sx, sn, cx, cn, add = 0;
+
+		void set(int v) {
+			*this = {len, len * v, v, v, -inf, inf, len, len};
+		}
+		void apply(int v, int lo, int hi) {
+			if (!v && mn >= lo && mx <= hi) {
+				return;
+			}
+			if (mx == mn || lo == hi || mx + v <= lo || mn + v >= hi) {
+				return set(clamp(mn + v, lo, hi));
+			}
+			sum += len * v;
+			add += v;
+			mx += v;
+			mn += v;
+			sx += v;
+			sn += v;
+			if (mx > hi) {
+				sum += (hi - mx) * cx;
+				if (sn == mx) {
+					sn = hi;
+				}
+				mx = hi;
+			}
+			if (mn < lo) {
+				sum += (lo - mn) * cn;
+				if (sx == mn) {
+					sx = lo;
+				}
+				mn = lo;
+			}
+		}
+	};
+	int n;
+	vector<Node> tr;
+	SegTree(vector<int> &a) : n(a.size() - 1), tr(4 * n) {
+		build(1, 1, n, a);
+	}
 
 	void pushup(int p) {
-		sum[p] = sum[ls] + sum[rs];
-		mx[p] = max(mx[ls], mx[rs]);
-		mn[p] = min(mn[ls], mn[rs]);
-		sx[p] = max(mx[ls] == mx[p] ? sx[ls] : mx[ls], mx[rs] == mx[p] ? sx[rs] : mx[rs]);
-		sn[p] = min(mn[ls] == mn[p] ? sn[ls] : mn[ls], mn[rs] == mn[p] ? sn[rs] : mn[rs]);
-		cx[p] = (mx[ls] == mx[p] ? cx[ls] : 0) + (mx[rs] == mx[p] ? cx[rs] : 0);
-		cn[p] = (mn[ls] == mn[p] ? cn[ls] : 0) + (mn[rs] == mn[p] ? cn[rs] : 0);
-	}
-	void Cover(int p, int w) {
-		sum[p] = (R[p] - L[p] + 1) * w;
-		mx[p] = mn[p] = tc[p] = w;
-		sx[p] = -inf;
-		sn[p] = inf;
-		cx[p] = cn[p] = R[p] - L[p] + 1;
-		ta[p] = 0;
-	}
-	void Add(int p, int w) {
-		sum[p] += (R[p] - L[p] + 1) * w;
-		if (cx[p] < R[p] - L[p] + 1) {
-			sx[p] += w;
-		}
-		if (cn[p] < R[p] - L[p] + 1) {
-			sn[p] += w;
-		}
-		mx[p] += w;
-		mn[p] += w;
-		ta[p] += w;
-	}
-	void Chmin(int p, int w) {
-		if (mx[p] == mn[p]) {
-			return Cover(p, w);
-		}
-		sum[p] += (w - mx[p]) * cx[p];
-		if (sn[p] == mx[p]) {
-			sn[p] = w;
-		}
-		mx[p] = w;
-	}
-	void Chmax(int p, int w) {
-		if (mx[p] == mn[p]) {
-			return Cover(p, w);
-		}
-		sum[p] += (w - mn[p]) * cn[p];
-		if (sx[p] == mn[p]) {
-			sx[p] = w;
-		}
-		mn[p] = w;
+		auto &x = tr[p], &a = tr[p << 1], &b = tr[p << 1 | 1];
+		x.sum = a.sum + b.sum;
+		x.mx = max(a.mx, b.mx);
+		x.mn = min(a.mn, b.mn);
+		x.sx = max(a.mx == x.mx ? a.sx : a.mx, b.mx == x.mx ? b.sx : b.mx);
+		x.sn = min(a.mn == x.mn ? a.sn : a.mn, b.mn == x.mn ? b.sn : b.mn);
+		x.cx = (a.mx == x.mx ? a.cx : 0) + (b.mx == x.mx ? b.cx : 0);
+		x.cn = (a.mn == x.mn ? a.cn : 0) + (b.mn == x.mn ? b.cn : 0);
 	}
 	void pushdown(int p) {
-		if (tc[p] != inf) {
-			Cover(ls, tc[p]);
-			Cover(rs, tc[p]);
-			tc[p] = inf;
+		auto &x = tr[p];
+		for (auto i : {p << 1, p << 1 | 1}) {
+			tr[i].apply(x.add, x.mn, x.mx);
 		}
-		if (ta[p]) {
-			Add(ls, ta[p]);
-			Add(rs, ta[p]);
-			ta[p] = 0;
-		}
-		for (auto x : {ls, rs}) {
-			if (mx[x] > mx[p]) {
-				Chmin(x, mx[p]);
-			}
-			if (mn[x] < mn[p]) {
-				Chmax(x, mn[p]);
-			}
-		}
+		x.add = 0;
 	}
 	void build(int p, int l, int r, vector<int> &a) {
-		L[p] = l;
-		R[p] = r;
-		tc[p] = inf;
-		ta[p] = 0;
+		tr[p].len = r - l + 1;
 		if (l == r) {
-			return Cover(p, a[l]);
+			return tr[p].set(a[l]);
 		}
-		build(ls, l, mid, a);
-		build(rs, mid + 1, r, a);
+		int mid = (l + r) / 2;
+		build(p << 1, l, mid, a);
+		build(p << 1 | 1, mid + 1, r, a);
 		pushup(p);
 	}
-	int get_sum(int p, int l, int r) {
-		if (l <= L[p] && r >= R[p]) {
-			return sum[p];
+	void modify(int p, int l, int r, int ql, int qr, int v, int lo, int hi) {
+		auto &x = tr[p];
+		if (!v && lo <= x.mn && x.mx <= hi) {
+			return;
+		}
+		if (ql <= l && r <= qr && (x.mx <= lo || x.mn >= hi || (x.sx < hi && x.sn > lo))) {
+			return x.apply(v, lo, hi);
 		}
 		pushdown(p);
-		int res = 0;
-		if (l <= mid) {
-			res += get_sum(ls, l, r);
+		int mid = (l + r) / 2;
+		if (ql <= mid) {
+			modify(p << 1, l, mid, ql, qr, v, lo, hi);
 		}
-		if (r > mid) {
-			res += get_sum(rs, l, r);
-		}
-		return res;
-	}
-	int get_max(int p, int l, int r) {
-		if (l <= L[p] && r >= R[p]) {
-			return mx[p];
-		}
-		pushdown(p);
-		int res = -inf;
-		if (l <= mid) {
-			res = max(res, get_max(ls, l, r));
-		}
-		if (r > mid) {
-			res = max(res, get_max(rs, l, r));
-		}
-		return res;
-	}
-	int get_min(int p, int l, int r) {
-		if (l <= L[p] && r >= R[p]) {
-			return mn[p];
-		}
-		pushdown(p);
-		int res = inf;
-		if (l <= mid) {
-			res = min(res, get_min(ls, l, r));
-		}
-		if (r > mid) {
-			res = min(res, get_min(rs, l, r));
-		}
-		return res;
-	}
-	void modofy_Add(int p, int l, int r, int w) {
-		if (l <= L[p] && r >= R[p]) {
-			return Add(p, w);
-		}
-		pushdown(p);
-		if (l <= mid) {
-			modofy_Add(ls, l, r, w);
-		}
-		if (r > mid) {
-			modofy_Add(rs, l, r, w);
+		if (qr > mid) {
+			modify(p << 1 | 1, mid + 1, r, ql, qr, v, lo, hi);
 		}
 		pushup(p);
 	}
-	void modify_max(int p, int l, int r, int w) {
-		if (mn[p] >= w) {
-			return ;
-		}
-		if (l <= L[p] && r >= R[p] && mx[p] <= w) {
-			return Cover(p, w);
-		}
-		if (l <= L[p] && r >= R[p] && sn[p] > w) {
-			return Chmax(p, w);
+	struct Info {
+		int sum, mx, mn;
+	};
+	Info query(int p, int l, int r, int ql, int qr) {
+		if (ql <= l && r <= qr) {
+			auto &x = tr[p];
+			return {x.sum, x.mx, x.mn};
 		}
 		pushdown(p);
-		if (l <= mid) {
-			modify_max(ls, l, r, w);
+		int mid = (l + r) / 2;
+		if (qr <= mid) {
+			return query(p << 1, l, mid, ql, qr);
 		}
-		if (r > mid) {
-			modify_max(rs, l, r, w);
+		if (ql > mid) {
+			return query(p << 1 | 1, mid + 1, r, ql, qr);
 		}
-		pushup(p);
+		auto a = query(p << 1, l, mid, ql, qr);
+		auto b = query(p << 1 | 1, mid + 1, r, ql, qr);
+		return {a.sum + b.sum, max(a.mx, b.mx), min(a.mn, b.mn)};
 	}
-	void modify_min(int p, int l, int r, int w) {
-		if (mx[p] <= w) {
-			return ;
-		}
-		if (l <= L[p] && r >= R[p] && mn[p] >= w) {
-			return Cover(p, w);
-		}
-		if (l <= L[p] && r >= R[p] && sx[p] < w) {
-			return Chmin(p, w);
-		}
-		pushdown(p);
-		if (l <= mid) {
-			modify_min(ls, l, r, w);
-		}
-		if (r > mid) {
-			modify_min(rs, l, r, w);
-		}
-		pushup(p);
+	void add(int l, int r, int v) {
+		modify(1, 1, n, l, r, v, -inf, inf);
 	}
-	#undef N
-	#undef ls
-	#undef rs
-	#undef mid
+	void chmin(int l, int r, int v) {
+		modify(1, 1, n, l, r, 0, -inf, v);
+	}
+	void chmax(int l, int r, int v) {
+		modify(1, 1, n, l, r, 0, v, inf);
+	}
+	Info query(int l, int r) {
+		return query(1, 1, n, l, r);
+	}
 };
