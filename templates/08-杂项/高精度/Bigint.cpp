@@ -1,14 +1,16 @@
-// 依赖 Poly_Mul.cpp
-using i128 = __int128;
-const int E = 4;
+/*
+依赖 Poly_Mul.cpp，每次卷积的结果长度不能超过 2^23。
+Big 按十进制低位在前存储非负整数，零为 {0}，无多余前导零。
 
-void trim(vector<int> &a) {
-	while (a.size() > 1 && a.back() == 0) {
-		a.pop_back();
-	}
-}
+cmp(a, b) 返回 -1、0 或 1，分别表示 a < b、a = b 或 a > b。
+add(a, b)、sub(a, b)、mul(a, b) 分别求和、差、积，减法要求 a >= b。
+auto [q, r] = divmod(a, b);  商和余数，要求 b > 0。
 
-int cmp(const vector<int> &a, const vector<int> &b) {
+n 为较大位数，比较、加减时间复杂度 O(n)，乘除时间复杂度 O(n log n)。
+*/
+using Big = vector<int>;
+
+int cmp(const Big &a, const Big &b) {
 	if (a.size() != b.size()) {
 		return a.size() > b.size() ? 1 : -1;
 	}
@@ -20,115 +22,79 @@ int cmp(const vector<int> &a, const vector<int> &b) {
 	return 0;
 }
 
-vector<int> add(vector<int> a, const vector<int> &b) {
-	if (a.size() < b.size()) {
-		a.resize(b.size());
-	}
+Big norm(Big a, bool neg = false) {
 	int t = 0;
-	for (int i = 0; i < a.size(); i++) {
-		t += a[i] + (i < b.size() ? b[i] : 0);
-		a[i] = t % 10;
-		t /= 10;
-	}
-	if (t) {
-		a.push_back(t);
-	}
-	return a;
-}
-
-vector<int> sub(vector<int> a, const vector<int> &b) {
-	int t = 0;
-	for (int i = 0; i < a.size(); i++) {
-		a[i] -= t + (i < b.size() ? b[i] : 0);
-		t = a[i] < 0;
-		a[i] += 10 * t;
-	}
-	trim(a);
-	return a;
-}
-
-vector<int> drop(const vector<int> &a, int k) {
-	if (k >= a.size()) {
-		return {0};
-	}
-	return vector<int>(a.begin() + k, a.end());
-}
-
-vector<int> mul(const vector<int> &a, const vector<int> &b) {
-	vector<int> c = a * b;
-	int t = 0;
-	for (int i = 0; i < c.size(); i++) {
-		t += c[i];
-		c[i] = t % 10;
-		t /= 10;
+	for (auto &x : a) {
+		x += t;
+		t = neg ? -(x < 0) : x / 10;
+		x -= t * 10;
 	}
 	while (t) {
-		c.push_back(t % 10);
+		a.push_back(t % 10);
 		t /= 10;
 	}
-	trim(c);
-	return c;
+	while (a.size() > 1 && !a.back()) {
+		a.pop_back();
+	}
+	return a;
 }
 
-vector<int> inv(const vector<int> &b, int L) {
-	int m = b.size(), k = L < 10 ? L : 10;
-	int t = m < 18 ? m : 18;
-	int u = 0;
-	for (int i = m - 1; i >= m - t; i--) {
-		u = u * 10 + b[i];
+Big add(Big a, const Big &b, int s = 1) {
+	a.resize(max(a.size(), b.size()));
+	int i = 0;
+	for (auto x : b) {
+		a[i++] += s * x;
 	}
-	if (m > 18) {
-		u++;
-	}
-	i128 p = 1;
-	for (int i = 0; i < t + k + E; i++) {
-		p *= 10;
-	}
-	vector<int> x;
-	for (int v = p / u; v; v /= 10) {
-		x.push_back(v % 10);
-	}
-	while (k < L) {
-		int n = 2 * k < L ? 2 * k : L;
-		int q = m < n + E + 2 ? m : n + E + 2;
-		vector<int> c = mul(drop(b, m - q), mul(x, x));
-		int e = q + 2 * k + E - n;
-		vector<int> d = drop(c, e);
-		for (int i = 0; i < e && i < c.size(); i++) {
-			if (c[i]) {
-				d = add(d, {1});
-				break;
-			}
-		}
-		vector<int> y(n - k, 0);
-		y.insert(y.end(), x.begin(), x.end());
-		x = sub(add(y, y), d);
-		k = n;
-	}
-	return x;
+	return norm(move(a), s < 0);
+}
+Big sub(Big a, const Big &b) {
+	return add(move(a), b, -1);
+}
+Big mul(const Big &a, const Big &b) {
+	return norm(a * b);
 }
 
-vector<int> div(const vector<int> &a, const vector<int> &b) {
-	if (cmp(a, b) < 0) {
+Big drop(const Big &a, int k) {
+	int n = a.size();
+	if (k >= n) {
 		return {0};
 	}
-	int n = a.size(), L = n - b.size() + 1;
-	vector<int> x = inv(b, L);
-	vector<int> p = mul(a, x);
-	vector<int> q = drop(p, n + 1 + E);
-	vector<int> d = mul(b, q);
-	while (cmp(d, a) > 0) {
-		q = sub(q, {1});
-		d = sub(d, b);
+	return Big(a.begin() + k, a.end());
+}
+
+Big inv(const Big &b, int k) {
+	int m = b.size(), t = min(m, k + 3);
+	Big c = drop(b, m - t);
+	if (m > t) {
+		c = add(c, {1});
 	}
-	vector<int> r = sub(a, d);
-	while (cmp(r, b) >= 0) {
+	if (k <= 7) {
+		int u = 0, p = 1;
+		for (int i = c.size() - 1; i >= 0; i--) {
+			u = u * 10 + c[i];
+		}
+		for (int i = 0; i < k + t; i++) {
+			p *= 10;
+		}
+		return norm({p / u});
+	}
+	int j = k / 2 + 1;
+	Big x = inv(b, j);
+	Big y(t + j + 1);
+	y.back() = 2;
+	return drop(mul(x, sub(y, mul(x, c))), t + 2 * j - k);
+}
+
+pair<Big, Big> divmod(const Big &a, const Big &b) {
+	if (cmp(a, b) < 0) {
+		return {{0}, a};
+	}
+	int n = a.size(), m = b.size();
+	Big q = drop(mul(a, inv(b, n - m + 1)), n + 1);
+	Big r = sub(a, mul(b, q));
+	if (cmp(r, b) >= 0) {
 		q = add(q, {1});
 		r = sub(r, b);
 	}
-	return q;
-}
-
-vector<int> rem(const vector<int> &a, const vector<int> &b) {
-	return sub(a, mul(b, div(a, b)));
+	return {move(q), move(r)};
 }

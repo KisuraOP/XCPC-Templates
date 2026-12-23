@@ -1,69 +1,63 @@
+/*
+Big 按十进制低位在前存储非负整数，零为 {0}，无多余前导零。b 为非负整数。
+
+add(a, b)、add(a, -b) 分别求和、差，减法要求 a >= b。
+mul(a, b)、div(a, b)、rem(a, b) 分别求积、商、余数，除法和取余要求 b > 0。
+rem 返回 int，其余返回 Big。
+
+n 为 a 的位数，时间复杂度 O(n)。
+*/
+using Big = vector<int>;
 using i128 = __int128;
 
-void trim(vector<int> &a) {
-	while (a.size() > 1 && a.back() == 0) {
-		a.pop_back();
-	}
-}
-
-vector<int> add(vector<int> a, int b) {
-	int i = 0;
-	while (b) {
-		if (i == a.size()) {
-			a.push_back(0);
-		}
-		int t = a[i] + b % 10;
-		a[i] = t % 10;
-		b = b / 10 + t / 10;
-		i++;
-	}
-	return a;
-}
-
-vector<int> sub(vector<int> a, int b) {
-	int t = 0;
-	for (int i = 0; b || t; i++) {
-		a[i] -= t + b % 10;
-		if (a[i] < 0) {
-			a[i] += 10;
-			t = 1;
-		} else {
-			t = 0;
-		}
-		b /= 10;
-	}
-	trim(a);
-	return a;
-}
-
-vector<int> mul(vector<int> a, int b) {
-	i128 t = 0;
-	for (int i = 0; i < a.size(); i++) {
-		t += (i128)a[i] * b;
-		a[i] = t % 10;
-		t /= 10;
-	}
+void fix(Big &a, i128 t = 0) {
 	while (t) {
 		a.push_back(t % 10);
 		t /= 10;
 	}
-	trim(a);
+	while (a.size() > 1 && !a.back()) {
+		a.pop_back();
+	}
+}
+
+Big add(Big a, int b) {
+	int t = 0;
+	for (auto &x : a) {
+		if (!b && !t) {
+			break;
+		}
+		x += t + b % 10;
+		t = x < 0 ? -1 : x / 10;
+		x -= t * 10;
+		b /= 10;
+	}
+	fix(a, b + t);
 	return a;
 }
 
-vector<int> div(const vector<int> &a, int b) {
+Big mul(Big a, int b) {
 	i128 t = 0;
-	auto c = a;
-	for (int i = a.size() - 1; i >= 0; i--) {
-		t = t * 10 + a[i];
-		c[i] = t / b;
-		t %= b;
+	for (auto &x : a) {
+		t += (i128)x * b;
+		x = t % 10;
+		t /= 10;
 	}
-	trim(c);
-	return c;
+	fix(a, t);
+	return a;
 }
 
-int rem(const vector<int> &a, int b) {
+Big div(Big a, int b) {
+	i128 t = 0;
+	for (int i = a.size() - 1; i >= 0; i--) {
+		t = t * 10 + a[i];
+		a[i] = t / b;
+		t %= b;
+	}
+	fix(a);
+	return a;
+}
+
+int rem(const Big &a, int b) {
 	i128 t = 0;
 	for (int i = a.size() - 1; i >= 0; i--) {
 		t = (t * 10 + a[i]) % b;
