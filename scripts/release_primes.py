@@ -5,6 +5,7 @@ import random
 from pathlib import Path
 
 TABLE = Path(__file__).resolve().parents[1] / "templates" / "08-杂项" / "Prime_Table.cpp"
+HEAD = "随机质数（每次发新 release 时由 GitHub Action 随机生成）："
 # Deterministic for n < 3.18e23.
 BASES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
 
@@ -49,12 +50,12 @@ def make_block(rng):
     rows = [a, b, c[:2], c[2:]]
     lines = [", ".join(map(str, rows[0]))]
     lines += [", ".join(f"{n:,}".replace(",", "ʼ") for n in row) for row in rows[1:]]
-    return "随机质数：\n\n" + "\n".join(line + "。" for line in lines) + "\n\n"
+    return HEAD + "\n\n" + "\n\n".join(line + "。" for line in lines) + "\n\n"
 
 
 def main():
     text = TABLE.read_text(encoding="utf-8")
-    a = text.index("随机质数：")
+    a = text.index("随机质数")
     b = text.index("1000 以内的质数：", a)
     block = make_block(random.SystemRandom())
     TABLE.write_text(text[:a] + block + text[b:], encoding="utf-8", newline="\n")
