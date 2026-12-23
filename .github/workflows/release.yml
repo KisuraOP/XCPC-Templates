@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.x'
+      - name: Generate random primes for release PDF
+        run: python scripts/release_primes.py
       - run: |
           pip install -r requirements.txt
           python main.py
