@@ -1,6 +1,7 @@
 ﻿contents:
   - name: 质数表
     code: Prime_Table.cpp
+    language: ""
   - name: 质因数与因数个数表
     code-pre: Divisor_Table.tex
     columns: 1

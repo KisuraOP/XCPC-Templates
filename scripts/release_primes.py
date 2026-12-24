@@ -49,7 +49,7 @@ def make_block(rng):
     c = [pick(10**e, 10**e + 10**6, 1, rng)[0] for e in (16, 17, 18)]
     rows = [a, b, c[:2], c[2:]]
     lines = [", ".join(map(str, rows[0]))]
-    lines += [", ".join(f"{n:,}".replace(",", "ʼ") for n in row) for row in rows[1:]]
+    lines += [", ".join(f"{n:,}".replace(",", "'") for n in row) for row in rows[1:]]
     return HEAD + "\n\n" + "\n\n".join(line + "。" for line in lines) + "\n\n"
 
 

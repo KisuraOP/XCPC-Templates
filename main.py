@@ -74,6 +74,8 @@ def generate_latex_for_item(directory, item, depth, prefix=""):
     else:
         raise ValueError(f"目录 {directory} 配置过深")
 
+    lang = f",language={{{item['language'] or ''}}}" if "language" in item else ""
+
     if "code" in item and "code-pre" not in item:
         file_path = posixpath.join(directory, item["code"])
         if not posixpath.isfile(file_path):
@@ -84,15 +86,15 @@ def generate_latex_for_item(directory, item, depth, prefix=""):
         keep = nonempty[2] if len(nonempty) >= 3 else len(source)
         latex_parts = ["\\begin{minipage}{\\linewidth}\n", prefix, heading]
         if keep == len(source):
-            latex_parts.append(f"\\lstinputlisting[caption={{{caption}}}]{{{file_path}}}\n")
+            latex_parts.append(f"\\lstinputlisting[caption={{{caption}}}{lang}]{{{file_path}}}\n")
         else:
             latex_parts.append(
-                f"\\lstinputlisting[caption={{}},lastline={keep},belowskip=0pt]{{{file_path}}}\n"
+                f"\\lstinputlisting[caption={{}},lastline={keep},belowskip=0pt{lang}]{{{file_path}}}\n"
             )
         latex_parts.append("\\end{minipage}\n")
         if keep < len(source):
             latex_parts.append(
-                f"\\lstinputlisting[caption={{{caption}}},resume=true,firstline={keep + 1},firstnumber={keep + 1},aboveskip=0pt]{{{file_path}}}\n"
+                f"\\lstinputlisting[caption={{{caption}}},resume=true,firstline={keep + 1},firstnumber={keep + 1},aboveskip=0pt{lang}]{{{file_path}}}\n"
             )
         if "code-post" in item:
             latex_parts.append(read_file(posixpath.join(directory, item["code-post"])))
@@ -112,7 +114,7 @@ def generate_latex_for_item(directory, item, depth, prefix=""):
             if not posixpath.isfile(file_path):
                 raise FileNotFoundError(f"code 文件不存在：{file_path}")
             caption = escape_latex_special_chars(item.get("caption", ""))
-            latex_parts.append(f"\\lstinputlisting[caption={{{caption}}}]{{{file_path}}}\n")
+            latex_parts.append(f"\\lstinputlisting[caption={{{caption}}}{lang}]{{{file_path}}}\n")
         if "code-post" in item:
             latex_parts.extend([read_file(posixpath.join(directory, item["code-post"])), "\n"])
         return "\n".join(latex_parts)
