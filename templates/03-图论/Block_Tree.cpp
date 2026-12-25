@@ -16,15 +16,7 @@ struct BlockTree {
 	vector<vector<int>> adj, Adj;
 	vector<int> dfn, low, stk;
 	int tim = 0, top = 0;
-	BlockTree(int n) {
-		this->n = n;
-		cnt = n;
-		adj.resize(n + 1, {});
-		Adj.resize(2 * n + 1, {});
-		dfn.resize(n + 1);
-		low.resize(n + 1);
-		stk.resize(n + 1);
-	}
+	BlockTree(int n) : n(n), cnt(n), adj(n + 1), Adj(2 * n + 1), dfn(n + 1), low(n + 1), stk(n + 1) {}
 	void add(int x, int y) {
 		adj[x].push_back(y);
 		adj[y].push_back(x);

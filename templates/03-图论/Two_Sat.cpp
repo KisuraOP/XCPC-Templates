@@ -15,11 +15,7 @@ struct TwoSat {
 	int n;
 	vector<vector<int>> adj;
 	vector<int> ans;
-	TwoSat(int n) {
-		this->n = n;
-		adj.resize(2 * n + 1);
-		ans.resize(n + 1);
-	}
+	TwoSat(int n) : n(n), adj(2 * n + 1), ans(n + 1) {}
 	void addbind(int x, bool ok1, int y, bool ok2) {
 		adj[x + n * (!ok1)].push_back(y + n * ok2);
 		adj[y + n * (!ok2)].push_back(x + n * ok1);

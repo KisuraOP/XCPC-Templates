@@ -8,8 +8,7 @@ struct ACTree {
 	};
 	vector<Node> t;
 
-	ACTree() {
-		t.assign(2, Node());
+	ACTree() : t(2) {
 		t[0].nxt.fill(1);
 	}
 	int newNode() {

@@ -60,10 +60,7 @@ struct Dinic {
 	vector<vector<int>> adj;
 	vector<int> dis, pre;
 	vector<int> h;
-	Dinic(int size) {
-		this->n = size;
-		adj.resize(n + 1);
-	}
+	Dinic(int n) : n(n), adj(n + 1) {}
 	int add(int x, int y, int w, int f) {
 		adj[x].push_back(e.size());
 		e.push_back({y, w, f});

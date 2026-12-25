@@ -3,11 +3,7 @@ struct LazySegmentTree {
 	int n;
 	vector<Info> tr;
 	vector<Tag> tag;
-	LazySegmentTree(vector<Info> &a) {
-		n = a.size() - 1;
-		const int N = (4 << __lg(n + 1)) + 5;
-		tr.assign(N, Info());
-		tag.assign(N, Tag());
+	LazySegmentTree(vector<Info> &a) : n(a.size() - 1), tr((4 << __lg(n + 1)) + 5), tag(tr.size()) {
 		build(1, 1, n, a);
 	}
 	#define ls (p << 1)
@@ -138,10 +134,7 @@ struct Tag {
 	Z add = 0;
 
 	Tag() {}
-	Tag(int A, int B) {
-		mul = A;
-		add = B;
-	}
+	Tag(int A, int B) : mul(A), add(B) {}
 	void apply(const Tag &t) & {
 		add *= t.mul;
 		mul *= t.mul;
@@ -154,9 +147,7 @@ struct Info {
 	int len = 1;
 
 	Info() {}
-	Info(Z A) {
-		sum = A;
-	}
+	Info(Z A) : sum(A) {}
 	void apply(const Tag &t) & {
 		sum *= t.mul;
 		sum += t.add * len;

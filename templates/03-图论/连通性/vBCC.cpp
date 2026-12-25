@@ -20,24 +20,18 @@ struct vBCC {
 	vector<vector<array<int, 2>>> adj;
 	vector<vector<int>> scc, c;
 	vector<int> dfn, low;
-	int tim, cnt;
+	int tim = 0, cnt = 0;
 
 	vector<array<int, 2>> edges;
 	vector<int> ebel, estk;
 
 	vector<int> mark;
-	int flag;
+	int flag = 1;
 
 	vector<int> iscut;
 
-	vBCC(int _n) : n(_n), adj(n + 1), dfn(n + 1),
-	low(n + 1), c(n + 1), mark(n + 1), iscut(n + 1) {
-		tim = cnt = 0;
-		flag = 1;
-		scc.push_back({});
-		edges.push_back({0, 0});
-		ebel.push_back(0);
-	}
+	vBCC(int n) : n(n), adj(n + 1), scc(1), c(n + 1), dfn(n + 1), low(n + 1),
+	edges(1), ebel(1), mark(n + 1), iscut(n + 1) {}
 
 	void addEdge(int x, int y) {
 		edges.push_back({x, y});

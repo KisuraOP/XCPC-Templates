@@ -22,9 +22,7 @@ using P = array<int, 2>;
 
 struct Cipolla {
 	int p, w;
-	Cipolla(int p_) {
-		p = p_;
-	}
+	Cipolla(int p) : p(p) {}
 	vector<int> solve(int n) {
 		if (n == 0 || p == 2) {
 			return {n};

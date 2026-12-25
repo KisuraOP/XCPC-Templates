@@ -9,11 +9,9 @@ int res = fen.sum(x1, y1, x2, y2);
 */
 
 struct Fenwick {
-	vector<vector<int>> f;
 	int n, m;
-	Fenwick(int _n, int _m) : n(_n), m(_m) {
-		f.assign(_n + 1, vector<int>(_m + 1));
-	}
+	vector<vector<int>> f;
+	Fenwick(int n, int m) : n(n), m(m), f(n + 1, vector<int>(m + 1)) {}
 	void add(int x, int y, int v) {
 		for (int i = x; i <= n; i += i & -i) {
 			for (int j = y; j <= m; j += j & -j) {

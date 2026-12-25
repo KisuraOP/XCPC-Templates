@@ -7,8 +7,7 @@ struct SAM {
 		Node() : len{}, link{}, next{} {}
 	};
 	vector<Node> t;
-	SAM() {
-		t.assign(2, Node());
+	SAM() : t(2) {
 		t[0].next.fill(1);
 		t[0].len = -1;
 	}

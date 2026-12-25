@@ -11,10 +11,7 @@ P merge(P x, P y) {
 struct Fenwick {
 	int n;
 	vector<P> tr;
-	Fenwick(int n) {
-		this->n = n;
-		tr.assign(n + 1, P {0, 0});
-	}
+	Fenwick(int n) : n(n), tr(n + 1) {}
 	void add(int pos, P x) {
 		for (int i = pos; i <= n; i += i & -i) {
 			tr[i] = merge(tr[i], x);

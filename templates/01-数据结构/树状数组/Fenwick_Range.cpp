@@ -15,8 +15,8 @@ int res = fen.sum(l, r);
 */
 
 struct Fenwick {
-	vector<int> f1, f2;
 	int n;
+	vector<int> f1, f2;
 	Fenwick(int n) : n(n + 1), f1(n + 1), f2(n + 1) {}
 	void modify(int x, int v) {
 		for (int i = x; i < n; i |= i + 1) {

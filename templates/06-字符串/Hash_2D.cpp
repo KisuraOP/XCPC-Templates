@@ -5,6 +5,7 @@ constexpr int B1_y = 373;
 constexpr int B2_x = 331;
 constexpr int B2_y = 401;
 struct Hash_2D {
+	int n, m;
 	vector<int> p1x, p1y;
 	vector<int> p2x, p2y;
 	vector<vector<int>> H1, H2;
@@ -18,18 +19,10 @@ struct Hash_2D {
 		return a * b % mod;
 	}
 
-	int n, m;
-	Hash_2D(const vector<vector<int>> &a) {
+	Hash_2D(const vector<vector<int>> &a) : n(a.size()), m(a[0].size()),
+	p1x(m + 1), p1y(n + 1), p2x(m + 1), p2y(n + 1),
+	H1(n + 1, vector<int>(m + 1)), H2(H1) {
 		// {a} is 0-index
-		n = a.size();
-		m = a[0].size();
-		init(a);
-	}
-	void init(const vector<vector<int>> &a) {
-		p1x.resize(m + 1);
-		p1y.resize(n + 1);
-		p2x.resize(m + 1);
-		p2y.resize(n + 1);
 		p1x[0] = 1;
 		p1y[0] = 1;
 		p2x[0] = 1;
@@ -42,8 +35,6 @@ struct Hash_2D {
 			p1y[i] = Mul(p1y[i - 1], B1_y, P1);
 			p2y[i] = Mul(p2y[i - 1], B2_y, P2);
 		}
-		H1.assign(n + 1, vector<int>(m + 1));
-		H2 = H1;
 		for (int i = 1; i <= n; i++) {
 			int x = 0, y = 0;
 			for (int j = 1; j <= m; j++) {

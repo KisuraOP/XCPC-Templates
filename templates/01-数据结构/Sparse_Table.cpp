@@ -2,9 +2,7 @@
 struct SparseTable {
 	int n;
 	vector<vector<int>> ST;
-	SparseTable(vector<int> &arr) {
-		this->n = arr.size() - 1;
-		ST.resize(__lg(n) + 1 ,vector<int>(n + 1));
+	SparseTable(vector<int> &arr) : n(arr.size() - 1), ST(__lg(n) + 1, vector<int>(n + 1)) {
 		for (int i = 1; i <= n; i++) {
 			ST[0][i] = arr[i];
 		}

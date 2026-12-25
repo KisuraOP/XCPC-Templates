@@ -21,10 +21,7 @@ struct Dinic {
 	vector<Edge> e;
 	vector<vector<int>> adj;
 	vector<int> dep, cur;
-	Dinic(int size) {
-		this->n = size;
-		adj.resize(n + 1);
-	}
+	Dinic(int n) : n(n), adj(n + 1) {}
 	void add(int x, int y, int cap) {
 		adj[x].push_back(e.size());
 		e.push_back({y, cap});

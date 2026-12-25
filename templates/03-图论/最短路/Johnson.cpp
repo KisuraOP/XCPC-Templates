@@ -14,14 +14,7 @@ struct Johnson {
 	int n;
 	_node adj;
 	vector<int> h, dis;
-	Johnson(_node Adj) {
-		adj = Adj;
-		this->n = Adj.size() - 1;
-		init();
-	}
-	void init() {
-		h.resize(n + 1);
-		dis.resize(n + 1);
+	Johnson(_node Adj) : n(Adj.size() - 1), adj(Adj), h(n + 1), dis(n + 1) {
 		for (int i = 1; i <= n; i++) {
 			adj[0].push_back({i, 0});
 		}

@@ -20,12 +20,7 @@ struct SegEdge {
 	vector<vector<array<int, 2>>> adj;
 	vector<int> id;
 	SegEdge() {}
-	SegEdge(int n) {
-		this->n = n;
-		K = 4 * n;
-		all = 8 * n;
-		adj.resize(all + 1);
-		id.resize(n + 1);
+	SegEdge(int n) : n(n), K(4 * n), all(8 * n), adj(all + 1), id(n + 1) {
 		build(1, 1, n);
 	}
 	void build(int p, int l, int r) {

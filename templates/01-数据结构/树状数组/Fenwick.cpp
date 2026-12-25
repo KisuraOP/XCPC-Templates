@@ -17,10 +17,7 @@ int res = fen.kth(x);
 struct Fenwick {
 	int n;
 	vector<int> tr;
-	Fenwick(int n) {
-		this->n = n;
-		tr.assign(n + 1, 0);
-	}
+	Fenwick(int n) : n(n), tr(n + 1) {}
 	void add(int pos, int x) {
 		for (int i = pos; i <= n; i += i & -i) {
 			tr[i] += x;
