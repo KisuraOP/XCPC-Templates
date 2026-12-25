@@ -11,6 +11,8 @@
     directory: 匹配
   - name: 圆方树
     code: Block_Tree.cpp
+  - name: 支配树
+    code: Dominator_Tree.cpp
   - name: 基环树
     directory: 基环树
   - name: 2-SAT
