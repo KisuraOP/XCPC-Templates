@@ -188,6 +188,12 @@ struct Weighted_GraphMatching {
 		for (int i = 1; i <= n; i++) {
 			st[i] = i;
 			lab[i] = wm;
+			for (int j = 1; wm && !lk[i] && j < i; j++) {
+				if (!lk[j] && e[i][j].w == wm) {
+					lk[i] = j;
+					lk[j] = i;
+				}
+			}
 		}
 		while (bfs());
 		int res = 0;
