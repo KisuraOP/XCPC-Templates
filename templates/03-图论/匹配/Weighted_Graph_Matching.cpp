@@ -9,22 +9,22 @@ struct Weighted_GraphMatching {
 	struct Q {
 		int u, v, w;
 	};
-	int n, m, N, wm = 0, id = 0;
+	int n, m, N, wm = 0;
 	vector<vector<Q>> e;
 	vector<vector<int>> p;
-	vector<int> lab, lk, sl, st, f, s, ed, par;
+	vector<int> lab, lk, sl, st, f, s;
 
 	Weighted_GraphMatching(int n) : n(n), m(n), N(2 * n + 1),
-	e(N, vector<Q>(N)), p(N), lab(N), lk(N), sl(N), st(N), f(N), s(N), ed(N), par(N) {}
+	e(N, vector<Q>(N)), p(N), lab(N), lk(N), sl(N), st(N), f(N), s(N) {}
 
 	void AddEdge(int x, int y, int w) {
-		if (w > e[x][y].w) {
+		if (x != y && w > e[x][y].w) {
 			e[x][y] = {x, y, w};
 			e[y][x] = {y, x, w};
 			wm = max(wm, w);
 		}
 	}
-	int d(const Q &x) {
+	int d(Q x) {
 		return x.w ? lab[x.u] + lab[x.v] - 2 * x.w : LLONG_MAX;
 	}
 	void upd(int u, int v) {
@@ -39,14 +39,14 @@ struct Weighted_GraphMatching {
 		}
 	}
 	int gr(int u, int v) {
-		while (par[v] != u) {
-			v = par[v];
-		}
 		auto &a = p[u];
-		int i = ranges::find(a, v) - a.begin(), k = a.size();
+		for (auto x : a) {
+			mdf(x, x);
+		}
+		int i = ranges::find(a, st[v]) - a.begin();
 		if (i % 2) {
 			reverse(a.begin() + 1, a.end());
-			return k - i;
+			return a.size() - i;
 		}
 		return i;
 	}
@@ -60,6 +60,7 @@ struct Weighted_GraphMatching {
 			}
 			stm(a[r], v);
 			rotate(a.begin(), a.begin() + r, a.end());
+			mdf(u, u);
 		}
 	}
 	void aug(int u, int v) {
@@ -79,10 +80,10 @@ struct Weighted_GraphMatching {
 			x++;
 		}
 		m = max(m, x);
-		lab[x] = 0;
+		lab[x] = sl[x] = 0;
 		s[x] = 1;
 		lk[x] = lk[a];
-		p[x].assign(1, a);
+		p[x] = {a};
 		for (auto i : {u, v}) {
 			reverse(p[x].begin() + 1, p[x].end());
 			for (; i != a; i = up(i)) {
@@ -91,15 +92,13 @@ struct Weighted_GraphMatching {
 			}
 		}
 		mdf(x, x);
-		for (auto i : p[x]) {
-			par[i] = x;
-		}
-		sl[x] = 0;
 		for (int j = 1; j <= m; j++) {
 			int t = 0;
-			for (auto i : p[x]) {
-				if (e[i][j].w && d(e[i][j]) < d(e[t][j])) {
-					t = i;
+			if (j != x) {
+				for (auto i : p[x]) {
+					if (e[i][j].w && d(e[i][j]) < d(e[t][j])) {
+						t = i;
+					}
 				}
 			}
 			e[x][j] = e[t][j];
@@ -115,7 +114,6 @@ struct Weighted_GraphMatching {
 		st[u] = 0;
 		for (int i = 0; i < k; i++) {
 			int x = a[i];
-			mdf(x, x);
 			s[x] = i > r ? 0 : i % 2 * 2 - 1;
 			if (s[x] == -1) {
 				f[x] = i == r ? f[u] : e[a[i + 1]][x].u;
@@ -170,11 +168,11 @@ struct Weighted_GraphMatching {
 				s[st[lk[v]]] = 1;
 			} else {
 				int u = st[sl[v]], a = v;
-				++id;
+				vector<int> ed(m + 1);
 				for (int i = u; i; i = up(i)) {
-					ed[i] = id;
+					ed[i] = 1;
 				}
-				while (a && ed[a] != id) {
+				while (a && !ed[a]) {
 					a = up(a);
 				}
 				if (!a) {
@@ -190,12 +188,6 @@ struct Weighted_GraphMatching {
 		for (int i = 1; i <= n; i++) {
 			st[i] = i;
 			lab[i] = wm;
-			for (int j = 1; j < i && !lk[i]; j++) {
-				if (!lk[j] && wm && e[i][j].w == wm) {
-					lk[i] = j;
-					lk[j] = i;
-				}
-			}
 		}
 		while (bfs());
 		int res = 0;
