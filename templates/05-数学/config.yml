@@ -31,6 +31,8 @@
     code: XY_Function.cpp
   - name: 二次剩余
     code: Cipolla.cpp
+  - name: k 次剩余
+    code: Kth_Root.cpp
   - name: 矩阵与行列式
     code: Matrix_and_Det.cpp
   - name: Floor_Sum
