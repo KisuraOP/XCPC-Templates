@@ -26,3 +26,5 @@
     code-pre: Prufer_Code-pre.tex
   - name: 最小树形图
     code: Min_Arborescence.cpp
+  - name: 一般图最大团/最大独立集
+    code: Max_Clique.cpp
