@@ -1,150 +1,150 @@
-以下 $n\ge0$，生成函数按形式幂级数理解，$0^0=1$，空乘积为 $1$。第一类斯特林数采用无符号版本；伯努利数采用 $B_1=-\tfrac12$。
+本节汇总竞赛中最常见的 7 类计数数列（前 10 项见下节表格）。以下默认 $n\ge0$，约定 $0^0=1$、空乘积为 $1$。生成函数均按形式幂级数理解，只关注展开式系数（不考虑收敛性），$[x^n]$ 表示 $x^n$ 的系数。第一类斯特林数采用无符号定义，伯努利数采用 $B_1=-\tfrac12$ 的约定。
 
-1. 卡特兰数 $C_n$：\nopagebreak[4]
+\textbf{1. 卡特兰数 $C_n$}：
 
-$C_0=1,\qquad C_n=\dfrac1{n+1}\binom{2n}n=\binom{2n}n-\binom{2n}{n+1}$
+核心结构：规模为 $n$ 的合法对象可唯一拆成左、右两个更小的同类子结构（如根节点的左右子树，或折线首次回到高度 $0$ 前后的两段）。
 
-$C_n=\dfrac{4n-2}{n+1}C_{n-1},\quad n\ge1$
+$C_0=1,\qquad C_n=\dfrac1{n+1}\binom{2n}n=\binom{2n}n-\binom{2n}{n+1},\qquad C_n=\dfrac{4n-2}{n+1}C_{n-1}\ (n\ge1)$
 
-$C_{n+1}=\displaystyle\sum_{i=0}^{n}C_iC_{n-i}$
+$C_{n+1}=\displaystyle\sum_{i=0}^{n}C_iC_{n-i}$\qquad$C(x)=\displaystyle\sum_{n\ge0}C_nx^n=1+xC(x)^2=\dfrac{1-\sqrt{1-4x}}{2x}$
 
-$C(x)=\displaystyle\sum_{n\ge0}C_nx^n=1+xC(x)^2=\dfrac{1-\sqrt{1-4x}}{2x}$
-
-Dyck 路径每步上升或下降 $1$，从高度 $0$ 出发并回到 $0$，途中高度非负；一次上升后紧接一次下降称为一个峰。
+Dyck 路径从高度 $0$ 出发并最终回到 $0$，每步上升或下降 $1$ 且全程高度非负。将“一次上升紧接一次下降”称为一个\textbf{峰}，按峰数细分的计数称为 Narayana 数：
 
 $\text{含 $n$ 次上升、恰有 $k$ 个峰的 Dyck 路径数}=\dfrac1n\binom nk\binom n{k-1},\quad1\le k\le n$
 
-以下各类对象的数量均为 $C_n$。树不带标号，有序指每个结点的孩子有固定顺序：
-\begin{itemize}
+以下经典模型的方案数均为 $C_n$（树不带标号，“有序”指子节点区分左右顺序）：
+\begin{itemize}[leftmargin=*,nosep]
 \item 含 $n$ 对括号的合法括号序列。
 \item 含 $n$ 次上升和 $n$ 次下降、始终不低于起点的 Dyck 路径。
-\item 凸 $(n+2)$ 边形的三角剖分，$n\ge1$。
+\item 将凸 $(n+2)$ 边形用不相交对角线剖分为三角形的方案（$n\ge1$）。
 \item 有 $n$ 条边的有序根树。
-\item 有 $n$ 个内部结点，且每个内部结点恰有两个孩子的有序二叉树。
-\item 为顺序固定的 $n+1$ 个因子确定乘法分组，每次乘法的两项均为单个因子或已分组的乘积，如 $(ab)c$ 和 $a(bc)$。
-\item $n$ 个不同元素在固定入栈顺序下经单个栈能够产生的出栈排列。
-\item 将圆周上固定的 $2n$ 个点两两连成线段，每个点恰好使用一次，线段互不相交。
-\item 不含满足 $i<j<k$ 且 $\pi_k<\pi_i<\pi_j$ 的三个位置的 $n$ 元排列 $\pi$，即规避 $231$ 模式的排列。
+\item 有 $n$ 个内部节点，且每个内部节点恰有左、右两个子节点的二叉树（删去叶节点即得 $n$ 个节点、区分左右子节点的普通二叉树）。
+\item 为顺序固定的 $n+1$ 个连乘因子完全加括号的方式（每次合并相邻两项），如 $(ab)c$ 与 $a(bc)$。
+\item $n$ 个元素按固定顺序入栈，经单个栈能得到的出栈序列。
+\item 将圆周上 $2n$ 个固定点两两连成互不相交弦的配对方式（每点恰连一条弦）。
+\item 不含“先中、再大、后小”（$i<j<k$ 且 $\pi_k<\pi_i<\pi_j$，即 $231$ 模式）的 $n$ 元排列。
 \end{itemize}
 
-2. 斐波那契数 $F_n$：\nopagebreak[4]
+\textbf{2. 斐波那契数 $F_n$}：
+
+从第 $2$ 项起每项等于前两项之和，常对应“每次走 $1$ 步或 $2$ 步”或“不能选择相邻两项”的递推模型。
 
 $F_0=0,\quad F_1=1,\quad F_n=F_{n-1}+F_{n-2}\ (n\ge2)$
 
-$\displaystyle\sum_{n\ge0}F_nx^n=\dfrac{x}{1-x-x^2},\qquad F_n=\dfrac{\alpha^n-\beta^n}{\sqrt5},\quad\alpha=\dfrac{1+\sqrt5}2,\ \beta=\dfrac{1-\sqrt5}2$
+$\displaystyle\sum_{n\ge0}F_nx^n=\dfrac{x}{1-x-x^2}$\qquad$F_n=\dfrac{\alpha^n-\beta^n}{\sqrt5},\quad\alpha=\dfrac{1+\sqrt5}2,\ \beta=\dfrac{1-\sqrt5}2$
 
-$F_{n+m}=F_nF_{m+1}+F_{n-1}F_m,\quad n\ge1,\ m\ge0$
+倍增公式（支持在 $O(\log n)$ 时间内计算第 $n$ 项）：
+
+$F_{n+m}=F_nF_{m+1}+F_{n-1}F_m\ (n\ge1,\ m\ge0)$
 
 $F_{2n}=F_n(2F_{n+1}-F_n),\qquad F_{2n+1}=F_n^2+F_{n+1}^2$
 
-$F_{n+1}F_{n-1}-F_n^2=(-1)^n,\quad n\ge1$
+卡西尼恒等式、$\gcd$ 性质、前缀和与组合展开：
 
-$\gcd(F_n,F_m)=F_{\gcd(n,m)},\quad n,m\ge1$
+$F_{n+1}F_{n-1}-F_n^2=(-1)^n\ (n\ge1)$\qquad$\gcd(F_n,F_m)=F_{\gcd(n,m)}\ (n,m\ge1)$
 
-$\displaystyle\sum_{i=0}^{n}F_i=F_{n+2}-1,\qquad\sum_{i=0}^{n}F_i^2=F_nF_{n+1}$
+$\displaystyle\sum_{i=0}^{n}F_i=F_{n+2}-1$\qquad$\displaystyle\sum_{i=0}^{n}F_i^2=F_nF_{n+1}$\qquad$F_{n+1}=\displaystyle\sum_{k=0}^{\lfloor n/2\rfloor}\binom{n-k}k$
 
-$F_{n+1}=\displaystyle\sum_{k=0}^{\lfloor n/2\rfloor}\binom{n-k}k$
+常见模型：用 $1\times1$ 或 $1\times2$ 的骨牌铺满 $1\times n$ 网格的方案数为 $F_{n+1}$，不含相邻两个 $1$ 的长度为 $n$ 的二进制串有 $F_{n+2}$ 个。
 
-$\text{用长度 $1,2$ 的砖铺满长 $n$ 的线段的方案数}=F_{n+1}$
+\textbf{3. 斯特林数 $c(n,k),S(n,k)$}：
 
-$\text{不含相邻两个 $1$ 的长 $n$ 的 $01$ 串数}=F_{n+2}$
+\textbf{无符号第一类斯特林数} $c(n,k)$（也记 $\genfrac{[}{]}{0pt}{1}{n}{k}$）：将 $n$ 个不同元素分成 $k$ 个无区别的非空圆排列的方案数（等价于恰有 $k$ 个循环的 $n$ 元排列个数）。
 
-3. 斯特林数 $c(n,k),S(n,k)$：\nopagebreak[4]
+\textbf{第二类斯特林数} $S(n,k)$（也记 $\genfrac{\{}{\}}{0pt}{1}{n}{k}$）：将 $n$ 个不同元素分成 $k$ 个无区别的非空组的方案数。
 
-$c(0,0)=S(0,0)=1$；当 $n\ge1$ 时，$c(n,0)=S(n,0)=0$；当 $k<0$ 或 $k>n$ 时，两者均为 $0$。
+边界为 $c(0,0)=S(0,0)=1$，$n\ge1$ 时 $c(n,0)=S(n,0)=0$，$k<0$ 或 $k>n$ 时取 $0$。递推按第 $n$ 个元素单独成新组，还是加入已有圆排列（共 $n-1$ 个插入位置）或已有分组（共 $k$ 个可选组）分类：
 
-$c(n,k)=c(n-1,k-1)+(n-1)c(n-1,k),\quad n\ge1$
+$c(n,k)=c(n-1,k-1)+(n-1)c(n-1,k)$\qquad$S(n,k)=S(n-1,k-1)+kS(n-1,k)$（$n\ge1$）
 
-$S(n,k)=S(n-1,k-1)+kS(n-1,k),\quad n\ge1$
-
-$x^{\overline n}=\displaystyle\sum_{k=0}^{n}c(n,k)x^k,\qquad x^{\underline n}=\sum_{k=0}^{n}(-1)^{n-k}c(n,k)x^k$
-
-$x^n=\displaystyle\sum_{k=0}^{n}S(n,k)x^{\underline k}$
-
-$S(n,k)=\dfrac1{k!}\displaystyle\sum_{j=0}^{k}(-1)^{k-j}\binom kj j^n,\quad k\ge0$
-
-$c(n,1)=(n-1)!,\quad S(n,1)=1,\quad S(n,2)=2^{n-1}-1,\quad n\ge1$
+$c(n,1)=(n-1)!,\quad S(n,1)=1,\quad S(n,2)=2^{n-1}-1\ (n\ge1)$
 
 $c(n,n)=S(n,n)=1,\qquad c(n,n-1)=S(n,n-1)=\binom n2\ (n\ge1)$
 
-$\displaystyle\sum_{n\ge k}c(n,k)\frac{x^n}{n!}=\frac{(-\log(1-x))^k}{k!},\qquad\sum_{n\ge k}S(n,k)\frac{x^n}{n!}=\frac{(e^x-1)^k}{k!},\quad k\ge0$
+\textbf{普通幂与上升/下降幂的相互转化}（竞赛中常用 $x^n=\sum_{k=0}^{n}S(n,k)x^{\underline k}$ 将普通幂化为易于求和的下降幂）：
+
+$x^{\overline n}=\displaystyle\sum_{k=0}^{n}c(n,k)x^k$\qquad$x^{\underline n}=\displaystyle\sum_{k=0}^{n}(-1)^{n-k}c(n,k)x^k$\qquad$x^n=\displaystyle\sum_{k=0}^{n}S(n,k)x^{\underline k}$
+
+容斥展开与生成函数（求固定 $n$ 的整行 $S(n,\cdot)$ 时，下式可化为多项式卷积，用快速数论变换 NTT 加速）：
+
+$S(n,k)=\dfrac1{k!}\displaystyle\sum_{j=0}^{k}(-1)^{k-j}\binom kj j^n,\quad k\ge0$
+
+$\displaystyle\sum_{n\ge k}c(n,k)\frac{x^n}{n!}=\frac{(-\ln(1-x))^k}{k!}$\qquad$\displaystyle\sum_{n\ge k}S(n,k)\frac{x^n}{n!}=\frac{(e^x-1)^k}{k!}\ (k\ge0)$
 
 $\displaystyle\sum_{n\ge k}S(n,k)x^n=\dfrac{x^k}{\prod_{j=1}^{k}(1-jx)},\quad k\ge0$
 
-以下反演的等式对所有 $n$ 成立。\nopagebreak[4]
+斯特林反演（对所有 $n\ge0$ 成立）：
 
 $g_n=\displaystyle\sum_{k=0}^{n}S(n,k)f_k\iff f_n=\sum_{k=0}^{n}(-1)^{n-k}c(n,k)g_k$
 
-$c(n,k)$ 是 $n$ 元排列分解成不相交循环后恰有 $k$ 个循环的排列数。$S(n,k)$ 是将 $n$ 个不同元素划分成 $k$ 个非空组的方案数，组之间不区分顺序。
+经典应用：向 $m$ 个不同盒子中放入 $n$ 个不同球，恰有 $k$ 个盒子非空的方案数为 $\binom mk k!S(n,k)$（$0\le k\le m$）。
 
-$\text{向 $m$ 个有标号盒子放入 $n$ 个不同球，恰用 $k$ 个盒子的方案数}=\binom mk k!S(n,k),\quad0\le k\le m$
+\textbf{4. 伯努利数 $B_n$}：
 
-4. 伯努利数 $B_n$：\nopagebreak[4]
+主要用于求\textbf{自然数幂和} $\sum_{i=1}^n i^r$（结果是关于 $n$ 的 $r+1$ 次多项式）及一般等差数列的幂和。
 
-$\dfrac{x}{e^x-1}=\displaystyle\sum_{n\ge0}B_n\frac{x^n}{n!},\quad B_0=1,\quad B_1=-\frac12$
+$\dfrac{x}{e^x-1}=\displaystyle\sum_{n\ge0}B_n\frac{x^n}{n!},\quad B_0=1,\quad B_1=-\frac12,\quad B_{2k+1}=0\ (k\ge1)$
 
 $B_n=-\dfrac1{n+1}\displaystyle\sum_{k=0}^{n-1}\binom{n+1}k B_k,\quad n\ge1$
 
-$B_{2k+1}=0,\quad k\ge1$
+自然数幂和（由于除 $B_1$ 外所有奇数下标项均为 $0$，$(-1)^k$ 实际只翻转 $k=1$ 这一项的符号）：
 
 $\displaystyle\sum_{i=1}^{n}i^r=\dfrac1{r+1}\sum_{k=0}^{r}(-1)^k\binom{r+1}k B_kn^{r+1-k},\quad r\ge0$
 
-伯努利多项式用于幂和及等差数列的幂和。\nopagebreak[4]
+伯努利多项式 $B_n(x)$（可将等差数列幂和转化为差分形式）：
 
-$B_n(x)=\displaystyle\sum_{k=0}^{n}\binom nk B_kx^{n-k}$
+$B_n(x)=\displaystyle\sum_{k=0}^{n}\binom nk B_kx^{n-k},\qquad B_n(1-x)=(-1)^nB_n(x)$
 
-$B_n(x+1)-B_n(x)=nx^{n-1},\quad B_n'(x)=nB_{n-1}(x),\quad n\ge1$
-
-$B_n(1-x)=(-1)^nB_n(x)$
+对 $n\ge1$：$B_n(x+1)-B_n(x)=nx^{n-1},\qquad B_n'(x)=nB_{n-1}(x)$
 
 $\displaystyle\sum_{i=0}^{n-1}(a+di)^r=\dfrac{d^r}{r+1}\left(B_{r+1}\left(\frac ad+n\right)-B_{r+1}\left(\frac ad\right)\right),\quad r\ge0,\ d\ne0$
 
-5. 贝尔数 $b_n$：\nopagebreak[4]
+\textbf{5. 贝尔数 $b_n$}：
 
-$b_0=1,\qquad b_n=\displaystyle\sum_{k=0}^{n}S(n,k),\qquad b_{n+1}=\sum_{k=0}^{n}\binom nk b_k$
+$b_n$ 是把 $n$ 个不同元素分成\textbf{任意多个}无区别的非空组的方案数（即 $S(n,k)$ 的整行和），也等于 $n$ 元集合上等价关系的个数。
+
+$b_0=1,\qquad b_n=\displaystyle\sum_{k=0}^{n}S(n,k),\qquad b_{n+1}=\sum_{k=0}^{n}\binom nk b_k$（枚举与第 $n+1$ 个元素不在同一组的 $k$ 个元素）
 
 $\displaystyle\sum_{n\ge0}b_n\frac{x^n}{n!}=e^{e^x-1},\qquad b_n=\frac1e\sum_{j\ge0}\frac{j^n}{j!}$
 
-$b_n$ 计数 $n$ 个不同元素的集合划分，也计数该集合上的等价关系。
+划分成至多 $r$ 个非空组的方案数为 $\displaystyle\sum_{k=0}^{\min(n,r)}S(n,k)$（$r\ge0$）。
 
-$\text{划分成至多 $r$ 个非空组的方案数}=\displaystyle\sum_{k=0}^{\min(n,r)}S(n,k),\quad r\ge0$
+\textbf{6. 分拆数 $p(n)$}：
 
-6. 分拆数 $p(n)$：\nopagebreak[4]
-
-$p(n)$ 计数将 $n$ 无序地分拆成若干正整数的方案；约定 $p(0)=1$，$p(n)=0$（$n<0$）。
+$p(n)$ 是把 $n$ 写成若干正整数之和、\textbf{不区分加数顺序}的方案数（等价于把 $n$ 个相同球分成任意多个无区别的非空组）。约定 $p(0)=1$，$n<0$ 时 $p(n)=0$。
 
 $\displaystyle\sum_{n\ge0}p(n)x^n=\prod_{j\ge1}\frac1{1-x^j}$
 
-$p(n)=\displaystyle\sum_{k\ge1}(-1)^{k-1}\left(p\left(n-\frac{k(3k-1)}2\right)+p\left(n-\frac{k(3k+1)}2\right)\right),\quad n\ge1$
+五边形数定理（指数 $k(3k\pm1)/2$ 称为广义五边形数，与上式相乘即得递推，每项仅依赖 $O(\sqrt n)$ 个之前的项，可在 $O(n\sqrt n)$ 时间内求出 $p(0),\dots,p(n)$）：
 
 $\displaystyle\prod_{j\ge1}(1-x^j)=1+\sum_{k\ge1}(-1)^k\left(x^{k(3k-1)/2}+x^{k(3k+1)/2}\right)$
 
-令 $p(n,k)$ 为将 $n$ 写成恰好 $k$ 个正整数之和、不区分加数顺序的方案数，称每个加数为分拆的一个部分。$p(0,0)=1$；$n>0$ 时 $p(n,0)=0$；$k>n$ 或参数为负时取 $0$。
+$p(n)=\displaystyle\sum_{k\ge1}(-1)^{k-1}\left(p\left(n-\frac{k(3k-1)}2\right)+p\left(n-\frac{k(3k+1)}2\right)\right),\quad n\ge1$
 
-$p(n,k)=p(n-1,k-1)+p(n-k,k),\quad n,k\ge1$
+记 $p(n,k)$ 为将 $n$ 拆成恰好 $k$ 个正整数之和（不区分顺序）的方案数。约定 $p(0,0)=1$，其余 $n\le0$、$k\le0$ 或 $n<k$ 时均为 $0$。按最小加数是否为 $1$ 分类递推，若含 $1$ 则删去一个 $1$，否则将全部 $k$ 个加数各减 $1$：
 
-$\displaystyle\sum_{n\ge0}p(n,k)x^n=\frac{x^k}{\prod_{j=1}^{k}(1-x^j)},\quad k\ge0$
+$p(n,k)=p(n-1,k-1)+p(n-k,k)\ (n,k\ge1)$\qquad$\displaystyle\sum_{n\ge0}p(n,k)x^n=\frac{x^k}{\prod_{j=1}^{k}(1-x^j)}\ (k\ge0)$
 
-$\text{至多 $k$ 个部分的分拆数}=\text{每个部分不超过 $k$ 的分拆数}=[x^n]\displaystyle\prod_{j=1}^{k}\frac1{1-x^j},\quad k\ge0$
+两个经典恒等式（前者将各加数从大到小画成若干行圆点构成 Ferrers 图，再做行列转置即可一一对应）：
 
-$\text{部分互异的分拆数}=\text{各部分均为奇数的分拆数}=[x^n]\displaystyle\prod_{j\ge1}(1+x^j)$
+$\text{至多 $k$ 个加数的分拆数}=\text{每个加数不超过 $k$ 的分拆数}=[x^n]\displaystyle\prod_{j=1}^{k}\frac1{1-x^j},\quad k\ge0$
 
-分拆数可用于将 $n$ 个相同对象分成若干非空组，组之间不区分顺序，也可用于限制组数或组大小的计数。
+$\text{各加数互不相同的分拆数}=\text{各加数均为奇数的分拆数}=[x^n]\displaystyle\prod_{j\ge1}(1+x^j)$
 
-7. Eulerian number $A(n,k)$（欧拉数）：\nopagebreak[4]
+\textbf{7. 欧拉数 $A(n,k)$（Eulerian number）}：
 
-$A(n,k)$ 计数 $n$ 元排列中恰有 $k$ 个下降位置的排列。下降位置满足 $\pi_i>\pi_{i+1}$。$A(0,0)=1$，$A(0,k)=0$（$k\ne0$）；$n\ge1$ 时范围为 $0\le k<n$，范围外取 $0$。
+注意它不同于数论里的欧拉函数 $\varphi(n)$。$A(n,k)$ 表示 $n$ 元排列中恰有 $k$ 个\textbf{下降位置}（满足 $\pi_i>\pi_{i+1}$ 的下标 $i$，等价于恰有 $k+1$ 个极长连续递增段）的排列个数。约定 $A(0,0)=1$，$A(0,k)=0$（$k\ne0$），$n\ge1$ 时有效范围为 $0\le k<n$，超出该范围时取 $0$。
+
+递推与容斥展开（将 $n$ 插入 $n-1$ 元排列时，插在已有下降位置之间或末尾则下降数不变，插在其余位置则下降数加 $1$）：
 
 $A(n,k)=(k+1)A(n-1,k)+(n-k)A(n-1,k-1),\quad n\ge1$
 
 $A(n,k)=\displaystyle\sum_{j=0}^{k+1}(-1)^j\binom{n+1}j(k+1-j)^n,\quad n\ge1,\ 0\le k<n$
 
-$A(n,k)=A(n,n-1-k),\quad\displaystyle\sum_{k=0}^{n-1}A(n,k)=n!,\quad n\ge1$
+$A(n,k)=A(n,n-1-k)\text{（将排列左右翻转即得）},\qquad\displaystyle\sum_{k=0}^{n-1}A(n,k)=n!,\quad n\ge1$
 
-令 $A_0(x)=1$，$A_n(x)=\sum_{k=0}^{n-1}A(n,k)x^k$（$n\ge1$）。\nopagebreak[4]
+记欧拉多项式 $A_0(x)=1$，$A_n(x)=\sum_{k=0}^{n-1}A(n,k)x^k$（$n\ge1$）。它给出幂数列 $(m+1)^n$ 的生成函数，而 $A(n,k)$ 可将普通幂展开为组合数的线性组合（Worpitzky 恒等式）：
 
 $\displaystyle\sum_{m\ge0}(m+1)^nx^m=\frac{A_n(x)}{(1-x)^{n+1}}$
 
 $x^n=\displaystyle\sum_{k=0}^{n-1}A(n,k)\binom{x+k}n,\quad n\ge1,\ x\in\mathbb Z_{\ge0}$
-
-欧拉数可用于按下降次数或极大连续递增段数计数排列，也可将幂函数表示为二项式系数的线性组合。极大连续递增段是不能向两端延长的连续递增片段；对非空排列，恰有 $k$ 个下降位置等价于恰有 $k+1$ 个这样的片段。

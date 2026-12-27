@@ -1,81 +1,99 @@
-基本计数：\nopagebreak[4]
+本节整理竞赛中最常用的排列组合、二项式恒等式、隔板法与容斥、路径计数。以下未另行说明的整数参数均非负。组合数 $\binom nr$ 在 $0\le r\le n$ 时为 $\dfrac{n!}{r!(n-r)!}$，\textbf{约定不满足 $0\le r\le n$（含 $n<0$）时 $\binom nr=0$}，并约定 $0^0=1$。记 $[P]$ 在条件 $P$ 成立时取 $1$，否则取 $0$。
 
-$x^{\underline r}=\displaystyle\prod_{i=0}^{r-1}(x-i),\qquad x^{\overline r}=\prod_{i=0}^{r-1}(x+i)$
+\textbf{基本计数}：
 
-$\binom nr=\dfrac{n!}{r!(n-r)!}\ (0\le r\le n),\qquad n^{\underline r}=r!\binom nr$
+下降幂与上升幂（分别从 $x$ 起每次减 $1$ 或加 $1$ 连乘 $r$ 项，$r=0$ 时约定为 $1$）：
 
-$\text{从 $n$ 个不同元素中有序选取 $r$ 个}=n^{\underline r},\quad 0\le r\le n$
+$x^{\underline r}=\displaystyle\prod_{i=0}^{r-1}(x-i),\qquad x^{\overline r}=\prod_{i=0}^{r-1}(x+i),\qquad n^{\underline r}=r!\binom nr$
 
-$\text{$n$ 个不同元素的圆排列数}=(n-1)!,\quad n\ge1$
+$\text{排列（从 $n$ 个不同元素中选 $r$ 个排成一列）}=n^{\underline r},\quad 0\le r\le n$
 
-圆排列中，旋转后相同的排列视为同一种。多重集排列中，第 $i$ 种元素有 $n_i$ 个，同种元素不作区分，$n_1+\cdots+n_r=n$，$r\ge1$。
+$\text{圆排列（$n$ 个不同元素围成一圈，旋转后重合视为同一种）}=(n-1)!,\quad n\ge1$
+
+多重集排列（共 $r\ge1$ 种元素，第 $i$ 种有 $n_i$ 个且同种元素不区分，满足 $n_1+\cdots+n_r=n$）：
 
 $\binom{n}{n_1,\dots,n_r}=\dfrac{n!}{n_1!\cdots n_r!}$
 
-$\text{从 $n$ 种元素中可重复地无序选取 $r$ 个}=\binom{n+r-1}{r},\quad n\ge1$
+$\text{可重组合（从 $n$ 种元素中可重复且不计顺序地选 $r$ 个）}=\binom{n+r-1}{r},\quad n\ge1$
 
-组合恒等式：\nopagebreak[4]
+\textbf{组合恒等式}：
+
+对称性与帕斯卡（杨辉三角）递推（后者按某一元素选或不选分类）：
 
 $\binom nr=\binom n{n-r},\qquad\binom nr=\binom{n-1}r+\binom{n-1}{r-1}\ (n\ge1)$
 
-$r\binom nr=n\binom{n-1}{r-1},\quad n\ge1$
+吸收恒等式（先选 $r$ 人再选 $1$ 名队长等价于先选队长再选 $r-1$ 人）与连续选取恒等式（先选 $r$ 人再从中选 $k$ 人等价于先选 $k$ 人再从余下人中选 $r-k$ 人）：
 
-$\binom nr\binom rk=\binom nk\binom{n-k}{r-k},\quad0\le k\le r\le n$
+$r\binom nr=n\binom{n-1}{r-1}\ (n\ge1)$\qquad$\binom nr\binom rk=\binom nk\binom{n-k}{r-k}\ (0\le k\le r\le n)$
 
-$\displaystyle\sum_{r=0}^{n}\binom nr=2^n,\qquad\sum_{r=0}^{n}(-1)^r\binom nr=[n=0]$
+固定上指标 $n$ 的行和、交替和与带权和：
 
-$\displaystyle\sum_{r=0}^{n}r^{\underline k}\binom nr=n^{\underline k}2^{n-k},\quad0\le k\le n$
+$\displaystyle\sum_{r=0}^{n}\binom nr=2^n$\qquad$\displaystyle\sum_{r=0}^{n}(-1)^r\binom nr=[n=0]$
 
-$\displaystyle\sum_{r=0}^{n}r^2\binom nr=n(n+1)2^{n-2},\quad n\ge1$
+$\displaystyle\sum_{r=0}^{n}r^{\underline k}\binom nr=n^{\underline k}2^{n-k}\ (0\le k\le n)$\qquad$\displaystyle\sum_{r=0}^{n}r^2\binom nr=n(n+1)2^{n-2}\ (n\ge2\text{，}n=0,1\text{ 时分别为 }0,1)$
+
+上指标求和（曲棍球棒恒等式，等价于从 $n+1$ 个元素中选 $r+1$ 个，按所选最大元素的位置分类）：
 
 $\displaystyle\sum_{j=r}^{n}\binom jr=\binom{n+1}{r+1},\quad0\le r\le n$
 
+范德蒙德卷积（把 $n+m$ 个元素分成两堆分别选）：
+
 $\displaystyle\sum_{k=0}^{r}\binom nk\binom m{r-k}=\binom{n+m}r$
 
-$\displaystyle\sum_{k=0}^{\min(n,m)}\binom nk\binom mk=\binom{n+m}n,\qquad\sum_{k=0}^{n}\binom nk^2=\binom{2n}n$
+$\displaystyle\sum_{k=0}^{\min(n,m)}\binom nk\binom mk=\binom{n+m}n$\qquad$\displaystyle\sum_{k=0}^{n}\binom nk^2=\binom{2n}n$
 
-$\displaystyle\sum_{k=0}^{r}(-1)^k\binom nk=(-1)^r\binom{n-1}r,\quad n\ge1,\ 0\le r\le n$
+前缀交替和（利用帕斯卡递推裂项相消可得）与第二类斯特林数 $S(r,n)$ 容斥式（定义见下节“常见数列”）：
 
-$\displaystyle\sum_{k=0}^{n}(-1)^{n-k}\binom nk k^r=n!S(r,n)$
+$\displaystyle\sum_{k=0}^{r}(-1)^k\binom nk=(-1)^r\binom{n-1}r\ (n\ge1,\ 0\le r\le n)$\qquad$\displaystyle\sum_{k=0}^{n}(-1)^{n-k}\binom nk k^r=n!S(r,n)$
 
-其中 $S(n,k)$ 为第二类斯特林数。二项式反演的等式对所有 $n$ 成立。
+\textbf{二项式反演}（常用于“至多 $n$ 个”或“任选 $k$ 个满足、其余任意”与“恰好”计数之间的相互转化）：
+
+至多 $\leftrightarrow$ 恰好（对所有 $n\ge0$ 成立）：
 
 $b_n=\displaystyle\sum_{k=0}^{n}\binom nk a_k\iff a_n=\sum_{k=0}^{n}(-1)^{n-k}\binom nk b_k$
 
-生成函数：\nopagebreak[4]
+指定 $k$ 个满足、其余任意（带重复计数）$\leftrightarrow$ 恰好 $k$ 个（固定上界 $n$，$0\le k\le n$，容斥中最常用）：
 
-$(1+x)^n=\displaystyle\sum_{r=0}^{n}\binom nr x^r$
+$g_k=\displaystyle\sum_{i=k}^{n}\binom ik f_i\iff f_k=\sum_{i=k}^{n}(-1)^{i-k}\binom ik g_i$
 
-$(1-x)^{-r}=\displaystyle\sum_{n\ge0}\binom{n+r-1}{r-1}x^n,\quad r\ge1$
+\textbf{常用展开式（生成函数）}：
+
+$(1+x)^n=\displaystyle\sum_{r=0}^{n}\binom nr x^r$\qquad$(1-x)^{-r}=\displaystyle\sum_{n\ge0}\binom{n+r-1}{r-1}x^n\ (r\ge1)$
 
 $(x_1+\cdots+x_r)^n=\displaystyle\sum_{n_1+\cdots+n_r=n}\binom{n}{n_1,\dots,n_r}\prod_{i=1}^{r}x_i^{n_i},\quad r\ge1$
 
-隔板法与容斥（以下 $r\ge1$，各变量均取整数）：\nopagebreak[4]
+\textbf{隔板法与容斥}（以下 $r\ge1$，方程中各变量为整数）：
+
+把 $n$ 个相同球放进 $r$ 个不同盒子（允许空盒与不允许空盒）：
 
 $\#\{x_1+\cdots+x_r=n:\ x_i\ge0\}=\binom{n+r-1}{r-1}$
 
-$\#\{x_1+\cdots+x_r=n:\ x_i\ge1\}=\binom{n-1}{r-1}$
+$\#\{x_1+\cdots+x_r=n:\ x_i\ge1\}=\binom{n-1}{r-1}$（在 $n-1$ 个空隙中插入 $r-1$ 块隔板）
+
+变量带整数上界时（按越界变量集合做容斥，令越界变量满足 $x_i\ge u_i+1$ 并先减去 $u_i+1$，化归为无上界情形）：
 
 $\#\{x_1+\cdots+x_r=n:\ 0\le x_i\le u\}=\displaystyle\sum_{j=0}^{r}(-1)^j\binom rj\binom{n-j(u+1)+r-1}{r-1},\quad u\ge0$
 
-$\#\{x_1+\cdots+x_r=n:\ 0\le x_i\le u_i\}=\displaystyle\sum_{A\subseteq\{1,\dots,r\}}(-1)^{|A|}\binom{n-\sum_{i\in A}(u_i+1)+r-1}{r-1},\quad u_i\ge0$
+$\#\{x_1+\cdots+x_r=n:\ 0\le x_i\le u_i\}=\displaystyle\sum_{S\subseteq\{1,\dots,r\}}(-1)^{|S|}\binom{n-\sum_{i\in S}(u_i+1)+r-1}{r-1},\quad u_i\ge0$
 
-$\text{$n$ 个不同元素到 $r$ 个不同元素的满射数}=r!S(n,r)=\displaystyle\sum_{j=0}^{r}(-1)^j\binom rj(r-j)^n$
+满射计数（把 $n$ 个不同球放进 $r$ 个不同盒子且无空盒，按空盒集合做容斥）：
 
-错排与位置选择：\nopagebreak[4]
+$\text{从 $n$ 元集到 $r$ 元集的满射数}=r!S(n,r)=\displaystyle\sum_{j=0}^{r}(-1)^j\binom rj(r-j)^n$
 
-$D_n$ 是 $n$ 个不同元素的错排数，即每个元素都不在原位置的排列数。不动点是排列中仍处于原位置的元素。
+\textbf{错排与不相邻选择}：
 
-$D_0=1,\quad D_1=0,\quad D_n=n!\displaystyle\sum_{k=0}^{n}\frac{(-1)^k}{k!}$
+$D_n$ 是 $n$ 个不同元素的\textbf{错排数}（所有元素都不在原位置的排列数），仍在原位置的元素称\textbf{不动点}。
 
-$D_n=(n-1)(D_{n-1}+D_{n-2}),\quad n\ge2$
+$D_0=1,\quad D_1=0,\quad D_n=n!\displaystyle\sum_{k=0}^{n}\frac{(-1)^k}{k!},\quad D_n=(n-1)(D_{n-1}+D_{n-2})\ (n\ge2)$
 
-$\text{$n$ 元排列中恰有 $r$ 个不动点的排列数}=\binom nr D_{n-r},\quad0\le r\le n$
+$\text{恰有 $r$ 个不动点的 $n$ 元排列数}=\binom nr D_{n-r},\quad0\le r\le n$
 
-$\text{从 $n$ 个线性排列的位置中选 $r$ 个互不相邻的位置}=\binom{n-r+1}r$
+$\text{从一排 $n$ 个位置中选 $r$ 个互不相邻位置的方案数（先预留 $r-1$ 个用于隔开的空位）}=\binom{n-r+1}r$
 
-路径计数（排列由 $a$ 个 $+1$ 和 $b$ 个 $-1$ 组成，$a\ge b\ge0$）：\nopagebreak[4]
+\textbf{折线路径计数（反射原理）}：
 
-$\text{所有前缀和非负的排列数}=\binom{a+b}b-\binom{a+b}{b-1}=\dfrac{a-b+1}{a+1}\binom{a+b}b$
+考虑由 $a$ 个 $+1$ 和 $b$ 个 $-1$ 组成的序列（$a\ge b\ge0$），将越界路径按首次越界位置翻折可建立双射。
 
-$\text{所有非空前缀和为正的排列数}=\dfrac{a-b}{a+b}\binom{a+b}b,\quad a>b$
+$\text{前缀和始终 $\ge0$ 的序列数}=\binom{a+b}b-\binom{a+b}{b-1}=\dfrac{a-b+1}{a+1}\binom{a+b}b$
+
+$\text{非空前缀和始终 $>0$ 的序列数（投票定理）}=\dfrac{a-b}{a+b}\binom{a+b}b,\quad a>b$

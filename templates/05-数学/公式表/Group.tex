@@ -1,107 +1,111 @@
-以下群均有限，$m,n,q$ 为正整数，单位元为 $e$，元素 $g$ 的阶记为 $o(g)$。$C_m$ 表示 $m$ 阶循环群；$S_n$ 表示 $n$ 元对称群。
+\textbf{群}由集合 $G$ 及一个封闭且满足结合律的二元运算构成，要求存在\textbf{单位元} $e$（如加法里的 $0$、乘法里的 $1$、置换里的恒等变换），且每个元素 $g\in G$ 都有逆元 $g^{-1}$。若非空子集 $H\subseteq G$ 对运算和求逆仍封闭，就称 $H$ 为\textbf{子群}（记作 $H\le G$）。本节讨论的群均为有限群，$m,n,q$ 为正整数。记 $C_m$ 为 $m$ 阶循环群，$S_n$ 为全体 $n$ 元置换组成的对称群。
 
-群的阶与元素的阶：\nopagebreak[4]
+\textbf{群的阶与元素的阶}：
 
-群的阶是群中元素的个数，$[G:H]$ 表示子群 $H$ 的陪集个数。
+\textbf{群的阶} $|G|$ 是元素个数，\textbf{元素的阶} $o(g)$ 是使 $g^r=e$ 的最小正整数 $r$（即反复自乘多少次首次回到单位元）。拉格朗日定理表明，子群 $H$ 可将 $G$ 划分为若干大小均为 $|H|$ 的不相交集合（即陪集），因此 $|H|\mid|G|$，陪集个数记为 $[G:H]=|G|/|H|$。特别地，单元素 $g$ 生成的子群大小为 $o(g)$，故任意元素的阶也整除 $|G|$。
 
 $o(g)=\min\{r\ge1:\ g^r=e\},\qquad|H|\mid|G|,\quad[G:H]=\dfrac{|G|}{|H|}\ (H\le G)$
 
-$o(g)\mid|G|,\qquad g^a=e\iff o(g)\mid a$
+$o(g)\mid|G|,\qquad g^a=e\iff o(g)\mid a,\qquad g^a=g^b\iff a\equiv b\pmod{o(g)}$
 
-$g^a=g^b\iff a\equiv b\pmod{o(g)}$
+$o(g^k)=\dfrac{o(g)}{\gcd(o(g),k)},\quad k\in\mathbb Z$（以下约定 $\gcd(a,0)=|a|$，且 $\gcd$ 取非负值）
 
-$o(g^k)=\dfrac{o(g)}{\gcd(o(g),k)},\quad k\in\mathbb Z$
+若 $a,b$ 可交换（$ab=ba$）：$o(ab)\mid\operatorname{lcm}(o(a),o(b))$，且当 $\gcd(o(a),o(b))=1$ 时 $o(ab)=o(a)o(b)$。
 
-$ab=ba\implies o(ab)\mid\operatorname{lcm}(o(a),o(b))$
+直积群 $G_1\times\cdots\times G_r$（各分量按各自运算独立进行）：$o((g_1,\dots,g_r))=\operatorname{lcm}(o(g_1),\dots,o(g_r))$
 
-$ab=ba,\ \gcd(o(a),o(b))=1\implies o(ab)=o(a)o(b)$
-
-$o((g_1,\dots,g_r))=\operatorname{lcm}(o(g_1),\dots,o(g_r))\quad\text{（直积群）}$
-
-群的指数 $\exp(G)$ 是使所有 $g\in G$ 都满足 $g^r=e$ 的最小正整数 $r$。\nopagebreak[4]
+\textbf{群的指数} $\exp(G)$ 是使所有 $g\in G$ 同时满足 $g^r=e$ 的最小正整数 $r$：
 
 $\exp(G)=\operatorname{lcm}_{g\in G}o(g),\qquad\exp(G)\mid|G|$
 
-置换分解成不相交的循环，循环长度为 $\ell_1,\dots,\ell_r$。\nopagebreak[4]
+\textbf{置换的阶}：将置换 $\sigma$ 看作有向图（从每个 $i$ 向 $\sigma(i)$ 连有向边），则每个点的出度、入度均为 $1$，整张图唯一分解为若干不相交的环（循环）。若各环长为 $\ell_1,\dots,\ell_r$，则 $o(\sigma)=\operatorname{lcm}(\ell_1,\dots,\ell_r)$。
 
-$o(\sigma)=\operatorname{lcm}(\ell_1,\dots,\ell_r)$
+\textbf{循环群与幂方程}（$m,n,k\ge1$）：
 
-循环群与幂方程（$m,n,k\ge1$）：\nopagebreak[4]
+若整个 $m$ 阶群都能由单个元素 $g$ 反复自乘得到，即 $G=\{e,g,g^2,\dots,g^{m-1}\}$，则称其为\textbf{循环群} $C_m=\langle g\rangle$，称 $g$ 为\textbf{生成元}。它最直观的模型是模 $m$ 加法群 $\{0,1,\dots,m-1\}$（取 $g=1$，此时 $g^t$ 对应 $t\bmod m$），以下结论均可直接代入模 $m$ 加法来理解：
 
-$C_m=\langle g\rangle,\qquad|\langle g^t\rangle|=\dfrac m{\gcd(m,t)},\quad t\in\mathbb Z$
+$C_m=\langle g\rangle,\qquad|\langle g^t\rangle|=\dfrac m{\gcd(m,t)}\ (t\in\mathbb Z)$
 
 $g^t\text{ 生成 }C_m\iff\gcd(m,t)=1,\qquad\#\text{生成元}=\varphi(m)$
 
-$d\mid m\implies H_d=\langle g^{m/d}\rangle\text{ 是唯一的 $d$ 阶子群}$
+对每个 $d\mid m$，$H_d=\langle g^{m/d}\rangle$ 是 $C_m$ 中唯一的 $d$ 阶子群，且 $C_m$ 中恰有 $\varphi(d)$ 个阶为 $d$ 的元素：
 
 $\#\{x\in C_m:\ o(x)=d\}=\begin{cases}\varphi(d),&d\mid m,\\0,&d\nmid m.\end{cases}$
 
-$H_d\cap H_s=H_{\gcd(d,s)},\qquad\langle H_d,H_s\rangle=H_{\operatorname{lcm}(d,s)},\quad d,s\mid m$
+$H_d\cap H_s=H_{\gcd(d,s)},\qquad\langle H_d,H_s\rangle=H_{\operatorname{lcm}(d,s)}\ (d,s\mid m)$（$\langle H_d,H_s\rangle$ 表示包含 $H_d,H_s$ 的最小子群）
 
-$C_m\times C_n\text{ 为循环群}\iff\gcd(m,n)=1$
+直积分解（记 $\cong$ 为群同构，即两群运算结构完全相同，下述分解本质上对应中国剩余定理）：
 
-$C_m\times C_n\cong C_{\gcd(m,n)}\times C_{\operatorname{lcm}(m,n)}$
+$C_m\times C_n\text{ 为循环群}\iff\gcd(m,n)=1$\qquad$C_m\times C_n\cong C_{\gcd(m,n)}\times C_{\operatorname{lcm}(m,n)}$
 
-$\operatorname{Hom}(C_m,C_n)$ 是从 $C_m$ 到 $C_n$ 的群同态集合，$\operatorname{Aut}(C_m)$ 是从 $C_m$ 到 $C_m$ 的双射同态集合。\nopagebreak[4]
+保持运算的映射 $f:C_m\to C_n$（满足 $f(xy)=f(x)f(y)$）称为\textbf{群同态}，全体此类同态记作 $\operatorname{Hom}(C_m,C_n)$（每个同态由生成元 $g$ 的像 $f(g)$ 唯一决定，且只需满足 $f(g)^m=e$）。双射同态称为同构，从 $C_m$ 到自身的全体同构构成自同构群 $\operatorname{Aut}(C_m)$：
 
 $\#\operatorname{Hom}(C_m,C_n)=\gcd(m,n),\qquad\#\operatorname{Aut}(C_m)=\varphi(m)$
 
-$\#\text{单射同态 }C_m\to C_n=\begin{cases}\varphi(m),&m\mid n,\\0,&m\nmid n,\end{cases}\quad\#\text{满射同态 }C_m\to C_n=\begin{cases}\varphi(n),&n\mid m,\\0,&n\nmid m.\end{cases}$
+$\#\text{单射同态}\ (C_m\to C_n)=\begin{cases}\varphi(m),&m\mid n,\\0,&m\nmid n.\end{cases}$
+
+$\#\text{满射同态}\ (C_m\to C_n)=\begin{cases}\varphi(n),&n\mid m,\\0,&n\nmid m.\end{cases}$
+
+幂方程 $x^k=g^t$ 的解数（$[P]$ 在条件 $P$ 成立时取 $1$，否则取 $0$）：
 
 $\#\{x\in C_m:\ x^k=g^t\}=d[d\mid t],\qquad d=\gcd(k,m),\quad t\in\mathbb Z$
 
-模 $m$ 的加法群中，元素 $a$ 的阶为 $m/\gcd(a,m)$。若 $m\ge2$ 且 $\gcd(a,m)=1$，则 $a$ 在模 $m$ 的可逆剩余类组成的乘法群中的阶整除 $\varphi(m)$。
+数论中的两个常见群：模 $m$ 加法群中 $a$ 的阶为 $m/\gcd(a,m)$。若 $m\ge2$ 且 $\gcd(a,m)=1$，则 $a$ 在模 $m$ 乘法群（与 $m$ 互质的剩余类构成的群，阶为 $\varphi(m)$）中的阶整除 $\varphi(m)$。对质数 $p$，模 $p$ 的非零剩余类乘法群 $\mathbb F_p^*$ 是循环群，其生成元即\textbf{原根}：
 
-$p\text{ 为质数}\implies\mathbb F_p^*\cong C_{p-1},\qquad\#\text{模 $p$ 的原根}=\varphi(p-1)$
+$p\text{ 为质数}\implies\mathbb F_p^*\cong C_{p-1}$\qquad$\#\text{模 $p$ 的原根}=\varphi(p-1)$\qquad$\#\{x\in\mathbb F_p^*:\ x^k=1\}=\gcd(k,p-1)$
 
-$\#\{x\in\mathbb F_p^*:\ x^k=1\}=\gcd(k,p-1),\quad k\ge1$
+\textbf{群作用与 Burnside 引理}：
 
-群作用与 Burnside 引理：\nopagebreak[4]
+设对称变换群 $G$ 作用在有限方案集 $X$ 上（如旋转群作用在所有项链染色方案上），若两个方案可通过 $G$ 中某个变换相互转化，则视为\textbf{等价}。对单个方案 $x$，所有与它等价的方案组成\textbf{轨道（等价类）} $G\cdot x$，使 $x$ 不变的变换组成\textbf{稳定子} $G_x=\{g\in G:\ gx=x\}$。对单个变换 $g$，在 $g$ 下不变的方案组成\textbf{不动点集} $X^g=\{x\in X:\ gx=x\}$。全体等价类组成的集合记作 $X/G$。
 
-设 $G$ 作用在有限集合 $X$ 上，$G_x=\{g\in G:\ gx=x\}$，$X^g=\{x\in X:\ gx=x\}$。\nopagebreak[4]
-
-能够通过 $G$ 中的元素相互变换的对象视为等价。$G\cdot x$ 是 $x$ 所在的等价类，$X/G$ 是所有等价类的集合。\nopagebreak[4]
+轨道-稳定子定理（越对称的方案，等价方案越少）与 Burnside 引理（本质不同方案数等于各变换不动点数的平均值）：
 
 $|G\cdot x|=\dfrac{|G|}{|G_x|},\qquad\#(X/G)=\dfrac1{|G|}\displaystyle\sum_{g\in G}|X^g|$
 
-用 $q$ 种不同颜色对 $n$ 个位置染色，群只置换位置。将 $g$ 对位置的置换分解成不相交循环，$c_j(g)$ 为长度 $j$ 的循环数，$c(g)=\sum_jc_j(g)$。\nopagebreak[4]
+\textbf{P\'olya 计数与循环指标}：
+
+若对 $n$ 个位置用 $q$ 种颜色染色，且群 $G$ 仅对这 $n$ 个位置做置换，则一种染色在变换 $g$ 下不变\textbf{当且仅当 $g$ 的每个循环内部颜色相同}。记 $c_j(g)$ 为 $g$ 中长度为 $j$ 的循环个数，$c(g)=\sum_j c_j(g)$ 为总循环数，因每个循环可独立选色，故 $|X^g|=q^{c(g)}$：
 
 $\displaystyle\sum_{j=1}^{n}jc_j(g)=n,\qquad|X^g|=q^{c(g)},\qquad\#\text{染色等价类}=\frac1{|G|}\sum_{g\in G}q^{c(g)}$
 
-P\'olya 计数与循环指标：\nopagebreak[4]
+用形式变量 $x_j$ 表示长度为 $j$ 的循环，定义群 $G$ 的\textbf{循环指标}多项式：
 
 $Z_G(x_1,\dots,x_n)=\dfrac1{|G|}\displaystyle\sum_{g\in G}\prod_{j=1}^{n}x_j^{c_j(g)},\qquad\#\text{$q$ 色染色等价类}=Z_G(q,\dots,q)$
 
-在生成函数中，用 $y_i$ 的指数记录颜色 $i$ 的出现次数，$a_i$ 表示指定的次数，$a_i\ge0$、$\sum_i a_i=n$。\nopagebreak[4]
+若限定颜色 $i$ 恰出现 $a_i$ 次（$a_i\ge0$，$\sum a_i=n$），用形式变量 $y_i$ 表示颜色 $i$。一个长度为 $j$ 的循环全染成颜色 $i$ 时会提供 $j$ 个颜色 $i$（对应单项式 $y_i^j$），因此把 $x_j$ 替换为 $\sum_{i=1}^q y_i^j$ 后取 $y_1^{a_1}\cdots y_q^{a_q}$ 的系数即可：
 
 $\text{染色等价类的生成函数}=Z_G\left(\sum_{i=1}^{q}y_i,\sum_{i=1}^{q}y_i^2,\dots,\sum_{i=1}^{q}y_i^n\right)$
 
 $\text{各颜色恰出现 $a_i$ 次的等价类数}=[y_1^{a_1}\cdots y_q^{a_q}]Z_G\left(\sum_i y_i,\sum_i y_i^2,\dots,\sum_i y_i^n\right)$
 
-圆环旋转（$n,q\ge1$）：\nopagebreak[4]
+\textbf{圆环旋转（项链，循环群 $C_n$）}：
 
-$N_n(q)$ 为只将旋转后相同的染色视为等价时的等价类数。将染色沿圆环旋转 $d$ 个位置后不变的最小正整数 $d$ 称为最小循环周期。\nopagebreak[4]
+仅允许旋转时（$n,q\ge1$），将圆环旋转 $k$ 格会分解为 $\gcd(n,k)$ 个等长循环。按环长 $d\mid n$ 归类，恰有 $\varphi(d)$ 个旋转对应 $n/d$ 个长度为 $d$ 的循环。染色方案的最小循环周期指使其旋转 $r$ 格后不变的最小正整数 $r$。
 
 $Z_{C_n}=\dfrac1n\displaystyle\sum_{d\mid n}\varphi(d)x_d^{n/d},\qquad N_n(q)=\frac1n\sum_{d\mid n}\varphi(d)q^{n/d}$
 
 $\text{最小循环周期为 $n$ 的染色数}=P_n(q)=\displaystyle\sum_{d\mid n}\mu(d)q^{n/d},\qquad\text{对应旋转等价类数}=\frac{P_n(q)}n$
 
-指定各颜色出现次数为 $a_1,\dots,a_q$ 时，令 $h=\gcd(a_1,\dots,a_q)$，$\sum_i a_i=n\ge1$。\nopagebreak[4]
+限定各颜色出现次数为 $a_1,\dots,a_q$（$\sum a_i=n$），令 $h=\gcd(a_1,\dots,a_q)$。由于每个长度为 $d$ 的循环内部必须同色，故要求 $d\mid a_i$，即 $d\mid h$：
 
 $\text{旋转等价类数}=\dfrac1n\displaystyle\sum_{d\mid h}\varphi(d)\binom{n/d}{a_1/d,\dots,a_q/d}$
 
 $\text{最小循环周期为 $n$ 的旋转等价类数}=\dfrac1n\displaystyle\sum_{d\mid h}\mu(d)\binom{n/d}{a_1/d,\dots,a_q/d}$
 
-圆环旋转与翻转（$D_n$ 的阶为 $2n$，$n\ge3$）：\nopagebreak[4]
+\textbf{圆环旋转与翻转（手镯，二面体群 $D_n$）}：
+
+此时 $|D_n|=2n$（$n\ge3$），除 $n$ 个旋转外，还有 $n$ 个轴对称翻转（$n$ 为奇数时每条对称轴过 $1$ 个顶点，$n$ 为偶数时一半过相对的 $2$ 个顶点、另一半过相对的 $2$ 条边的中点）：
 
 $Z_{D_n}=\dfrac12Z_{C_n}+\begin{cases}\dfrac12x_1x_2^{(n-1)/2},&n\text{ 为奇数},\\\dfrac14\left(x_1^2x_2^{(n-2)/2}+x_2^{n/2}\right),&n\text{ 为偶数}.\end{cases}$
 
 $\text{$q$ 色旋转与翻转等价类数}=\dfrac12N_n(q)+\begin{cases}\dfrac12q^{(n+1)/2},&n\text{ 为奇数},\\\dfrac14\left(q^{n/2+1}+q^{n/2}\right),&n\text{ 为偶数}.\end{cases}$
 
-所有位置可任意置换：\nopagebreak[4]
+\textbf{所有位置可任意置换（对称群 $S_n$）}：
+
+位置无区别，本质上即从 $q$ 种颜色中做可重组合（以下 $a_j$ 为非负整数）：
 
 $\#\{\sigma\in S_n:\ c_j(\sigma)=a_j\}=\dfrac{n!}{\prod_{j=1}^{n}j^{a_j}a_j!},\quad\sum_{j=1}^{n}ja_j=n$
 
 $Z_{S_n}=\displaystyle\sum_{a_1+2a_2+\cdots+na_n=n}\prod_{j=1}^{n}\frac{x_j^{a_j}}{j^{a_j}a_j!},\qquad Z_{S_n}(q,\dots,q)=\binom{n+q-1}{q-1}$
 
-模 $M$ 计算 Burnside 平均时，$\gcd(|G|,M)=1$ 才能直接乘 $|G|$ 的逆元。否则先求分子模 $M|G|$ 的余数，再整除 $|G|$，即可得到答案模 $M$ 的值。
+\textbf{模 $M$ 下的 Burnside 除法}：仅当 $\gcd(|G|,M)=1$ 时可直接乘 $|G|$ 的逆元。若不互质，可先求出分子对 $M|G|$ 取模的结果，再直接除以 $|G|$（该结果必为 $|G|$ 的倍数），即得答案模 $M$ 的值。

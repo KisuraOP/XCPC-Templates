@@ -1,105 +1,90 @@
-设离散型随机变量 $X\in\{0,1,2,\dots\}$，则 $G_X(z)=\sum_{n\ge0}P(X=n)z^n$。
+对仅取非负整数值 $\{0,1,2,\dots\}$ 的离散随机变量 $X$，将每个取值的概率作为幂级数的系数，就得到它的\textbf{概率生成函数（PGF）}：
+\[
+G_X(z)=\sum_{n\ge0}P(X=n)z^n.
+\]
 
-记 $[z^n]G_X(z)$ 为 $G_X(z)$ 中 $z^n$ 的系数，$G_X^{(k)}$ 为 $k$ 阶导数，$X^{\underline k}=X(X-1)\cdots(X-k+1)$（$k=0$ 时为 $1$）。$\begin{Bmatrix}k\\i\end{Bmatrix}$ 是第二类斯特林数。
+这样定义的好处十分明显：独立随机变量相加时，概率分布的卷积转化为幂级数相乘（有限取值时即多项式相乘），而求期望、方差与各阶矩只需对 $G_X(z)$ 求导后代入 $z=1$。
 
-\textbf{基本结论}：
+记 $[z^n]G_X(z)$ 为 $G_X(z)$ 中 $z^n$ 的系数，$G_X^{(k)}(z)$ 为其 $k$ 阶导数。定义下降幂 $x^{\underline k}=x(x-1)\cdots(x-k+1)$ 与上升幂 $x^{\overline k}=x(x+1)\cdots(x+k-1)$（$k=0$ 时均取 $1$），记 $\genfrac{\{}{\}}{0pt}{1}{k}{i}$ 为第二类斯特林数。
 
-$P(X=n)=[z^n]G_X(z)$
+\textbf{基本结论}（对 $z^n$ 求 $k$ 阶导恰好产生系数 $n^{\underline k}$）：
 
-$E[X]=G_X'(1)$
+$P(X=n)=[z^n]G_X(z),\qquad G_X(1)=\displaystyle\sum_{n\ge0}P(X=n)=1$
 
-$E[X^{\underline k}]=G_X^{(k)}(1)$
+$E[X]=G_X'(1),\qquad E[X^{\underline k}]=G_X^{(k)}(1)$
 
-$E[X^k]=\sum_{i=0}^k\begin{Bmatrix}k\\i\end{Bmatrix}G_X^{(i)}(1)$
+$E[X^k]=\displaystyle\sum_{i=0}^k\genfrac{\{}{\}}{0pt}{0}{k}{i}G_X^{(i)}(1)$（用第二类斯特林数将普通幂展开为下降幂之和）
 
-$\operatorname{Var}(X)=G_X''(1)+G_X'(1)-G_X'(1)^2$
+$\operatorname{Var}(X)=E[X^2]-E[X]^2=G_X''(1)+G_X'(1)-G_X'(1)^2$
 
-\textbf{独立变量}：
+\textbf{独立变量相加}（幂级数相乘恰好将各变量和为定值的所有组合概率相乘并累加）：
 
-若 $X_1,\dots,X_n$ 相互独立，且 $S=X_1+\cdots+X_n$，则 $G_S(z)=\prod_{i=1}^nG_{X_i}(z)$。
+若 $X_1,\dots,X_n$ 相互独立，且 $S=X_1+\cdots+X_n$，则 $G_S(z)=\prod_{i=1}^n G_{X_i}(z)$。
 
-若各 $X_i$ 与 $X$ 同分布且相互独立，则 $G_S(z)=G_X(z)^n$。
+若 $X_1,\dots,X_n$ 相互独立且均与 $X$ 同分布，则 $G_S(z)=G_X(z)^n$。
 
-\textbf{随机次数求和}：
+\textbf{随机次数求和}（如随机掷 $N$ 次骰子求总点数）：
 
-若各 $X_i$ 与 $X$ 同分布且相互独立，$N$ 与整个序列 $(X_i)$ 独立，令 $S=X_1+\cdots+X_N$，则 $G_S(z)=G_N(G_X(z))$。
+若 $X_1,X_2,\dots$ 相互独立且均与 $X$ 同分布，取非负整数值的随机变量 $N$ 与整个序列 $(X_i)$ 独立，令 $S=X_1+\cdots+X_N$，则 $G_S(z)=G_N(G_X(z))$（即用 $G_X(z)$ 替换 $G_N(z)$ 中的 $z$）。
 
 \textbf{常见离散分布的 PGF}：
 
-以下约定 $q=1-p$，$k\ge0$。几何分布与负二项分布均基于成功概率为 $p$ 的独立重复试验：前者记录首次成功前的失败次数，后者记录第 $r$ 次成功前的失败次数。
+以下涉及 $p,q$ 时均约定 $p\in[0,1]$、$q=1-p$（几何与负二项分布还要求 $p\in(0,1]$），且各分布的 $G^{(k)}(z)$ 均对 $k\ge0$ 成立。几何与负二项分布都基于成功概率为 $p$ 的独立重复试验，均统计\textbf{失败次数}。若改为统计含成功在内的总试验次数，则几何分布的 $G(z)$ 乘 $z$、期望加 $1$，负二项分布的 $G(z)$ 乘 $z^r$、期望加 $r$，两者方差均不变。
 
+1. 伯努利分布（单次试验：成功为 $1$，失败为 $0$）：
 
-1. 伯努利分布
+$P(X=k)=p^kq^{1-k}\ (k\in\{0,1\}),\qquad E[X]=p,\quad\operatorname{Var}(X)=pq$
 
-$P(X=k)=p^k(1-p)^{1-k},\quad k\in\{0,1\}$
+$G(z)=q+pz,\qquad G'(z)=p,\qquad G^{(k)}(z)=0\ (k\ge2)$
 
-$G(z)=1-p+pz$
+2. 二项分布（$n$ 次独立伯努利试验的成功总次数，$n\ge0$）：
 
-$G'(z)=p$
+$P(X=k)=\dbinom{n}{k}p^kq^{n-k}\ (0\le k\le n),\qquad E[X]=np,\quad\operatorname{Var}(X)=npq$
 
-$G^{(k)}(z)=0,\quad k\ge 2$
+$G(z)=(q+pz)^n=\displaystyle\sum_{k=0}^{n}\binom{n}{k}p^kq^{n-k}z^k$
 
-2. 二项分布
+$G'(z)=np(q+pz)^{n-1}\ (n\ge1\text{，}n=0\text{ 时为 }0)$
 
-$P(X=k)=\dbinom{n}{k}p^k(1-p)^{n-k},\quad k=0,1,\dots,n$
+$G^{(k)}(z)=n^{\underline{k}}p^k(q+pz)^{n-k}\ (0\le k\le n\text{，}k>n\text{ 时为 }0)$
 
-$G(z)=(1-p+pz)^n=\displaystyle\sum_{k=0}^{n}\binom{n}{k}p^k(1-p)^{n-k}z^k$
+3. 几何分布（首次成功前的失败次数）：
 
-$G'(z)=np(1-p+pz)^{n-1}$
+$P(X=k)=q^kp\ (k\ge0),\qquad E[X]=\dfrac{q}{p},\quad\operatorname{Var}(X)=\dfrac{q}{p^2}$
 
-$G^{(k)}(z)=n^{\underline{k}}p^k(1-p+pz)^{n-k}$
+$G(z)=\dfrac{p}{1-qz}=\displaystyle\sum_{k=0}^{\infty}q^kpz^k$
 
-3. 几何分布
+$G'(z)=\dfrac{pq}{(1-qz)^2},\qquad G^{(k)}(z)=\dfrac{k!\,pq^k}{(1-qz)^{k+1}}$
 
-$P(X=k)=(1-p)^kp,\quad k=0,1,2,\dots$
+4. 负二项分布（第 $r$ 次成功前的失败次数，$r\ge1$，等价于 $r$ 个独立几何分布之和）：
 
-$G(z)=\dfrac{p}{1-(1-p)z}=\displaystyle\sum_{k=0}^{\infty}(1-p)^kp z^k$
+$P(X=k)=\dbinom{k+r-1}{k}p^rq^k\ (k\ge0),\qquad E[X]=\dfrac{rq}{p},\quad\operatorname{Var}(X)=\dfrac{rq}{p^2}$
 
-$G'(z)=\dfrac{p(1-p)}{[1-(1-p)z]^2}$
+$G(z)=\left(\dfrac{p}{1-qz}\right)^r=\displaystyle\sum_{k=0}^{\infty}\binom{k+r-1}{k}p^rq^kz^k$
 
-$G^{(k)}(z)=\dfrac{k!\,p(1-p)^k}{[1-(1-p)z]^{k+1}}$
+$G'(z)=\dfrac{rp^rq}{(1-qz)^{r+1}},\qquad G^{(k)}(z)=r^{\overline{k}}p^rq^k(1-qz)^{-r-k}$
 
-4. 负二项分布
+5. 泊松分布（单位时间内平均发生 $\lambda$ 次的独立随机事件的实际发生次数，$\lambda>0$）：
 
-$P(X=k)=\binom{k+r-1}{k}p^r(1-p)^k,\quad k=0,1,2,\dots$
+$P(X=k)=e^{-\lambda}\dfrac{\lambda^k}{k!}\ (k\ge0),\qquad E[X]=\lambda,\quad\operatorname{Var}(X)=\lambda$
 
-$G(z)=\left(\dfrac{p}{1-(1-p)z}\right)^r=\displaystyle\sum_{k=0}^{\infty}\binom{k+r-1}{k}p^r(1-p)^k z^k$
+$G(z)=e^{\lambda(z-1)},\qquad G'(z)=\lambda e^{\lambda(z-1)},\qquad G^{(k)}(z)=\lambda^ke^{\lambda(z-1)}$
 
-$G'(z)=\dfrac{rp^r(1-p)}{[1-(1-p)z]^{r+1}}$
+6. 离散均匀分布（在 $\{0,1,\dots,m\}$ 中等概率任取一个整数，$m\ge0$）：
 
-$G^{(k)}(z)=r^{\overline{k}}p^r(1-p)^k[1-(1-p)z]^{-r-k}$
+$P(X=k)=\dfrac1{m+1}\ (0\le k\le m),\qquad E[X]=\dfrac{m}{2},\quad\operatorname{Var}(X)=\dfrac{m(m+2)}{12}$
 
-5. 泊松分布
+$G(z)=\dfrac1{m+1}\displaystyle\sum_{j=0}^{m}z^j=\dfrac{1-z^{m+1}}{(m+1)(1-z)}\ (z\ne1)$
 
-$P(X=k)=e^{-\lambda}\dfrac{\lambda^k}{k!},\quad k=0,1,2,\dots$
+$G'(z)=\dfrac1{m+1}\displaystyle\sum_{j=1}^{m}jz^{j-1},\qquad G^{(k)}(z)=\dfrac1{m+1}\displaystyle\sum_{j=k}^{m}j^{\underline{k}}z^{j-k}$
 
-$G(z)=e^{\lambda(z-1)}=\displaystyle\sum_{k=0}^{\infty}e^{-\lambda}\dfrac{\lambda^k}{k!}z^k$
+7. 超几何分布（从含 $K$ 个目标物品的 $N$ 个物品中不放回等概率抽取 $n$ 个，抽中目标的个数，$N\ge1,\ 0\le K,n\le N$）：
 
-$G'(z)=\lambda e^{\lambda(z-1)}$
+设 $k_{\min}=\max(0,n-(N-K))$，$k_{\max}=\min(K,n)$。
 
-$G^{(k)}(z)=\lambda^k e^{\lambda(z-1)},\quad k\ge 0$
+$P(X=k)=\dfrac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}}\ (k_{\min}\le k\le k_{\max})$
 
-6. 离散均匀分布
-
-$P(X=k)=\dfrac1{m+1},\quad k=0,1,\dots,m$
-
-$G(z)=\dfrac{1-z^{m+1}}{(m+1)(1-z)}=\dfrac1{m+1}\displaystyle\sum_{j=0}^{m} z^j$
-
-$G'(z)=\dfrac1{m+1}\displaystyle\sum_{j=1}^{m} jz^{j-1}$
-
-$G^{(k)}(z)=\dfrac1{m+1}\displaystyle\sum_{j=k}^{m} j^{\underline{k}}z^{j-k}$
-
-7. 超几何分布
-
-总体有 $N$ 个物品，其中 $K$ 个为目标物品。从中不放回地等概率抽取 $n$ 个，$X$ 表示抽到的目标物品数。
-
-设 $k_{\min}=\max(0,n-(N-K)),\qquad k_{\max}=\min(K,n)$
-
-$P(X=k)=\dfrac{\binom{K}{k}\binom{N-K}{n-k}}{\binom{N}{n}},\quad k=k_{\min},k_{\min}+1,\dots,k_{\max}$
+$E[X]=n\dfrac{K}{N},\qquad\operatorname{Var}(X)=n\dfrac{K}{N}\cdot\dfrac{N-K}{N}\cdot\dfrac{N-n}{N-1}\ (N>1\text{，}N=1\text{ 时为 }0)$
 
 $G(z)=\dfrac1{\binom{N}{n}}\displaystyle\sum_{k=k_{\min}}^{k_{\max}}\binom{K}{k}\binom{N-K}{n-k}z^k$
 
-$G'(z)=\dfrac1{\binom{N}{n}}\displaystyle\sum_{k=k_{\min}}^{k_{\max}} k\binom{K}{k}\binom{N-K}{n-k}z^{k-1}$
-
-$G^{(k)}(z)=\dfrac1{\binom{N}{n}}\displaystyle\sum_{j=k_{\min}}^{k_{\max}} j^{\underline{k}}\binom{K}{j}\binom{N-K}{n-j}z^{j-k}$
-
+$G^{(k)}(z)=\dfrac1{\binom{N}{n}}\displaystyle\sum_{j=\max(k,k_{\min})}^{k_{\max}}j^{\underline{k}}\binom{K}{j}\binom{N-K}{n-j}z^{j-k}$
