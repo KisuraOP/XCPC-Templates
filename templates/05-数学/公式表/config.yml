@@ -19,3 +19,6 @@ contents:
   - name: 博弈论
     code-pre: Game.tex
     columns: 2
+  - name: 图论计数
+    code-pre: Graph_Count.tex
+    columns: 2

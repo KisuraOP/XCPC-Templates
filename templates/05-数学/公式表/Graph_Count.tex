@@ -1,0 +1,97 @@
+以下默认图有 $n$ 个顶点（编号 $1\sim n$），约定空乘积与 $0\times 0$ 矩阵的行列式均为 $1$，$[z^k]$ 表示展开式中 $z^k$ 的系数。
+
+\textbf{1. 矩阵树定理（Kirchhoff 定理）}：
+
+每条边 $e$ 有权值 $w(e)$（仅计数时取 $1$），一棵生成树 $T$ 的权值为各边权值之积 $\prod_{e\in T}w(e)$。允许重边（权值累加），\textbf{构造矩阵时忽略自环}。
+
+\textbf{无向图}：初始化 $n\times n$ 全 $0$ 矩阵 $L=D-A$，对每条权值为 $w$ 的无向边 $(u,v)$（$u\ne v$）令：
+
+$L_{u,u}\mathrel{+}=w,\qquad L_{v,v}\mathrel{+}=w,\qquad L_{u,v}\mathrel{-}=w,\qquad L_{v,u}\mathrel{-}=w$
+
+任选顶点 $r$，删去 $L$ 的第 $r$ 行和第 $r$ 列得 $L^{(r)}$，所有生成树的权值之和即为 $\det\bigl(L^{(r)}\bigr)$（$n\ge1$）。
+
+\textbf{有向图}（指定根节点 $r$）：
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{外向树}（边由父亲指向孩子，除根外每点入度为 $1$）：$L=D^{\mathrm{in}}-A$。对权值为 $w$ 的有向边 $u\to v$（$u\ne v$），令 $L_{v,v}\mathrel{+}=w$，$L_{u,v}\mathrel{-}=w$。
+\item \textbf{内向树}（边由孩子指向父亲，除根外每点出度为 $1$）：$L=D^{\mathrm{out}}-A$。对权值为 $w$ 的有向边 $u\to v$（$u\ne v$），令 $L_{u,u}\mathrel{+}=w$，$L_{u,v}\mathrel{-}=w$。
+\end{itemize}
+
+两种情况均删去第 $r$ 行和第 $r$ 列后求行列式。记忆方法：外向树每个非根节点恰选一条入边，对角线放\textbf{入度}。内向树恰选一条出边，对角线放\textbf{出度}。
+
+\textbf{生成森林}：删去指定 $k$ 元点集 $R\subseteq V$（$1\le k\le n$）对应的 $k$ 行和 $k$ 列后求行列式，有向图对应以 $R$ 为根集的 $k$ 棵外向（或内向）树组成的生成森林权值之和，无向图对应由 $k$ 棵树组成、且 $R$ 中各点分属不同树的生成森林权值之和。
+
+\textbf{常用变形}：
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{非质数模 $P$}：用“矩阵与行列式”中的辗转相除法求行列式，时间复杂度 $O(n^3+n^2\log P)$。
+\item \textbf{所有生成树的边权和之和}：欲求 $\sum_T\sum_{e\in T}w(e)$，把每条边 $e$ 的权值改为 $1+w(e)z$，求 $[z^1]\det(L^{(r)}(z))$。
+\item \textbf{两类边计数}：两类边权值分别设为 $z$ 和 $1$，恰含 $k$ 条第一类边的生成树个数为 $[z^k]\det(L^{(r)}(z))$。
+\end{itemize}
+
+后两类变形均可写作 $\det(A+Bz)$，质数模下直接套用“$\det(A+Bz)$ 的系数”，时间复杂度 $O(n^3)$。
+
+\textbf{2. BEST 定理（有向图欧拉回路计数）}：
+
+设至少含一条边的有向图 $G=(V,E)$ 允许重边和自环，\textbf{所有边彼此区分}。去掉孤立点得 $V'$，记出度为 $\deg^+(v)$、入度为 $\deg^-(v)$。要求忽略边方向后 $V'$ 连通，且每个 $v\in V'$ 满足 $\deg^+(v)=\deg^-(v)=d(v)\ge1$，否则欧拉回路个数为 $0$。
+
+任选 $r\in V'$，用矩阵树定理求 $V'$ 上以 $r$ 为根的内向生成树个数 $t_{\mathrm{in}}(G,r)$（建矩阵忽略自环，但 $d(v)$ 须计入自环）。此时 $t_{\mathrm{in}}(G,r)=t_{\mathrm{out}}(G,r)$，且结果与 $r$ 无关。固定从 $r$ 出发的第一条边后，除 $r$ 外每个点最后一次离开所走的出边恰好构成一棵内向生成树，各点其余出边顺序任意，因此：
+
+\textbf{不区分循环移位的欧拉回路个数}（等价于固定起点和第一条边）：
+
+$\operatorname{ec}(G)=t_{\mathrm{in}}(G,r)\displaystyle\prod_{v\in V'}(d(v)-1)!$
+
+\textbf{固定起点 $r\in V'$、不指定第一条边的欧拉回路个数}：
+
+$\operatorname{ec}_r(G)=d(r)\cdot\operatorname{ec}(G)=t_{\mathrm{in}}(G,r)\cdot d(r)!\displaystyle\prod_{v\in V'\setminus\{r\}}(d(v)-1)!$
+
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{非闭合有向欧拉路径}：起点 $s$ 满足 $\deg^+(s)=\deg^-(s)+1$，终点 $t$ 满足 $\deg^-(t)=\deg^+(t)+1$，其余点入度等于出度且忽略边方向后非孤立点连通。添加一条新边 $t\to s$ 得 $G'$，以该边为第一条边再删去它即一一对应，故路径数为 $\operatorname{ec}(G')$。
+\item \textbf{不区分重边}：记原图中 $u\to v$ 有 $c_{u,v}$ 条相同重边（含自环 $u=v$，不计新添的 $t\to s$）。对 $\operatorname{ec}_r(G)$ 或欧拉路径 $\operatorname{ec}(G')$ 直接除以 $\prod_{u,v}c_{u,v}!$ 即可。对不区分循环移位的 $\operatorname{ec}(G)$ 不能这样除，因为去掉边编号后某些回路旋转会与自身重合。
+\end{itemize}
+
+\textbf{3. LGV 引理（Lindstr\"om-Gessel-Viennot 引理）}：
+
+在带边权的有向无环图（DAG）中，给定起点 $A=(a_1,\dots,a_k)$ 与终点 $B=(b_1,\dots,b_k)$。定义路径 $P$ 的权值 $w(P)$ 为各边权值之积（空路径为 $1$），$e(u,v)=\sum_{P:u\to v}w(P)$ 为 $u$ 到 $v$ 的所有路径权值之和（边权全为 $1$ 时即路径条数）。
+
+构造 $k\times k$ 矩阵 $M$，满足 $M_{i,j}=e(a_i,b_j)$。若一组路径中存在公共顶点，交换交点后的部分会使排列符号取反，所有相交路径组两两抵消，最终只保留\textbf{两两无公共顶点（含端点）}的路径组：
+
+$\det(M)=\displaystyle\sum_{\substack{(P_1,\dots,P_k)\text{ 点不相交}\\ P_i:a_i\to b_{\sigma(i)}}}\operatorname{sgn}(\sigma)\prod_{i=1}^{k}w(P_i)$
+
+其中 $\sigma$ 遍历 $1\sim k$ 的排列，$\operatorname{sgn}(\sigma)=(-1)^{\operatorname{inv}(\sigma)}$，$\operatorname{inv}(\sigma)$ 为 $\sigma$ 的逆序对数。
+
+\textbf{何时没有正负抵消}：若对任意 $i<i'$、$j'<j$，从 $a_i$ 到 $b_j$ 与从 $a_{i'}$ 到 $b_{j'}$ 的路径必然相交，则只剩恒等排列 $\sigma(i)=i$ 有贡献，$\det(M)$ 恰好等于所有连接 $a_i\to b_i$ 的点不相交路径组的权值之和。否则 $\det(M)$ 是带符号的代数和，可能正负抵消。
+
+\textbf{网格图与平面图}：在只能向右或向上走的网格上，设 $a_i=(x_i,y_i)$、$b_j=(X_j,Y_j)$。无障碍且边权为 $1$ 时，若 $X_j\ge x_i$ 且 $Y_j\ge y_i$，则 $e(a_i,b_j)=\binom{(X_j-x_i)+(Y_j-y_i)}{X_j-x_i}$，否则为 $0$。起点和终点均按从左上到右下排列（$x_1\le\cdots\le x_k,\ y_1\ge\cdots\ge y_k$ 且 $X_1\le\cdots\le X_k,\ Y_1\ge\cdots\ge Y_k$），或更一般地在平面 DAG 外边界上绕行一周依次经过 $a_1,\dots,a_k,b_k,\dots,b_1$，都满足上述无抵消条件。
+
+\textbf{4. 常用图与树的计数公式}：
+
+\textbf{有标号树与生成森林}（见图论“Prufer 序列”与矩阵树定理）：
+
+$\text{无根树个数}=n^{n-2}\ (n\ge2\text{，}n=1\text{ 时为 }1)$
+
+$\text{有根树个数}=n^{n-1}\ (n\ge1)$
+
+各点度数依次为 $d_1,\dots,d_n$（$d_i\ge1,\ \sum d_i=2n-2$）的树个数（$n\ge2$）：
+
+$\dfrac{(n-2)!}{\prod_{i=1}^{n}(d_i-1)!}$
+
+含 $k$ 棵树、且指定 $1,\dots,k$ 分属不同树的森林个数：
+
+$k\cdot n^{n-k-1}\ (1\le k<n\text{，}k=n\text{ 时为 }1)$
+
+把大小分别为 $s_1,\dots,s_k$（$s_i\ge1,\ \sum s_i=n$）的 $k$ 个连通块添 $k-1$ 条边使其连通的方案数：
+
+$n^{k-2}\displaystyle\prod_{i=1}^{k}s_i\ (k\ge2\text{，}k=1\text{ 时为 }1)$
+
+完全二分图 $K_{a,b}$（$a,b\ge1$）的生成树个数：$a^{b-1}b^{a-1}$。
+
+\textbf{有标号简单无向连通图}：$n$ 点简单无向图共有 $G_n=2^{\binom n2}$ 个。枚举点 $1$ 所在连通块大小 $k$，减去不连通图个数即得连通图个数 $C_n$（也可用多项式 $\ln$ 在 $O(n\log n)$ 时间内求出）：
+
+$C_n=G_n-\displaystyle\sum_{k=1}^{n-1}\binom{n-1}{k-1}C_k G_{n-k}\quad(n\ge1)$
+
+$\displaystyle\sum_{n\ge1}C_n\frac{x^n}{n!}=\ln\left(\sum_{n\ge0}2^{\binom n2}\frac{x^n}{n!}\right)$
+
+\textbf{有标号简单有向无环图（DAG）}：按入度为 $0$ 的点集做容斥（强制 $k$ 个点入度为 $0$，向其余 $n-k$ 个点任意连边，剩余点构成 DAG），$D_0=1$，对 $n\ge1$ 有：
+
+$D_n=\displaystyle\sum_{k=1}^{n}(-1)^{k-1}\binom nk 2^{k(n-k)}D_{n-k}$
+
+\textbf{无向图的欧拉子图}：对 $n$ 点 $m$ 边、有 $c$ 个连通块的无向图（允许重边和自环，各边彼此区分），所有点度数均为偶数的边子集（不要求连通）个数为 $2^{m-n+c}$。任取一个生成森林后，其余 $m-n+c$ 条非树边任意选取，每条树边是否保留均可按各点度数为偶数自底向上唯一确定。
