@@ -6,3 +6,7 @@ contents:
     code: Bound_Flow_Max.cpp
   - name: 有源汇最小流
     code: Bound_Flow_Min.cpp
+  - name: 最小费用可行流
+    code: Bound_Flow_Cost.cpp
+  - name: 最小费用最大流
+    code: Bound_Flow_Cost_Max.cpp
