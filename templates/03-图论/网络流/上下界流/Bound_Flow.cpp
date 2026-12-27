@@ -1,17 +1,20 @@
 /*
-依赖 maxFlow_Ext.cpp。
+依赖 maxFlow_Ext.cpp，不使用 0 号点。
 
 BFlow t(n);
 int id = t.add(x, y, l, r);
-加入流量下界为 l、上界为 r 的有向边，返回原边编号。
+添加有向边 x -> y，流量范围 [l, r]（l <= r），返回原边编号。
 
 bool ok = t.work();
-求无源汇可行流，若无解则返回 false。
+求无源汇可行流，无解返回 false。
 
-int f = t.get(id);
-求解成功后，读取原边的实际流量。
+bool ok = t.work(s, f);
+求 s 到 f 的有源汇可行流，无解返回 false，有解时 s 的净流出量存于 t.val。
 
-加完边后，调用一次 work、maxfl 或 minfl。
+int flow = t.get(id);
+有解时读取该边实际流量。
+
+加完边后，每个 BFlow 对象仅限调用一次 work、maxfl 或 minfl。
 */
 struct BFlow {
 	int n, val = 0;

@@ -1,42 +1,29 @@
 /*
-原始对偶算法。
-初始化 O(n+nm)，增广 O(f(n+m\log m))。
-允许负费用边，增广前要求残量网络中没有负环。
+原始对偶算法，允许负费用边，增广前要求残量网络无负环。
 
 Dinic G(n);
-
 int id = G.add(x, y, cap, cost);
-添加容量为 cap、单位费用为 cost 的有向边 x -> y，返回正向边编号。
-反向边编号为 id ^ 1，两者的 cap 分别为剩余容量和流量。
+添加容量为 cap、单位费用为 cost 的有向边 x -> y，返回正向边编号，G.e[id ^ 1].cap 为流量。
 
 auto [u, v, cap, flow, cost] = G.get(id);
-查询原边的起点、终点、容量、流量和单位费用。
-
 G.set(id, cap, flow, cost);
-将原边的容量、流量和单位费用设为 cap、flow、cost，同时更新反向边。
-只改容量或费用时，flow 传原流量。
-修改流量后，须保证除源点、汇点外各点的流量守恒，才能继续增广。
+查询或重设该边的容量、流量（0 <= flow <= cap）与单位费用。
+修改流量后，继续增广前须保持非源汇点流量守恒。
 
 G.reset();
-清空所有流量，保留当前容量和单位费用。O(m)。
-清空后可以更换源点、汇点，再计算最小费用流。
+清空所有流量并保留容量与单位费用，O(m)。
 
 auto [flow, cost] = G.dinic(S, T, lim);
-从 S 向 T 至多增加 lim 单位流，返回本次增加的流量和费用。
+从 S 向 T 至多增广 lim（默认 inf），内部自动初始化势函数，返回本次增广的流量和费用。
 
 G.init();
-计算用于 Dijkstra 的势函数 G.h，不改变各边流量。
-若所有有剩余容量的边费用非负，可直接 G.h.assign(n + 1, 0)。
-也可自行设置 h，使每条有剩余容量的边 u -> v 满足 cost+h[u]-h[v] >= 0。
-
 auto [flow, cost] = G.aug(S, T, lim);
-沿一条最短路至多增广 lim 单位流，返回增加的流量和费用；没有增广路时返回 {0, 0}。
-先初始化 h，再使用同一对源汇反复调用。成功后可通过 G.pre 回溯本次路径。
-若在两次调用之间修改边费用，须保证 h 仍满足上述条件，或重新初始化。
+先初始化势函数 G.h，再沿单条最短路至多增广 lim（默认 inf），返回本次增广的流量和费用，无增广路返回 {0, 0}。
+所有有剩余容量的边费用非负时，可直接 G.h.assign(n + 1, 0)。
+须以同一源点反复调用 aug，更换源点，或调用 reset、add、set 后须重新 G.init()。
+若残量网络出现负环，先用 maxFlow_minCost_Cancel.cpp 的 cancel(G) 消除。
 
-修改费用后若出现负环，先用 maxFlow_minCost_Cancel.cpp 中的 cancel(G) 处理。
-
-逐次增广并遍历增广路：
+逐次增广并回溯路径：
 G.init();
 while (true) {
 	auto [flow, cost] = G.aug(S, T, 1);
@@ -48,8 +35,9 @@ while (true) {
 		x = G.e[id ^ 1].x;
 	}
 }
-*/
 
+时间复杂度：init 为 O(n + nm)，单次 aug 为 O(n + m log m)。
+*/
 struct Dinic {
 	struct Edge {
 		int x, cap, cost;

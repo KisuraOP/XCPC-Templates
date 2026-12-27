@@ -1,20 +1,14 @@
 /*
-一般图：O(n^2 m)
-二分图：O(m\sqrt n)
-
 Dinic G(n);
-n 为顶点数
-
 G.add(u, v, cap);
-连一条 u -> v 容量为 cap 的有向边。
+添加容量为 cap 的有向边 u -> v。
 
 int flow = G.dinic(S, T);
-返回从源点 S 到汇点 T 的最大流量。
+返回本次从 S 到 T 的增广流量，同一对 (S, T) 可继续增广。
 
 输出最小割方案：
-
 vector<int> vis(n + 1);
-auto dfs = [&] (auto self, int x) -> void {
+auto dfs = [&](auto self, int x) -> void {
 	vis[x] = 1;
 	for (auto i : G.adj[x]) {
 		auto [y, cap] = G.e[i];
@@ -23,8 +17,8 @@ auto dfs = [&] (auto self, int x) -> void {
 		}
 	}
 };
-dfs(dfs, 源点编号);
-for (int x = 1; x <= n; x++) {
+dfs(dfs, S);
+for (int x = 0; x <= n; x++) {
 	for (auto i : G.adj[x]) {
 		auto [y, _] = G.e[i];
 		if (vis[x] && !vis[y] && !(i & 1)) {
@@ -32,8 +26,9 @@ for (int x = 1; x <= n; x++) {
 		}
 	}
 }
-*/
 
+时间复杂度：一般图 O(n^2 m)，二分图匹配 O(m sqrt(n))。
+*/
 struct Dinic {
 	struct Edge {
 		int x, cap;

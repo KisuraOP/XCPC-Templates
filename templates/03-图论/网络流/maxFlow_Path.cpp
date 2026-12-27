@@ -1,15 +1,14 @@
 /*
-依赖 maxFlow.cpp。
+依赖 maxFlow.cpp，要求 S != T 且所有边容量不超过 1。
 
 auto ans = paths(G, S, T);
-在 G.dinic(S, T) 之后调用，返回每条路径的顶点序列，条数等于最大流。
-时间复杂度 O(n + m)。
+在 G.dinic(S, T) 后调用，返回各条路径的点序列，条数等于最大流。
 
-边不相交路径：原图每条有向边连容量 1，S、T 不变，ans 即一组方案。
+边不相交路径：原图每条有向边连容量 1，直接调用 paths(G, S, T)。
 
-点不相交路径：拆成 2n 个点，x 为入点、x + n 为出点。
-每个点 u 连 (u, u + n, 1)，原边 u -> v 连 (u + n, v, 1)。
-源点取 S + n、汇点取 T，求完最大流后
+点不相交路径：不使用 0 号点，构造 Dinic G(2 * n)。
+点 u 拆为入点 u 与出点 u + n，连 (u, u + n, 1)，原边 u -> v 连 (u + n, v, 1)。
+对 (S + n, T) 求最大流后还原：
 auto ans = paths(G, S + n, T);
 for (auto &p : ans) {
 	for (auto &x : p) {
@@ -17,6 +16,8 @@ for (auto &p : ans) {
 	}
 	p.erase(unique(p.begin(), p.end()), p.end());
 }
+
+时间复杂度 O(n + m)。
 */
 vector<vector<int>> paths(const Dinic &G, int S, int T) {
 	vector<vector<int>> ans;

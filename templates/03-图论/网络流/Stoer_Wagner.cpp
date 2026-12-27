@@ -1,4 +1,9 @@
-// 无向正权图全局最小割 O(n^3+m)
+/*
+int ans = stoer_wagner(adj);
+adj 为无向非负权图邻接表（不使用 0 号点，每条无向边双向存入），元素为 {v, w}，要求 n >= 2。
+返回全局最小割，支持重边。
+时间复杂度 O(n^3 + m)。
+*/
 int stoer_wagner(const vector<vector<array<int, 2>>> &adj) {
 	int n = adj.size() - 1;
 	vector g(n, vector<int>(n));

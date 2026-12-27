@@ -1,17 +1,15 @@
 /*
-原始对偶算法。
-初始化 O(n+nm)，增广 O(f(n+m\log m))。
+原始对偶算法，不使用 0 号点，允许负费用边但要求初始无负环。
 
 Dinic G(n);
-n 为顶点数。
-
 G.add(x, y, cap, cost);
-连一条 x -> y 容量为 cap，费用为 cost 的边。
+添加有向边 x -> y，容量 cap，单位费用 cost。
 
 auto [flow, cost] = G.dinic(S, T);
-计算从 S 到 T 的最小费用最大流，返回 {最大流量, 最小费用}。
-*/
+返回从 S 到 T 的 {最大流量, 最小费用}。
 
+时间复杂度 O(nm + k(n + m log m))，k 为 Dijkstra 次数。
+*/
 struct Dinic {
 	struct Edge {
 		int x, cap, cost;

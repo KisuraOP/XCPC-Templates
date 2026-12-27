@@ -1,29 +1,23 @@
 /*
-依赖 maxFlow_minCost_Ext.cpp。
-顶点和原边从 1 开始编号，允许负费用和负环。
+依赖 maxFlow_minCost_Ext.cpp，不使用 0 号点，允许负费用与负环。
 
 BCFlow G(n);
 int id = G.add(x, y, l, r, c);
-加入有向边 x -> y，流量上下界为 l、r，单位费用为 c。
-要求 0 <= l <= r。
+添加有向边 x -> y，流量范围 [l, r]（0 <= l <= r），单位费用 c，返回原边编号。
 
 bool ok = G.work();
 求无源汇最小费用可行流。
 
 G.add(t, s, F, F, 0);
 bool ok = G.work();
-指定 s 到 t 的流量为 F，求最小费用。
-若 F < 0，交换 s、t 并取 -F。
+指定 s 到 t 的流量为 F，求最小费用（F < 0 时交换 s、t 并取 -F）。
 
 bool ok = G.work(s, t);
-流量不限，求最小费用。
-G.val 为最优方案中 s 的净流出量，可为负。
+流量不限，求 s 到 t 的最小费用可行流，最优流量存于 G.val（可为负）。
 
-无解时 ok 为 false。
-有解时 G.cost 为最小费用，G.get(id) 为原边流量。
-
-时间复杂度 O(n + m + k(n + m log m))。
-k 为 Dijkstra 调用次数。
+上述调用无解返回 false，有解返回 true，此时 G.cost 为最小费用，G.get(id) 为原边流量。
+加完边后，每个 BCFlow 对象仅限调用一次 work 或 maxfl。
+时间复杂度 O(n + m + k(n + m log m))，k 为 Dijkstra 次数。
 */
 struct BCFlow {
 	int n, val = 0, cost = 0;

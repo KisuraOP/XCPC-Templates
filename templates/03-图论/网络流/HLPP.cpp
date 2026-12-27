@@ -1,20 +1,19 @@
 /*
-HLPP G(n);
+总点数不超过 n，若同时使用 0..n 须构造 HLPP G(n + 1)。
 
-添加一条从 x 到 y 的有向边，容量为 cap。
-若需查询这条边的流量，加边前记下它在 G.adj[x] 中的下标 id。
+HLPP G(n);
 int id = G.adj[x].size();
 G.add(x, y, cap);
+添加容量为 cap 的有向边 x -> y，如需查询该边流量则在加边前记录下标 id。
 
-求 s 到 t 的最大流量。
 int ans = G.flow(s, t);
+返回 s 到 t 的最大流（要求 s != t）。
 
-求流后调用一次 restore，即可查询任意原边的流量。
 G.restore(s);
 int f = cap - G.adj[x][id].cap;
+求完最大流后先调用一次 restore，即可查询任意原边的流量。
 
-输出一组最小割的边编号，无需调用 restore。
-E[i] 为第 i + 1 条输入边 (x, y, cap)。
+最小割（无需 restore）：从 t 在残量网络中反向 BFS，!vis[x] && vis[y] 的输入边 (x, y) 构成一组最小割。
 vector<int> vis(n + 1);
 queue<int> q;
 q.push(t);
@@ -29,12 +28,8 @@ while (!q.empty()) {
 		}
 	}
 }
-for (int i = 0; i < E.size(); i++) {
-	auto [x, y, cap] = E[i];
-	if (!vis[x] && vis[y]) {
-		cout << i + 1 << "\n";
-	}
-}
+
+时间复杂度 O(n^2 sqrt(m))。
 */
 struct HLPP {
 	struct Edge {

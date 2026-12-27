@@ -1,17 +1,16 @@
 /*
-容量为非负整数。O(nm log U)，U 为最大边容量。
+容量缩放 Dinic，要求容量为非负整数。
 
 Dinic G(n);
-
 G.add(u, v, cap);
-连一条 u -> v 容量为 cap 的有向边。
+添加容量为 cap 的有向边 u -> v。
 
 int flow = G.dinic(S, T);
-返回本次增加的流量。同一对源汇可以继续增广。
+返回本次从 S 到 T 的增广流量，同一对 (S, T) 可继续增广。
 
 最小割方案同 maxFlow.cpp。
+时间复杂度 O(nm log U)，U 为最大边容量。
 */
-
 struct Dinic {
 	struct Edge {
 		int x, cap;

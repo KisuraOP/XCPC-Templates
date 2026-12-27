@@ -1,5 +1,5 @@
 /*
-依赖 maxFlow.cpp，将 Dinic 的 add 替换为以下版本，使两个方向的初始容量均为 cap。
+依赖 maxFlow.cpp，不使用 0 号点。将 Dinic 的 add 替换为以下版本，使两个方向的初始容量均为 cap：
 
 void add(int x, int y, int cap) {
 	adj[x].push_back(e.size());
@@ -7,9 +7,20 @@ void add(int x, int y, int cap) {
 	adj[y].push_back(e.size());
 	e.push_back({x, cap});
 }
-*/
 
-// Gusfield Algorithm
+MinCutTree T(n);
+T.add(x, y, cap);
+添加容量为 cap 的无向边。
+
+T.build();
+建立最小割树（Gusfield 算法），树边存于 T.tr 中。
+
+int w = T.min_cut(u, v);
+auto side = T.get_partition(u, v);
+分别返回 u、v 间最小割容量与一组最小割划分（side[x] = 1 表示与 u 同侧）。
+
+时间复杂度：建树 O(n^3 m)，单次查询 O(n)。
+*/
 struct MinCutTree {
 	struct Edge {
 		int x, cap;
@@ -18,11 +29,9 @@ struct MinCutTree {
 	vector<vector<Edge>> tr;
 	vector<array<int, 3>> E;
 	MinCutTree(int n) : n(n), tr(n + 1) {}
-	// 添加一条无向边
 	void add(int x, int y, int cap) {
 		E.push_back({x, y, cap});
 	}
-	// O(n^2+n^3 m)
 	void build() {
 		for (auto &v : tr) {
 			v.clear();
@@ -53,7 +62,6 @@ struct MinCutTree {
 			tr[p[i]].push_back({i, w[i]});
 		}
 	}
-	// 返回两点之间的最小割容量，O(n)。
 	int min_cut(int u, int v) {
 		int ans = inf;
 		auto dfs = [&] (auto self, int x, int p) -> bool {
@@ -71,7 +79,6 @@ struct MinCutTree {
 		dfs(dfs, u, 0);
 		return ans;
 	}
-	// 返回最小割方案, 一个 bool 数组, true 表示与 u 在同一侧。 O(n)
 	vector<int> get_partition(int u, int v) {
 		int min_w = inf;
 		int cu = 0, cv = 0;

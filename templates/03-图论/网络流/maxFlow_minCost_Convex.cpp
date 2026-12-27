@@ -1,20 +1,13 @@
 /*
-依赖 maxFlow_minCost_Ext.cpp。
-处理边的单位费用随流量变化的最小费用流。
-fee(id, f) 给出原边 id 的第 f 单位流的费用，f 从 1 开始。
-对每条原边，fee(id, f) 须随 f 非递减。流量为 f 时，费用为前 f 项之和。
+依赖 maxFlow_minCost_Ext.cpp，用于边费用为凸函数的最小费用流。
+fee(id, f) 返回正向边 id 第 f 单位流（1 <= f <= cap）的费用，要求随 f 非递减。
 
 auto [flow, cost] = convex(G, S, T, fee);
-增广 1 单位流。
-返回本次流量和费用；没有增广路时返回 {0, 0}。
+沿最短路增广 1 单位流，返回本次增广的流量和费用，无增广路返回 {0, 0}。
+建图时须将各边初始费用设为 fee(id, 1) 并调用 G.init()，此后每次增广均须通过 convex 完成。
+调用 G.reset() 后须先将各正向边费用恢复为 fee(id, 1)，再重新 G.init()。
 
-建图时，将正向边费用设为 fee(id, 1)。
-先初始化 G.h，再调用 convex。
-函数只会查询第 1 单位到原边容量之间的费用。
-每次增广都调用 convex，以便更新下一单位流的费用。
-调用 G.reset 后，须恢复各边的正向初始费用，再初始化 G.h。
-
-示例：两条边通过第 1、2、3 单位流的费用分别为 {1, 2, 10} 和 {3, 3, 3}。
+示例：两条边第 1、2、3 单位流的费用分别为 {1, 2, 10} 和 {3, 3, 3}。
 vector<vector<int>> a = {{1, 2, 10}, {3, 3, 3}};
 auto fee = [&](int id, int f) {
 	return a[id / 2][f - 1];
@@ -28,7 +21,9 @@ for (int i = 0; i < 3; i++) {
 	auto [flow, cost] = convex(G, 1, 2, fee);
 	ans += cost;
 }
-cout << ans; // 6
+// ans = 6
+
+时间复杂度：初始化 O(n + nm)，单次增广 O(n + m log m)。
 */
 template<class F>
 array<int, 2> convex(Dinic &G, int S, int T, F fee) {
