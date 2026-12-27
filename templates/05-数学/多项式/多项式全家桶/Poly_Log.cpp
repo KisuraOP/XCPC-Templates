@@ -1,4 +1,3 @@
-#include <cassert>
 // 依赖 Poly_Mul.cpp、Poly_Base.cpp、Poly_Inv.cpp。
 // ---------- 多项式对数函数 O(NlogN) ----------
 

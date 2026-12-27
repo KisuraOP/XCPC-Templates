@@ -1,5 +1,5 @@
+// 将下面的 #include 放在 #define int long long 之前。
 #include<ext/pb_ds/assoc_container.hpp>
-#include<ext/pb_ds/hash_policy.hpp>
 using namespace __gnu_pbds;
 struct node {
 	int cnt;
