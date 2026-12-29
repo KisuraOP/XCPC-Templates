@@ -36,6 +36,9 @@
   - name: 整体二分
     code: Overall_Binary_Search.cpp
     code-pre: Overall_Binary_Search-pre.tex
+  - name: 二维数点
+    directory: 二维数点
+    code-pre: 二维数点/Point_Count-pre.tex
   - name: KD-Tree
     directory: KD-Tree
   - name: Link-Cut Tree

@@ -1,0 +1,5 @@
+contents:
+  - name: 扫描线
+    code: Rect_Sum.cpp
+  - name: 稀疏二维树状数组
+    code: Sparse_Fenwick.cpp
