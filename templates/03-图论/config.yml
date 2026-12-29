@@ -3,28 +3,33 @@
     directory: 最短路
   - name: 连通性
     directory: 连通性
-  - name: 欧拉路
-    code-pre: Euler-pre.tex
   - name: 网络流
     directory: 网络流
   - name: 匹配
     directory: 匹配
+  - name: 基环树
+    directory: 基环树
+  - name: 平面图
+    directory: 平面图
+  - name: 2-SAT
+    code: Two_Sat.cpp
+  - name: 欧拉路
+    code-pre: Euler-pre.tex
   - name: 圆方树
     code: Block_Tree.cpp
   - name: 支配树
     code: Dominator_Tree.cpp
-  - name: 基环树
-    directory: 基环树
-  - name: 2-SAT
-    code: Two_Sat.cpp
-  - name: 平面图
-    directory: 平面图
-  - name: 无向图枚举三元环
-    code: Count_Triangle.cpp
-  - name: Prufer序列
-    code: Prufer_Code.cpp
-    code-pre: Prufer_Code-pre.tex
+  - name: Kruskal 重构树
+    code: Kruskal_Tree.cpp
+    code-pre: Kruskal_Tree-pre.tex
+  - name: 斯坦纳树
+    code: Steiner_Tree.cpp
   - name: 最小树形图
     code: Min_Arborescence.cpp
   - name: 一般图最大团/最大独立集
     code: Max_Clique.cpp
+  - name: Prufer序列
+    code: Prufer_Code.cpp
+    code-pre: Prufer_Code-pre.tex
+  - name: 无向图枚举三元环
+    code: Count_Triangle.cpp

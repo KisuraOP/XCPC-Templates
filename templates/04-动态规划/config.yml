@@ -13,3 +13,9 @@
     directory: 区间DP
   - name: 决策单调性优化
     directory: 决策单调性优化
+  - name: WQS 二分
+    code: WQS.cpp
+    code-pre: WQS-pre.tex
+  - name: Slope Trick
+    code: Slope_Trick.cpp
+    code-pre: Slope_Trick-pre.tex

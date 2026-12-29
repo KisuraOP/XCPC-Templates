@@ -33,6 +33,9 @@
     code: Sparse_Table.cpp
   - name: 三维偏序
     code: CDQ.cpp
+  - name: 整体二分
+    code: Overall_Binary_Search.cpp
+    code-pre: Overall_Binary_Search-pre.tex
   - name: KD-Tree
     directory: KD-Tree
   - name: Link-Cut Tree
