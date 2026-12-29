@@ -36,8 +36,8 @@
 % 页面
 \geometry{
     a4paper, landscape,
-    left=8mm, right=8mm, top=6mm, bottom=7mm,
-    includeheadfoot, headheight=18pt, headsep=1.8mm, footskip=4mm
+    left=8mm, right=8mm, top=3.2mm, bottom=5mm,
+    includeheadfoot, headheight=18pt, headsep=1.8mm, footskip=5.5mm
 }
 
 % 字体
@@ -226,8 +226,8 @@
 \apptocmd{\balance@columns}{\fi}{}{\errmessage{Cannot patch multicol balancing}}
 
 \newenvironment{widecontent}{%
-    \par\begingroup\fontsize{8.0}{10.56}\selectfont\setlength{\parskip}{3pt}%
-}{\par\endgroup}
+    \par\noindent\begin{minipage}{\linewidth}\fontsize{8.0}{10.56}\selectfont\setlength{\parskip}{3pt}%
+}{\end{minipage}\par}
 \newcommand{\CompactContents}{\begingroup\@secpenalty=0 \@starttoc{toc}\endgroup}
 \makeatother
 
