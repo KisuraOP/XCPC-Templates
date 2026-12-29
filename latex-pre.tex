@@ -3,38 +3,26 @@
 % 宏包
 \PassOptionsToPackage{no-math}{fontspec}
 \usepackage[fontset=none]{ctex}
-\usepackage{amsmath, amssymb, amsthm}
-\usepackage{fontspec}
-\usepackage{geometry}
-\usepackage{xcolor, listings, multicol, fancyhdr, titlesec, tocloft, graphicx, trimclip}
-\usepackage{enumitem, etoolbox}
-\usepackage[
-    colorlinks,
-    linkcolor=Accent,
-    urlcolor=Accent,
-    bookmarksnumbered
-]{hyperref}
+\usepackage{amsmath, amssymb}
+\usepackage{geometry, xcolor, listings, multicol, fancyhdr, titlesec, tocloft, trimclip, enumitem, etoolbox}
+\usepackage[colorlinks, linkcolor=Accent, urlcolor=Accent, bookmarksnumbered]{hyperref}
 
-% 配色：两套色板按模式二选一；每种模式只定义自己用到的颜色。
+% 配色
 \ifdefined\TemplateMono
-    % 页面
     \definecolor{Accent}{HTML}{161616}
     \definecolor{Ink}{HTML}{111111}
     \definecolor{Muted}{HTML}{565656}
     \definecolor{Rule}{HTML}{B3B3B3}
     \definecolor{Soft}{HTML}{F5F5F5}
-    % 代码（黑白版沿用原样式，只用这三类）
     \definecolor{Comment}{HTML}{444444}
     \definecolor{Keyword}{HTML}{111111}
     \definecolor{String}{HTML}{333333}
 \else
-    % 页面
     \definecolor{Accent}{HTML}{3B4B5D}
     \definecolor{Ink}{HTML}{20262D}
     \definecolor{Muted}{HTML}{5B6875}
     \definecolor{Rule}{HTML}{C9D1D8}
     \definecolor{Soft}{HTML}{F6F7F8}
-    % 代码
     \definecolor{Comment}{HTML}{3C7A3C}
     \definecolor{Keyword}{HTML}{0033B3}
     \definecolor{Type}{HTML}{00627A}
@@ -47,65 +35,42 @@
 
 % 页面
 \geometry{
-    a4paper,
-    landscape,
-    left=8mm,
-    right=8mm,
-    top=6mm,
-    bottom=7mm,
-    includeheadfoot,
-    headheight=18pt,
-    headsep=1.8mm,
-    footskip=4mm
+    a4paper, landscape,
+    left=8mm, right=8mm, top=6mm, bottom=7mm,
+    includeheadfoot, headheight=18pt, headsep=1.8mm, footskip=4mm
 }
 
 % 字体
 \setCJKmainfont{SourceHanSansHWSC-Regular.otf}[
-    Path=fonts/,
-    BoldFont=SourceHanSansHWSC-Bold.otf,
-    ItalicFeatures={FakeSlant=0.15}
+    Path=fonts/, BoldFont=SourceHanSansHWSC-Bold.otf, ItalicFeatures={FakeSlant=0.15}
 ]
 \setCJKsansfont{SourceHanSansHWSC-Regular.otf}[
-    Path=fonts/,
-    BoldFont=SourceHanSansHWSC-Bold.otf
+    Path=fonts/, BoldFont=SourceHanSansHWSC-Bold.otf
 ]
 \setCJKmonofont{SourceHanSansHWSC-Regular.otf}[
-    Path=fonts/,
-    BoldFont=SourceHanSansHWSC-Bold.otf,
-    Scale=.88,
-    ItalicFeatures={FakeSlant=0.15}
+    Path=fonts/, BoldFont=SourceHanSansHWSC-Bold.otf, Scale=.88, ItalicFeatures={FakeSlant=0.15}
 ]
-\setmainfont{texgyreheros-regular.otf}[
-    BoldFont=texgyreheros-bold.otf
-]
-\setsansfont{texgyreheros-regular.otf}[
-    BoldFont=texgyreheros-bold.otf
-]
+\setmainfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
+\setsansfont{texgyreheros-regular.otf}[BoldFont=texgyreheros-bold.otf]
 \setmonofont{Inconsolata-Regular.ttf}[
-    Path=fonts/,
-    BoldFont=Inconsolata-Bold.ttf,
-    ItalicFeatures={FakeSlant=0.12},
-    BoldItalicFeatures={FakeSlant=0.12}
+    Path=fonts/, BoldFont=Inconsolata-Bold.ttf,
+    ItalicFeatures={FakeSlant=0.12}, BoldItalicFeatures={FakeSlant=0.12}
 ]
 
 % 版式
-\newcommand{\DesignName}{{PLACEHOLDER:LAYOUT}}
-
 \setlength{\columnsep}{5.5mm}
 \setlength{\columnseprule}{0.2pt}
 \def\columnseprulecolor{\color{Rule}}
 \setlength{\multicolsep}{2mm}
+\setlength{\premulticols}{85pt}
+\setcounter{collectmore}{-1}
 
 \setlength{\parindent}{0pt}
 \linespread{1}
 \setlength{\parskip}{2.5pt plus 1pt}
 \setlength{\emergencystretch}{1.5em}
-\setlist[itemize]{
-    leftmargin=1.3em,
-    labelsep=.4em,
-    itemsep=1pt,
-    topsep=3pt
-}
+\clubpenalty=10000
+\setlist[itemize]{leftmargin=1.3em, labelsep=.4em, itemsep=1pt, topsep=3pt}
 
 \setlength{\abovedisplayskip}{5pt plus 1pt}
 \setlength{\belowdisplayskip}{5pt plus 1pt}
@@ -116,97 +81,34 @@
 % 页眉与页脚
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{%
-    \sffamily
-    \fontsize{7.3}{9}\selectfont
-    \bfseries
-    \color{Accent}{PLACEHOLDER:HEADER}
-}
-\fancyhead[R]{%
-    \sffamily
-    \fontsize{7.3}{9}\selectfont
-    \color{Muted}\nouppercase{\leftmark}%
-}
-\fancyfoot[L]{%
-    \sffamily
-    \fontsize{6.5}{8}\selectfont
-    \color{Muted}{PLACEHOLDER:FOOTER}
-}
-\fancyfoot[R]{%
-    \sffamily
-    \fontsize{7}{8}\selectfont
-    \color{Accent}\bfseries\thepage
-}
-
+\fancyhead[L]{\sffamily\fontsize{7.3}{9}\selectfont\bfseries\color{Accent}{PLACEHOLDER:HEADER}}
+\fancyhead[R]{\sffamily\fontsize{7.3}{9}\selectfont\color{Muted}\nouppercase{\leftmark}}
+\fancyfoot[L]{\sffamily\fontsize{6.5}{8}\selectfont\color{Muted}{PLACEHOLDER:FOOTER}}
+\fancyfoot[R]{\sffamily\fontsize{7}{8}\selectfont\color{Accent}\bfseries\thepage}
 \renewcommand{\headrulewidth}{.35pt}
 \renewcommand{\footrulewidth}{0pt}
-\renewcommand{\headrule}{%
-    \hbox to\headwidth{%
-        \color{Rule}
-        \leaders\hrule height\headrulewidth\hfill
-    }%
-}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Rule}\leaders\hrule height\headrulewidth\hfill}}
 \renewcommand{\headruleskip}{-3pt}
-% 章节标题在 minipage 内排版，页级 \mark 收不到；
-% 这里先记下，等 minipage 盒外再补发 \markboth。
-\makeatletter
-\newcommand{\@secmark}{}
-\newif\if@secmarknew
-\newcount\@minidepth
-\renewcommand{\sectionmark}[1]{%
-    \gdef\@secmark{\thesection\quad #1}%
-    \global\@secmarknewtrue
-    \markboth{\@secmark}{}%
-}
-\AtBeginEnvironment{minipage}{\global\advance\@minidepth by 1}
-\AfterEndEnvironment{minipage}{%
-    \global\advance\@minidepth by -1
-    \if@secmarknew
-        \ifnum\@minidepth=0
-            \expandafter\markboth\expandafter{\@secmark}{}%
-            \global\@secmarknewfalse
-        \fi
-    \fi
-}
-\makeatother
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
 
 % 章节标题
-\titleformat{\section}
-    {\sffamily\bfseries\fontsize{12}{14}\selectfont\color{Accent}}
-    {\thesection}{.55em}{}
-    [\vspace{1pt}\color{Rule}\titlerule]
-\titleformat{\subsection}
-    {\sffamily\bfseries\fontsize{10}{12}\selectfont\color{Ink}}
-    {\thesubsection}{.5em}{}
-\titleformat{\subsubsection}
-    {\sffamily\bfseries\fontsize{8.7}{10.5}\selectfont\color{Ink}}
-    {\thesubsubsection}{.5em}{}
-
-\titleformat{\paragraph}[block]
-    {\sffamily\bfseries\fontsize{8.2}{10}\selectfont\color{Ink}}
-    {\theparagraph}{.5em}{}
+\titleformat{\section}{\parskip=0pt\sffamily\bfseries\fontsize{12}{14}\selectfont}{\color{Accent}\thesection}{.55em}{\color{Accent}}[\vspace{1pt}\color{Rule}\nobreak\titlerule]
+\titleformat{\subsection}{\parskip=0pt\sffamily\bfseries\fontsize{10}{12}\selectfont}{\thesubsection}{.5em}{}
+\titleformat{\subsubsection}{\parskip=0pt\sffamily\bfseries\fontsize{8.7}{10.5}\selectfont}{\thesubsubsection}{.5em}{}
+\titleformat{\paragraph}[block]{\parskip=0pt\sffamily\bfseries\fontsize{8.2}{10}\selectfont}{\theparagraph}{.5em}{}
 
 \titlespacing*{\section}{0pt}{8pt plus 2pt}{6pt}
 \titlespacing*{\subsection}{0pt}{7pt plus 1pt}{4pt}
 \titlespacing*{\subsubsection}{0pt}{6pt plus 1pt}{3pt}
 \titlespacing*{\paragraph}{0pt}{5pt plus 1pt}{2.5pt}
 
-% 代码
-% 续行箭头只排版一次，后续直接复制。
+% 代码样式
 \newsavebox{\BreakMark}
-\AtBeginDocument{%
-    \sbox{\BreakMark}{%
-        \ttfamily
-        \fontsize{8}{8}\selectfont
-        \textcolor{Muted}{$\hookrightarrow$}%
-    }%
-}
+\AtBeginDocument{\sbox{\BreakMark}{\ttfamily\fontsize{8}{8}\selectfont\textcolor{Muted}{$\hookrightarrow$}}}
 
-% 代码字体
-\newcommand{\CodeFont}{\ttfamily\linespread{1}\fontsize{8.0}{8.0}\selectfont}
+\newcommand{\CodeFont}{\ttfamily\fontsize{8.0}{8.0}\selectfont}
 \newcommand{\CodeNumberFont}{\ttfamily\fontsize{5.6}{7}\selectfont}
 
-% 基础样式；黑白版直接使用，彩色版在此基础上覆盖。
 \lstset{
     language=C++,
     basicstyle=\CodeFont,
@@ -215,39 +117,28 @@
     stringstyle=\color{String},
     numbers=left,
     numberstyle=\CodeNumberFont\color{Muted},
-    stepnumber=1,
     numbersep=3pt,
     xleftmargin=3.5mm,
-    xrightmargin=0pt,
     frame=l,
     framerule=.25pt,
     framesep=2pt,
     rulecolor=\color{Rule},
     backgroundcolor=\color{Soft},
-    showspaces=false,
     showstringspaces=false,
     breaklines=true,
-    breakatwhitespace=false,
-    breakautoindent=true,
     breakindent=1em,
-    prebreak={},
     postbreak={\copy\BreakMark\space},
     tabsize=4,
     columns=fullflexible,
     keepspaces=true,
     aboveskip=3pt,
     belowskip=5pt,
-    captionpos=b,
-    abovecaptionskip=2pt,
-    escapeinside={(*@}{@*)}
+    nolol=true
 }
 
-% 彩色版样式覆盖：代码正文/底色/行号换色，基本类型单独分色。
-% 基本类型从关键字类 1 移到类 2；其它标识符保持正文色。
-\ifdefined\TemplateMono
-\else
+\ifdefined\TemplateMono\else
     \lstset{
-        basicstyle=\CodeFont\color{CodeInk},
+        basicstyle=\CodeFont\color{CodeInk}\ifvmode\nobreak\fi,
         keywordstyle=[2]\color{Type}\bfseries,
         directivestyle=\color{Directive}\bfseries,
         numberstyle=\CodeNumberFont\color{LineNo},
@@ -255,83 +146,11 @@
         deletekeywords={auto,bool,char,double,float,int,long,short,signed,unsigned,void,wchar_t},
         classoffset=1,
         morekeywords={auto,bool,char,double,float,int,long,short,signed,unsigned,void,wchar_t},
-        classoffset=0,
+        classoffset=0
     }
 \fi
 
-\renewcommand{\lstlistingname}{{PLACEHOLDER:LISTING}}
-
-% listings 局部调整：底色延展、跳过行断行、分段接续。
-% 底色向下多画 6 pt，覆盖字体撑高的行间空隙，避免相邻行的底色之间露出白线。盒子尺寸不变。
-\makeatletter
-\let\lst@bgblock\lst@frameBlock
-\def\lst@frameBlock#1#2#3#4{%
-    \ifx#1\lst@bkgcolor
-        \begingroup
-        \setbox\@tempboxa\hbox{%
-            \lst@bgblock{#1}{#2}{#3}{\dimexpr#4+6pt\relax}%
-        }%
-        \dp\@tempboxa=#4\relax
-        \box\@tempboxa
-        \endgroup
-    \else
-        \lst@bgblock{#1}{#2}{#3}{#4}%
-    \fi
-}
-
-% 跳过代码行时不插入断行节点，避免中文注释撑出空白段落。
-\let\lst@break\lst@@discretionary
-\def\lst@@discretionary{%
-    \lst@ifdropinput\else
-        \lst@break
-    \fi
-}
-
-% 分段代码接续上一段的语法状态。
-\lst@Key{resume}{false}[true]{\lstKV@SetIf{#1}\lst@ifresume}
-\lst@AddToHook{EOL}{%
-    \ifnum\lst@lineno=\lst@lastline
-        \global\let\lst@savedmodes\lst@entermodes
-    \fi
-}
-\let\lst@skipfirst\lst@MSkipToFirst
-\def\lst@MSkipToFirst{%
-    \lst@skipfirst
-    \ifnum\lst@lineno=\lst@firstline
-        \lst@ifresume
-            \lst@LeaveAllModes
-            \lst@savedmodes
-        \fi
-    \fi
-}
-\makeatother
-
-% 正文中的文字盒和行号会略微越过正文盒左右边界和底部。
-% 在左右各留 10 pt、底部保留 5.7 pt 后裁剪正文，再把正文放回原位，既保留全部正文，又让底色在页脚前截止。
-% 裁剪后恢复正文盒尺寸，分页和文字位置保持不变。
-\makeatletter
-\newbox\@bodypaddedbox
-\newbox\@bodyclippedbox
-\newdimen\@bodyclippedht
-\newdimen\@bodyclippeddp
-\def\@bodyclip{%
-    \@bodyclippedht=\ht\@outputbox
-    \@bodyclippeddp=\dp\@outputbox
-    \setbox\@bodypaddedbox=\hbox{\kern10pt\box\@outputbox\kern10pt}%
-    \setbox\@bodyclippedbox=\hbox{%
-        \clipbox{0pt -5.7pt 0pt 0pt}{\box\@bodypaddedbox}%
-    }%
-    \ht\@bodyclippedbox=\@bodyclippedht
-    \dp\@bodyclippedbox=\@bodyclippeddp
-    \hbox to\z@{\kern-10pt\box\@bodyclippedbox\hss}%
-}
-\patchcmd{\@outputpage}
-    {\box\@outputbox}
-    {\@bodyclip}
-    {}{\errmessage{Cannot patch \string\@outputpage}}
-\makeatother
-
-% 目录与通栏正文
+% 目录
 \renewcommand{\contentsname}{{PLACEHOLDER:CONTENTS}}
 \setcounter{tocdepth}{4}
 \setcounter{secnumdepth}{4}
@@ -346,7 +165,54 @@
 \cftsetindents{subsubsection}{1.2em}{2.7em}
 \cftsetindents{paragraph}{1.8em}{3.6em}
 
+% 底层排版微调
 \makeatletter
+% 标题后紧跟代码块时不断栏，且至少保留前 3 个非空代码行不与标题分离。
+\patchcmd{\lst@Init}{\par\penalty-50\relax\vspace\lst@aboveskip}{%
+    \par\if@nobreak\nobreak\else\penalty-50\fi\relax
+    \vskip\lst@aboveskip
+}{}{\errmessage{Cannot patch listings Init}}
+\patchcmd{\lst@MakeCaption}{\ifx #1t \allowbreak}{%
+    \ifx #1t \if@nobreak\nobreak\else\allowbreak\fi
+}{}{\errmessage{Cannot patch listings MakeCaption}}
+\newcount\lst@nonempty
+\lst@AddToHook{InitVars}{\global\lst@nonempty\z@}
+\lst@AddToHook{EveryPar}{%
+    \if@nobreak\global\@nobreakfalse\fi
+    \ifnum\lst@newlines=\@ne\global\advance\lst@nonempty\@ne\fi
+    \ifnum\lst@nonempty<3 \interlinepenalty\@M\vadjust{\nobreak}%
+    \else\interlinepenalty\ifnum\lst@nonempty=3 \@M\else\z@\fi\fi
+}
+\lst@AddToHook{EOL}{\ifnum\lst@nonempty<3 \ifhmode\vadjust{\nobreak}\fi\fi}
+
+% 底色向下延展 6 pt 消除中文字体撑出的行间白缝，再裁剪正文底部避免侵入页脚。
+\let\lst@bgblock\lst@frameBlock
+\def\lst@frameBlock#1#2#3#4{%
+    \ifx#1\lst@bkgcolor
+        \begingroup
+        \setbox\@tempboxa\hbox{\lst@bgblock{#1}{#2}{#3}{\dimexpr#4+6pt\relax}}%
+        \dp\@tempboxa=#4\relax
+        \box\@tempboxa
+        \endgroup
+    \else
+        \lst@bgblock{#1}{#2}{#3}{#4}%
+    \fi
+}
+\newbox\@bodypaddedbox
+\newbox\@bodyclippedbox
+\newdimen\@bodyclippedht
+\newdimen\@bodyclippeddp
+\def\@bodyclip{%
+    \@bodyclippedht=\ht\@outputbox
+    \@bodyclippeddp=\dp\@outputbox
+    \setbox\@bodypaddedbox=\hbox{\kern10pt\box\@outputbox\kern10pt}%
+    \setbox\@bodyclippedbox=\hbox{\clipbox{0pt -5.7pt 0pt 0pt}{\box\@bodypaddedbox}}%
+    \ht\@bodyclippedbox=\@bodyclippedht
+    \dp\@bodyclippedbox=\@bodyclippeddp
+    \hbox to\z@{\kern-10pt\box\@bodyclippedbox\hss}%
+}
+\patchcmd{\@outputpage}{\box\@outputbox}{\@bodyclip}{}{\errmessage{Cannot patch \string\@outputpage}}
+
 % 平衡后的栏放不进当前页时，改用正常分页。
 \patchcmd{\balance@columns}{\process@cols\mult@rightbox}{%
     \if@boxedmulticols\else
@@ -360,22 +226,10 @@
 \apptocmd{\balance@columns}{\fi}{}{\errmessage{Cannot patch multicol balancing}}
 
 \newenvironment{widecontent}{%
-    \par
-    \begingroup
-    \fontsize{8.0}{10.56}\selectfont
-    \setlength{\parskip}{3pt}%
-}{%
-    \par
-    \endgroup
-}
-\newcommand{\CompactContents}{%
-    \begingroup
-    \@secpenalty=0
-    \@starttoc{toc}%
-    \endgroup
-}
+    \par\begingroup\fontsize{8.0}{10.56}\selectfont\setlength{\parskip}{3pt}%
+}{\par\endgroup}
+\newcommand{\CompactContents}{\begingroup\@secpenalty=0 \@starttoc{toc}\endgroup}
 \makeatother
-\setcounter{collectmore}{-1}
 
 \begin{document}
 
@@ -388,75 +242,34 @@
 \begin{minipage}{.86\textwidth}
     {\color{Accent}\rule{26mm}{1.5pt}}\par
     \vspace{7mm}
-    {%
-        \sffamily
-        \fontsize{10}{13}\selectfont
-        \color{Accent}{PLACEHOLDER:COVER}\par
-    }
     \begin{minipage}{\linewidth}
-        \raggedright
-        \sffamily
-        \bfseries
-        \fontsize{32}{38}\selectfont
-        \color{Ink}{PLACEHOLDER:TITLE}\par
+        \raggedright\sffamily\bfseries\fontsize{32}{38}\selectfont\color{Ink}{PLACEHOLDER:TITLE}\par
     \end{minipage}\par
     \vspace{4mm}
-    {%
-        \sffamily
-        \fontsize{16}{21}\selectfont
-        \color{Muted}{PLACEHOLDER:SUBTITLE}\par
-    }
+    {\sffamily\fontsize{16}{21}\selectfont\color{Muted}{PLACEHOLDER:SUBTITLE}\par}
     \vspace{3mm}
-    {%
-        \sffamily
-        \fontsize{13}{18}\selectfont
-        \color{Muted}{PLACEHOLDER:AUTHOR}\par
-    }
-    {%
-        \sffamily
-        \fontsize{9}{13}\selectfont
-        \color{Muted}{PLACEHOLDER:PERIOD}\par
-    }
-    {%
-        \sffamily
-        \fontsize{9}{13}\selectfont
-        \color{Muted}{PLACEHOLDER:NOTE}\par
-    }
+    {\sffamily\fontsize{13}{18}\selectfont\color{Muted}{PLACEHOLDER:AUTHOR}\par}
     \vspace{10mm}
     {\color{Rule}\rule{\linewidth}{.35pt}}\par
     \vspace{10mm}
-
-    \setlength{\fboxsep}{12pt}
-    \setlength{\fboxrule}{.3pt}
+    \setlength{\fboxsep}{12pt}\setlength{\fboxrule}{.3pt}
     \begin{minipage}[b]{.64\linewidth}
         \fcolorbox{Rule}{Soft}{%
             \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-                {%
-                    \sffamily
-                    \bfseries
-                    \fontsize{10.5}{14}\selectfont
-                    \color{Ink}{PLACEHOLDER:ENV-TITLE}\par
-                }
+                {\sffamily\bfseries\fontsize{10.5}{14}\selectfont\color{Ink}{PLACEHOLDER:ENV-TITLE}\par}
                 \vspace{2mm}
-                {%
-                    \ttfamily
-                    \fontsize{11.2}{14.5}\selectfont
-                    \color{Ink}{PLACEHOLDER:ENVIRONMENT}
-                }
+                {\ttfamily\fontsize{11.2}{14.5}\selectfont\color{Ink}{PLACEHOLDER:ENVIRONMENT}}
             \end{minipage}%
         }
     \end{minipage}
 \end{minipage}
-\par
-\vfill
+\par\vfill
 \noindent\hspace*{.07\textwidth}
 \begin{minipage}{.86\textwidth}
-    \sffamily
-    \fontsize{8.5}{11}\selectfont
-    \color{Muted}
-    \DesignName\space
+    \sffamily\fontsize{8.5}{11}\selectfont\color{Muted}
+    {PLACEHOLDER:LAYOUT}\space
     \ifdefined\TemplateMono {PLACEHOLDER:MONO}\else {PLACEHOLDER:COLOR}\fi{{PLACEHOLDER:VERSION}}
-    \hfill {PLACEHOLDER:PAPER}\quad {PLACEHOLDER:DATE}\par
+    \hfill {PLACEHOLDER:DATE}\par
 \end{minipage}
 \par
 \endgroup
@@ -466,12 +279,7 @@
 \hypersetup{pageanchor=true}
 \pagenumbering{roman}
 \markboth{{PLACEHOLDER:CONTENTS}}{{PLACEHOLDER:CONTENTS}}
-{%
-    \sffamily
-    \bfseries
-    \fontsize{20}{24}\selectfont
-    \color{Accent}{PLACEHOLDER:CONTENTS}\par
-}
+{\sffamily\bfseries\fontsize{20}{24}\selectfont\color{Accent}{PLACEHOLDER:CONTENTS}\par}
 \vspace{3mm}
 \begin{multicols*}{3}
     \raggedcolumns
