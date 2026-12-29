@@ -1,4 +1,6 @@
 ﻿contents:
+  - name: 常见建模
+    code-pre: Flow_Modeling-pre.tex
   - name: 最大流
     code: maxFlow.cpp
   - name: 最大流 O(nm log U)

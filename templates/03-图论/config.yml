@@ -33,3 +33,5 @@
     code-pre: Prufer_Code-pre.tex
   - name: 无向图枚举三元环
     code: Count_Triangle.cpp
+  - name: 竞赛图
+    code-pre: Tournament-pre.tex
