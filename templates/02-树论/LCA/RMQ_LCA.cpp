@@ -1,49 +1,44 @@
 /*
 rmqLCA G(adj, rt);
-边权包含在 adj 中，rt 为根。
-预处理 O(n log n)，以下查询均为 O(1)。
+adj 为带权邻接表，顶点 1-index，根 rt 默认为 1。
 
-int lca = G.LCA(x, y);
-返回 x 和 y 的最近公共祖先。
+G.LCA(x, y) 返回 x 和 y 的最近公共祖先。
+G.dist(x, y) 返回 x 到 y 的路径边权和。
 
-int dis = G.dist(x, y);
-返回 x 到 y 路径上的边权和。
+预处理时间复杂度 O(n log n)，查询时间复杂度 O(1)。
 */
 struct rmqLCA {
-	int n;
-	vector<int> dfn, dis;
-	vector<array<int, 2>> st[21];
-	rmqLCA(vector<vector<array<int, 2>>> &adj, int rt = 1) : n(adj.size() - 1), dfn(n + 1), dis(n + 1) {
-		auto dfs = [&](auto self, int x, int f, int d, int w) -> void {
-			dfn[x] = st[0].size();
-			dis[x] = w;
-			st[0].push_back({d, x});
-			for (auto [y, wt] : adj[x]) {
+	int n, tot = 0;
+	vector<int> dfn, rev, dis;
+	vector<vector<int>> st;
+
+	rmqLCA(auto &adj, int rt = 1) : n(adj.size() - 1), dfn(n + 1), rev(n + 1), dis(n + 1), st(__lg(n) + 1, vector<int>(n + 1)) {
+		auto dfs = [&](auto self, int x, int f) -> void {
+			dfn[x] = ++tot;
+			rev[tot] = x;
+			st[0][tot] = dfn[f];
+			for (int i = 1; (1 << i) <= tot; i++) {
+				auto &a = st[i - 1];
+				st[i][tot] = min(a[tot - (1 << (i - 1))], a[tot]);
+			}
+			for (auto [y, w] : adj[x]) {
 				if (y != f) {
-					self(self, y, x, d + 1, w + wt);
-					st[0].push_back({d, x});
+					dis[y] = dis[x] + w;
+					self(self, y, x);
 				}
 			}
 		};
-		dfs(dfs, rt, 0, 0, 0);
-		int sz = st[0].size();
-		for (int i = 1; (1 << i) <= sz; i++) {
-			st[i].resize(sz - (1 << i) + 1);
-			for (int j = 0; j + (1 << i) <= sz; j++) {
-				st[i][j] = min(st[i - 1][j], st[i - 1][j + (1 << (i - 1))]);
-			}
-		}
+		dfs(dfs, rt, 0);
 	}
 	int LCA(int x, int y) {
-		int l = dfn[x], r = dfn[y];
-		if (l > r) {
-			swap(l, r);
+		if (x == y) {
+			return x;
 		}
-		int k = __lg(r - l + 1);
-		return min(st[k][l], st[k][r - (1 << k) + 1])[1];
+		auto [l, r] = minmax(dfn[x], dfn[y]);
+		int k = __lg(r - l);
+		return rev[min(st[k][l + (1 << k)], st[k][r])];
 	}
 	int dist(int x, int y) {
 		return dis[x] + dis[y] - 2 * dis[LCA(x, y)];
 	}
 };
-
