@@ -15,3 +15,5 @@
     code: Tree_Max_Path.cpp
   - name: 树链求交
     code: Path_Union.cpp
+  - name: 树分块
+    directory: 树分块

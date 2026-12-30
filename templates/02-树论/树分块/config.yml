@@ -1,0 +1,13 @@
+contents:
+  - name: 关键点分块
+    code: Key_Block.cpp
+    code-pre: Key_Block-pre.tex
+  - name: 示例：路径颜色数
+    code: Path_Colors.cpp
+    code-pre: Path_Colors-pre.tex
+  - name: Top Cluster
+    code: Top_Cluster.cpp
+    code-pre: Top_Cluster-pre.tex
+  - name: 示例：动态最大权连通子图
+    code: Cluster_Max.cpp
+    code-pre: Cluster_Max-pre.tex
