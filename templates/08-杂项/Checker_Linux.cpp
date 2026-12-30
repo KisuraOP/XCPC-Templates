@@ -1,10 +1,10 @@
 #!/bin/bash
 set -e
 while true; do
-	./gen > test.in
-	./my < test.in > test.out
-	./brute < test.in > test.ans
-	if ! diff -wB test.out test.ans; then
+	./gen > a.in
+	./my < a.in > a.out
+	./brute < a.in > a.ans
+	if ! diff -wB a.out a.ans; then
 		break
 	fi
 done

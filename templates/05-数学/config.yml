@@ -38,6 +38,9 @@
   - name: Floor_Sum
     code: Floor_Sum.cpp
     code-pre: Floor_Sum-pre.tex
+  - name: Floor_Sum 扩展（类欧）
+    code: Floor_Sum_Ext.cpp
+    code-pre: Floor_Sum_Ext-pre.tex
   - name: Miller-Rabin
     code: Miller_Rabin.cpp
   - name: Pollard_Rho
