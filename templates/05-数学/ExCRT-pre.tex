@@ -1,12 +1,10 @@
-求解以下同余方程组的最小非负整数解：
-
-$$
+求解以下同余方程组的最小非负整数解（不要求 $m_i$ 两两互质）：
+\[
 \begin{cases}
-x \equiv a_1 \pmod{m_1} \\
-x \equiv a_2 \pmod{m_2} \\
-\cdots \\
-x \equiv a_n \pmod{m_n}
+x \equiv a_1 \pmod{m_1}, \\
+x \equiv a_2 \pmod{m_2}, \\
+\vdots \\
+x \equiv a_n \pmod{m_n}.
 \end{cases}
-$$
-
-时间复杂度：$O(n\log(\max\{m_i\}))$。
+\]
+时间复杂度 $O(n\log(\max m_i))$。

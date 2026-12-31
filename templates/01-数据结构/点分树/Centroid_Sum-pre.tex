@@ -1,6 +1,6 @@
 点分树中，每个点的父亲是上一层重心，以 $p$ 为根的子树就是选出 $p$ 时的连通块。记点 $y$ 的权值为 $a_y$，查询 $x$ 时求 $\sum_y a_y\operatorname{dist}(x,y)$。以下距离均为原树距离。
 
-\texttt{path(x, f)} 从点分树根到 $x$ 枚举祖先 $p$，给出 $d=\operatorname{dist}(x,p)$。$p\ne x$ 时，$q$ 是从 $p$ 走向 $x$ 的下一个点，称分支 $q$。$p=x$ 时 $q=0$。
+\texttt{path(x, f)} 从点分树根到 $x$ 枚举祖先 $p$，给出 $d=\operatorname{dist}(x,p)$。$p\ne x$ 时，$q$ 是点分树上从 $p$ 走向 $x$ 的下一个点，以 $q$ 为根的子树称为分支 $q$。$p=x$ 时 $q=0$。
 
 \begin{itemize}
   \item \texttt{cnt[p]}：连通块内的点权和。
@@ -9,4 +9,4 @@
 \end{itemize}
 分支 $q$ 内各点的点权和为 \texttt{cnt[q]}。修改 $x$ 时，只有祖先的连通块包含 $x$，沿 \texttt{path} 更新祖先的 \texttt{cnt}、\texttt{sum}，以及 $q\ne0$ 时对应分支的 \texttt{ds}。
 
-查询 $x$ 时，在祖先 $p$ 加上 $\texttt{sum[p]}+\texttt{cnt[p]}\cdot d$。若 $y$ 与 $x$ 不同分支或其中一点为 $p$，路径经过 $p$，这份贡献正确。若 $y$ 与 $x$ 同在分支 $q$，则减去 $\texttt{ds[q]}+\texttt{cnt[q]}\cdot d$。每个点只在它与 $x$ 首次分属不同分支（或成为当前重心）的那一层计入，恰好一次。
+查询 $x$ 时，在祖先 $p$ 处加上 $\texttt{sum[p]}+\texttt{cnt[p]}\cdot d$，并在 $q\ne0$ 时减去分支 $q$ 的贡献 $\texttt{ds[q]}+\texttt{cnt[q]}\cdot d$。这样在 $p$ 处只计入与 $x$ 在点分树上 LCA 为 $p$ 的点，它们到 $x$ 的原树路径必经 $p$，且每个点恰好计入一次。

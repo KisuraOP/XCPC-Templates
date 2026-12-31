@@ -1,6 +1,6 @@
-给定初值 $a_1,\ldots,a_k$ 和系数 $c_1,\ldots,c_k$，递推形式为
+给定初值 $a_1,\ldots,a_k$ 和系数 $c_1,\ldots,c_k$，数列在模 $\mathrm{mod}$ 意义下满足
 \[
-a_i=\sum_{j=1}^{k}c_j a_{i-j}\pmod{\mathrm{mod}}\qquad(i>k).
+a_i=\sum_{j=1}^{k}c_j a_{i-j}\qquad(i>k).
 \]
 
-第 $n$ 项的求解支持合数模数。本模板用朴素卷积，复杂度 $O(k^2\log n)$；$k$ 较大且模数为现有 NTT 的模数时，改用 Bostan--Mori 的 \texttt{linrec}，复杂度 $O(k\log k\log n)$。递推系数未知且模数为质数时，可先用后文的 Berlekamp--Massey 由数列前缀求出。
+本模板用朴素卷积，支持合数模数，时间复杂度 $O(k^2\log n)$。若 $k$ 较大且模数为现有 NTT 模数，可改用后文基于 Bostan--Mori 的 \texttt{linrec}，时间复杂度 $O(k\log k\log n)$。若递推系数未知且模数为质数，可先用后文的 Berlekamp--Massey 从数列前缀求出系数。
