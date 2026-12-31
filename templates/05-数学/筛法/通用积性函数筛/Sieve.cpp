@@ -4,11 +4,9 @@ auto f = sieve(n, calc);
 
 calc(p, k, q, v) 返回 f(p^k)。
 p 为质数，q = p^k，v = f(p^(k-1))。
-
 calc 为 O(1) 时，时间复杂度 O(n)。
 */
-template<class F>
-vector<int> sieve(int n, F calc) {
+vector<int> sieve(int n, auto calc) {
 	vector<int> pri, pw(n + 1), cnt(n + 1, 1), f(n + 1);
 	f[1] = 1;
 	for (int i = 2; i <= n; i++) {

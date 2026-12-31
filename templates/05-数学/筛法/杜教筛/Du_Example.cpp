@@ -1,28 +1,26 @@
 /*
-依赖 Du.cpp 和 ../通用积性函数筛/Sieve.cpp。
+依赖 Du.cpp 和 ../Phi_Mu.cpp。
 
-auto [phi, mu] = du(n, b);
-返回欧拉函数、莫比乌斯函数在 [1, n] 的和，预筛上界为 b。
+auto [sphi, smu] = du(n, b);
+预处理前 b 项，返回欧拉函数、莫比乌斯函数在 [1, n] 的和。
 */
+using i128 = __int128;
+
 array<int, 2> du(int n, int b) {
-	auto phi = sieve(b, [](int p, int k, int q, int v) {
-		return k == 1 ? p - 1 : v * p;
-	});
-	auto mu = sieve(b, [](int p, int k, int q, int v) {
-		return k == 1 ? -1 : 0;
-	});
+	init(b);
+	vector<int> s(b + 1), t(b + 1);
 	for (int i = 1; i <= b; i++) {
-		phi[i] = (phi[i] + phi[i - 1]) % mod;
-		mu[i] = (mu[i] + mu[i - 1] + mod) % mod;
+		s[i] = (s[i - 1] + phi[i]) % mod;
+		t[i] = (t[i - 1] + mu[i] + mod) % mod;
 	}
 	auto g = [](int x) {
 		return x % mod;
 	};
-	Du a(move(phi), g, [](int x) {
-		return (__int128)x * (x + 1) / 2 % mod;
-	});
-	Du c(move(mu), g, [](int x) {
+	Du a{move(s), g, [](int x) {
+		return (i128)x * (x + 1) / 2 % mod;
+	}};
+	Du c{move(t), g, [](int) {
 		return 1;
-	});
+	}};
 	return {a.sum(n), c.sum(n)};
 }

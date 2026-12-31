@@ -1,7 +1,9 @@
 ﻿contents:
-  - name: 素数，最小质因子，欧拉函数，莫比乌斯函数
-    code: Prime_Minp_Phi_Mu.cpp
-  - name: 约数个数，约数和
+  - name: 质数、最小质因子
+    code: Minp.cpp
+  - name: 欧拉函数、莫比乌斯函数
+    code: Phi_Mu.cpp
+  - name: 约数个数、约数和
     code: Divisor_Count.cpp
   - name: 通用积性函数筛
     directory: 通用积性函数筛
