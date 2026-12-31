@@ -22,7 +22,7 @@ int floor_sum(int n, int m, int a, int b, int k1, int k2) {
 	}
 	auto dfs = [&](auto self, int n, i128 m, i128 a, i128 b) -> Mat {
 		i128 x = (a % m + m) % m, y = (b % m + m) % m;
-		i128 u = (a - x) / m, v = (b - y) / m;
+		int u = (a - x) / m % mod, v = (b - y) / m % mod;
 		int h = (x * n + y) / m;
 		Mat f(k + 1, vector<int>(k + 1));
 		auto g = h ? self(self, h, x, m, m - y + x - 1) : f;

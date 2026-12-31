@@ -3,5 +3,5 @@
 gen.exe
 b_s.exe
 b.exe
-fc test.out test.ans
+fc t.out t.ans
 if not errorlevel 1 goto loop
