@@ -1,112 +1,76 @@
 /*
-vBCC G(n);
+vBCC G(n); 允许重边，不允许自环。
+int eid = G.add(x, y); 加无向边，返回边号，按加边顺序从 1 编号。
+G.work();
 
-G.addEdge(x, y);
-在 x、y 之间连一条无向边。
-
-G.work_Node();
-
-其中：
-点双连通分量个数为 cnt, 编号 1~cnt。
-邻接表 adj 第二维存储该条边的编号 eid。
+点双连通分量个数为 cnt，编号 1~cnt。
+adj[x] 中的 {y, eid} 表示 x 与 y 之间编号为 eid 的边。
 scc[x] 存储第 x 个点双连通分量中的顶点。
 c[x] 存储点 x 所属的各个点双连通分量编号。
 ebel[eid] 为边 eid 所属的点双连通分量编号。
-edges[eid] 为边 eid 的两个端点。
+E[eid] 为边 eid 的两个端点。
 iscut[x] 表示 x 是否为割点。
+
+时间复杂度 O(n + m)。
 */
 struct vBCC {
-	int n;
+	int n, tim = 0, cnt = 0, top = 0;
 	vector<vector<array<int, 2>>> adj;
+	vector<array<int, 2>> E;
 	vector<vector<int>> scc, c;
-	vector<int> dfn, low;
-	int tim = 0, cnt = 0;
+	vector<int> dfn, low, stk, ebel, iscut;
 
-	vector<array<int, 2>> edges;
-	vector<int> ebel, estk;
+	vBCC(int n) : n(n), adj(n + 1), E(1), scc(1), c(n + 1),
+	dfn(n + 1), low(n + 1), stk(n + 1), ebel(1), iscut(n + 1) {}
 
-	vector<int> mark;
-	int flag = 1;
-
-	vector<int> iscut;
-
-	vBCC(int n) : n(n), adj(n + 1), scc(1), c(n + 1), dfn(n + 1), low(n + 1),
-	edges(1), ebel(1), mark(n + 1), iscut(n + 1) {}
-
-	void addEdge(int x, int y) {
-		edges.push_back({x, y});
+	int add(int x, int y) {
+		int e = E.size();
+		E.push_back({x, y});
 		ebel.push_back(0);
-		int eid = edges.size() - 1;
-		adj[x].push_back({y, eid});
-		adj[y].push_back({x, eid});
+		adj[x].push_back({y, e});
+		adj[y].push_back({x, e});
+		return e;
 	}
-
-	void tarjan_Node(int x, int par) {
+	void split(int x, int t) {
+		scc.push_back({x});
+		cnt++;
+		while (top > t) {
+			scc[cnt].push_back(stk[top--]);
+		}
+		for (auto y : scc[cnt]) {
+			c[y].push_back(cnt);
+			iscut[y] = c[y].size() > 1;
+		}
+	}
+	void tarjan(int x, int par) {
 		dfn[x] = low[x] = ++tim;
-		int son = 0;
-		for (auto [y, eid] : adj[x]) {
+		if (adj[x].empty()) {
+			split(x, 0);
+		}
+		for (auto [y, e] : adj[x]) {
 			if (!dfn[y]) {
-				son++;
-				estk.push_back(eid);
-
-				tarjan_Node(y, eid);
+				int t = top;
+				stk[++top] = y;
+				tarjan(y, e);
 				low[x] = min(low[x], low[y]);
-
 				if (low[y] >= dfn[x]) {
-					cnt++;
-					scc.push_back({});
-
-					while (!estk.empty()) {
-						int e = estk.back();
-						estk.pop_back();
-						ebel[e] = cnt;
-
-						auto [u, v] = edges[e];
-
-						for (auto z : {u, v}) {
-							if (mark[z] != flag) {
-								scc[cnt].push_back(z);
-								c[z].push_back(cnt);
-								mark[z] = flag;
-							}
-						}
-						if (e == eid) {
-							break;
-						}
-					}
-					flag++;
+					split(x, t);
 				}
-				if (par && low[y] >= dfn[x]) {
-					iscut[x] = true;
-				}
-			} else if (eid != par) {
-				if (dfn[y] < dfn[x]) {
-					estk.push_back(eid);
-				}
+			} else if (e != par) {
 				low[x] = min(low[x], dfn[y]);
 			}
 		}
-		if (!par && son > 1) {
-			iscut[x] = true;
-		}
-		if (par == 0 && son == 0) {
-			cnt++;
-			scc.push_back({x});
-			c[x].push_back(cnt);
-		}
 	}
-	void work_Node() {
-		if (tim) {
-			dfn.assign(n + 1, 0);
-			iscut.assign(n + 1, 0);
-			c.assign(n + 1, {});
-			scc.resize(1);
-			tim = cnt = 0;
-		}
+	void work() {
 		for (int i = 1; i <= n; i++) {
 			if (!dfn[i]) {
-				tarjan_Node(i, 0);
+				tarjan(i, 0);
 			}
+		}
+		int m = E.size() - 1;
+		for (int i = 1; i <= m; i++) {
+			auto [x, y] = E[i];
+			ebel[i] = c[dfn[x] > dfn[y] ? x : y].back();
 		}
 	}
 };
