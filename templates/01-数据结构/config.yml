@@ -33,6 +33,8 @@
     code: Sparse_Table.cpp
   - name: 三维偏序
     code: CDQ.cpp
+  - name: k 维偏序
+    code: K_Dominance.cpp
   - name: 整体二分
     code: Overall_Binary_Search.cpp
     code-pre: Overall_Binary_Search-pre.tex
