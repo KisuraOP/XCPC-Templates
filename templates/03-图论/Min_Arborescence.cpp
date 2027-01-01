@@ -1,11 +1,12 @@
 /*
-auto fa = dmst(n, rt, e);
+auto [sum, fa] = dmst(n, rt, e);
 顶点 1-index，e[i] = {w, x, y} 表示从 x 到 y 的边，边权为 w。
-fa[x] 为最小树形图中 x 的父亲，fa[rt] = 0。无解返回空数组。
+fa[x] 表示最小树形图中 x 的父亲，fa[rt] = 0。
+sum 表示最小树形图的边权和。无解时返回 {0, {}}。
 时间复杂度 O(n + m log m)。
 */
 using i128 = __int128;
-vector<int> dmst(int n, int rt, auto &e) {
+pair<int, vector<int>> dmst(int n, int rt, auto &e) {
 	int m = e.size(), tot = n;
 	vector<i128> w(m + 1);
 	vector<int> l(m + 1), r(m + 1), d(m + 1);
@@ -61,10 +62,12 @@ vector<int> dmst(int n, int rt, auto &e) {
 			x = y;
 		}
 	}
+	i128 sum = 0;
 	vector<int> fa(n + 1);
 	for (int i = tot; i; i--) {
 		if (in[i]) {
 			auto [v, x, y] = e[in[i] - 1];
+			sum += v;
 			fa[y] = x;
 			while (in[y]) {
 				in[y] = 0;
@@ -72,5 +75,5 @@ vector<int> dmst(int n, int rt, auto &e) {
 			}
 		}
 	}
-	return fa;
+	return {sum, move(fa)};
 }
