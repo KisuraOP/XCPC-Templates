@@ -15,7 +15,7 @@
   - name: Manacher
     directory: Manacher
   - name: 子序列自动机
-    code: Subseq.cpp
+    code: Subseq_Automaton.cpp
   - name: AC自动机
     code: AC_Automaton.cpp
     code-pre: AC_Automaton-pre.tex

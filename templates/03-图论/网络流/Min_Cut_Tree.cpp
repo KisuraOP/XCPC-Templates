@@ -1,5 +1,5 @@
 /*
-依赖 maxFlow.cpp，不使用 0 号点。将 Dinic 的 add 替换为以下版本，使两个方向的初始容量均为 cap：
+依赖 Max_Flow.cpp，不使用 0 号点。将 Dinic 的 add 替换为以下版本，使两个方向的初始容量均为 cap：
 
 void add(int x, int y, int cap) {
 	adj[x].push_back(e.size());

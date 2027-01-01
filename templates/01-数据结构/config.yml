@@ -10,7 +10,7 @@
   - name: 李超树
     directory: 李超树
   - name: 凸包优化（CHT）
-    directory: Convex-Hall-Trick
+    directory: Convex-Hull-Trick
   - name: 可并堆
     directory: 可并堆
   - name: 笛卡尔树
@@ -26,9 +26,9 @@
   - name: 平衡树
     directory: 平衡树
   - name: 线段树优化建图
-    code: Add_Edge_with_SegTree.cpp
+    code: Add_Edge_With_SegTree.cpp
   - name: set 维护区间并
-    code: Maintain_Seg_with_Set.cpp
+    code: Maintain_Seg_With_Set.cpp
   - name: ST 表
     code: Sparse_Table.cpp
   - name: 三维偏序

@@ -8,7 +8,7 @@ G.add(u, v, cap);
 int flow = G.dinic(S, T);
 返回本次从 S 到 T 的增广流量，同一对 (S, T) 可继续增广。
 
-最小割方案同 maxFlow.cpp。
+最小割方案同 Max_Flow.cpp。
 时间复杂度 O(nm log U)，U 为最大边容量。
 */
 struct Dinic {

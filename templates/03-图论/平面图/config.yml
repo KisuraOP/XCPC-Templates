@@ -4,6 +4,6 @@ contents:
   - name: 平面图判定
     code: Planar_Test.cpp
   - name: 网格图转对偶图
-    code: Grid_2_Dual.cpp
+    code: Grid_To_Dual.cpp
   - name: 平面图转对偶图
-    code: Planar_2_Dual.cpp
+    code: Planar_To_Dual.cpp

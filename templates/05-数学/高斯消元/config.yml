@@ -6,4 +6,4 @@
   - name: 矩阵求逆
     code: Gauss_Inverse.cpp
   - name: GF(2)+bitset
-    code: Gauss_GF(2).cpp
+    code: Gauss_GF2.cpp

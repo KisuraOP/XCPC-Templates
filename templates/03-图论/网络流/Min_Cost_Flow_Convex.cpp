@@ -1,5 +1,5 @@
 /*
-依赖 maxFlow_minCost_Ext.cpp，用于边费用为凸函数的最小费用流。
+依赖 Min_Cost_Flow_Ext.cpp，用于边费用为凸函数的最小费用流。
 fee(id, f) 返回正向边 id 第 f 单位流（1 <= f <= cap）的费用，要求随 f 非递减。
 
 auto [flow, cost] = convex(G, S, T, fee);

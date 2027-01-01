@@ -1,5 +1,5 @@
 /*
-依赖 Centroid.cpp。
+依赖 Centroid_Decomp.cpp。
 
 pairs(t, k);
 求距离不超过 k 的无序点对数，两个端点满足 u < v。

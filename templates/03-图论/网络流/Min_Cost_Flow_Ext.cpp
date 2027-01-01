@@ -21,7 +21,7 @@ auto [flow, cost] = G.aug(S, T, lim);
 先初始化势函数 G.h，再沿单条最短路至多增广 lim（默认 inf），返回本次增广的流量和费用，无增广路返回 {0, 0}。
 所有有剩余容量的边费用非负时，可直接 G.h.assign(n + 1, 0)。
 须以同一源点反复调用 aug，更换源点，或调用 reset、add、set 后须重新 G.init()。
-若残量网络出现负环，先用 maxFlow_minCost_Cancel.cpp 的 cancel(G) 消除。
+若残量网络出现负环，先用 Min_Cost_Flow_Cancel.cpp 的 cancel(G) 消除。
 
 逐次增广并回溯路径：
 G.init();

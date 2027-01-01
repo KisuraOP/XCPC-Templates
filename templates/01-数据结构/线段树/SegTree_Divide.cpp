@@ -1,5 +1,5 @@
 /*
-依赖并查集中的 Presistent_DSU.cpp。
+依赖并查集中的 Undo_DSU.cpp。
 
 auto ans = dyncon(n, op);
 op[i] = {1, x, y}：加入无向边，边编号为 i。

@@ -6,8 +6,8 @@
   - name: 区间加，区间查
     code: Fenwick_Range.cpp
   - name: 单点加，矩阵查
-    code: 2D-Fenwick_Point_Add_and_Range_Query.cpp
+    code: Fenwick_2D_Point.cpp
   - name: 矩阵加，矩阵查
-    code: 2D-Fenwick_Range_Add_and_Range_Query.cpp
+    code: Fenwick_2D_Range.cpp
   - name: 最长上升子序列
-    code: LIS_with_Fenwick.cpp
+    code: LIS_With_Fenwick.cpp

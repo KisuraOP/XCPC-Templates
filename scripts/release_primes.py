@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate fresh primes for the release PDF's Prime_Table.cpp."""
+"""Generate fresh primes for the release PDF's Prime_Table.txt."""
 
 import random
 from pathlib import Path
 
-TABLE = Path(__file__).resolve().parents[1] / "templates" / "08-杂项" / "Prime_Table.cpp"
+TABLE = Path(__file__).resolve().parents[1] / "templates" / "08-杂项" / "Prime_Table.txt"
 HEAD = "随机质数（每次发新 release 时由 GitHub Action 随机生成）："
 # Deterministic for n < 3.18e23.
 BASES = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)

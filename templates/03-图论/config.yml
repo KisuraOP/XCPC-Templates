@@ -12,7 +12,7 @@
   - name: 平面图
     directory: 平面图
   - name: 2-SAT
-    code: Two_Sat.cpp
+    code: Two_SAT.cpp
   - name: 欧拉路
     code-pre: Euler-pre.tex
   - name: 圆方树

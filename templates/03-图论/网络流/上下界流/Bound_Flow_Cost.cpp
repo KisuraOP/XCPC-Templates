@@ -1,5 +1,5 @@
 /*
-依赖 maxFlow_minCost_Ext.cpp，不使用 0 号点，允许负费用与负环。
+依赖 Min_Cost_Flow_Ext.cpp，不使用 0 号点，允许负费用与负环。
 
 BCFlow G(n);
 int id = G.add(x, y, l, r, c);

@@ -1,5 +1,5 @@
 /*
-依赖 Centroid.cpp。
+依赖 Centroid_Decomp.cpp。
 
 edges(t, k);
 返回边权和恰好为 k 的路径的最少边数，两个端点不同。

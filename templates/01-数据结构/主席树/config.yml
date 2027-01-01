@@ -1,9 +1,9 @@
 ﻿contents:
   - name: 主席树
-    code: Static_Kth_Number.cpp
+    code: Persistent_SegTree.cpp
   - name: 示例：区间第 k 小
-    code: Static_Kth_Number_Query.cpp
+    code: Persistent_SegTree_Kth.cpp
   - name: 示例：区间前 k 小之和
-    code: Static_Kth_Number_Sum.cpp
+    code: Persistent_SegTree_KSum.cpp
   - name: 示例：区间不同的数个数
-    code: Range_Diff_Count.cpp
+    code: Persistent_SegTree_Distinct.cpp

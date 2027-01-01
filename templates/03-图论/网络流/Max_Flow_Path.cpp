@@ -1,5 +1,5 @@
 /*
-依赖 maxFlow.cpp，要求 S != T 且所有边容量不超过 1。
+依赖 Max_Flow.cpp，要求 S != T 且所有边容量不超过 1。
 
 auto ans = paths(G, S, T);
 在 G.dinic(S, T) 后调用，返回各条路径的点序列，条数等于最大流。

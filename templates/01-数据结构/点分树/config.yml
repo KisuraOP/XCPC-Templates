@@ -1,6 +1,6 @@
 contents:
   - name: 点分治
-    code: Centroid.cpp
+    code: Centroid_Decomp.cpp
   - name: 点分树
     code: Centroid_Tree.cpp
   - name: 示例：距离不超过 K 的点对数

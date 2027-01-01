@@ -1,14 +1,16 @@
 ﻿contents:
   - name: 质数表
-    code: Prime_Table.cpp
+    code: Prime_Table.txt
     language: ""
   - name: 质因数与因数个数表
     code-pre: Divisor_Table.tex
     columns: 1
   - name: Windows对拍脚本
-    code: Checker_Windows.cpp
+    code: Checker_Windows.bat
+    language: ""
   - name: Linux对拍脚本
-    code: Checker_Linux.cpp
+    code: Checker_Linux.sh
+    language: bash
   - name: 日期计算
     code: Day_Calc.cpp
   - name: 分数类
@@ -20,7 +22,7 @@
   - name: 快速读入
     code: Fread.cpp
   - name: int128重载
-    code: int128.cpp
+    code: Int128.cpp
   - name: 高精度
     directory: 高精度
   - name: Rand

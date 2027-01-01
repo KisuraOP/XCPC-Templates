@@ -1,5 +1,5 @@
 /*
-依赖 maxFlow_Ext.cpp，不使用 0 号点。
+依赖 Max_Flow_Ext.cpp，不使用 0 号点。
 
 BFlow t(n);
 int id = t.add(x, y, l, r);

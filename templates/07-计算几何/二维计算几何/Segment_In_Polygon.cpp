@@ -1,6 +1,6 @@
 /*
-线段在多边形内（Seg_In_Poly.cpp）
-Seg_In_Poly.cpp
+线段在多边形内（Segment_In_Polygon.cpp）
+Segment_In_Polygon.cpp
 └─ Point_In_Polygon.cpp：in_poly
    ├─ Point.cpp：P（-）、T、eps、sgn、cross、len、dis
    └─ Line.cpp：S、dis、on_seg、on_seg_strict、seg_inter

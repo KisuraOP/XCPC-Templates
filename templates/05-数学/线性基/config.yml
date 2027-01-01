@@ -10,6 +10,6 @@
   - name: 区间线性基
     directory: 区间线性基
   - name: GF(3)
-    code: Basis_GF(3).cpp
+    code: Basis_GF3.cpp
   - name: 互质基
     code: Basis_Coprime.cpp

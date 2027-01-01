@@ -1,5 +1,5 @@
 /*
-依赖 HLD.cpp 和“线段树”中的 Lazy_SegTree_Packaged.cpp。
+依赖 HLD.cpp 和“线段树”中的 SegTree_Lazy_Packaged.cpp。
 
 a[x] 为点权；用于边权时，存 x 与父亲之间的边权，并令 a[rt] = 0。
 

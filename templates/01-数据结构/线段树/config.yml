@@ -1,14 +1,14 @@
 ﻿contents:
   - name: 普通线段树
-    code: Segment_Tree.cpp
+    code: SegTree.cpp
   - name: 普通线段树（封装）
     code: SegTree_Packaged.cpp
   - name: 懒标记线段树（封装）
-    code: Lazy_SegTree_Packaged.cpp
+    code: SegTree_Lazy_Packaged.cpp
   - name: 普通线段树（动态开点）
-    code: Dynamic_SegTree.cpp
+    code: SegTree_Dynamic.cpp
   - name: 懒标记线段树（动态开点）
-    code: Lazy_Dynamic_SegTree.cpp
+    code: SegTree_Dynamic_Lazy.cpp
   - name: 吉司机线段树
     code: SegTree_Beat.cpp
   - name: 线段树历史最值

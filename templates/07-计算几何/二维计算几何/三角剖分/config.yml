@@ -6,4 +6,4 @@ contents:
   - name: 点集 Delaunay 三角剖分 O(n log n)
     code: Triangulation_Points.cpp
   - name: 编号已有的三角剖分
-    code: Triangulation.cpp
+    code: Triangulation_Index.cpp

@@ -1,5 +1,5 @@
 /*
-依赖 Centroid.cpp。
+依赖 Centroid_Decomp.cpp。
 
 CTree t(n);
 

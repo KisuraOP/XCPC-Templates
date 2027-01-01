@@ -12,7 +12,7 @@ contents:
   - name: 凸包
     code: Hull.cpp
   - name: 点在凸多边形内
-    code: Convex.cpp
+    code: Point_In_Convex.cpp
   - name: 凸多边形切线与极值点
     code: Convex_Tangent.cpp
   - name: 旋转卡壳（直径与宽度）
@@ -26,7 +26,7 @@ contents:
   - name: 三角形严格相交
     code: Triangle_Inter.cpp
   - name: 线段在多边形内
-    code: Seg_In_Poly.cpp
+    code: Segment_In_Polygon.cpp
   - name: 半平面交
     code: Halfplane.cpp
   - name: 凸多边形交

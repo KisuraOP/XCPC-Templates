@@ -1,5 +1,5 @@
 /*
-依赖 maxFlow_minCost_Ext.cpp。
+依赖 Min_Cost_Flow_Ext.cpp。
 
 int delta = cancel(G);
 在总流量不变的条件下反复消去残量网络中的负环，返回流量调整带来的费用变化量（<= 0）。

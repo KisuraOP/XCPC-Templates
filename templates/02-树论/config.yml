@@ -2,7 +2,7 @@
   - name: LCA
     directory: LCA
   - name: 树上启发式合并
-    code: Dsu_On_Tree.cpp
+    code: DSU_On_Tree.cpp
   - name: 树的重心
     code: Centroid.cpp
   - name: 树上k级祖先
