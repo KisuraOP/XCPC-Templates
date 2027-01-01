@@ -21,6 +21,9 @@ contents:
     code: Pack_Half.cpp
   - name: 树形依赖背包
     code: Pack_Tree.cpp
+  - name: 树形背包
+    code: Pack_Merge.cpp
+    code-pre: Pack_Merge-pre.tex
   - name: 01 背包：方案恢复
     code: Pack_Trace.cpp
   - name: 示例：混合背包与二维费用

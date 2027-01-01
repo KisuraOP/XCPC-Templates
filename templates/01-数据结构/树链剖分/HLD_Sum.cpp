@@ -1,11 +1,11 @@
 /*
 依赖 HLD.cpp 和“线段树”中的 SegTree_Lazy_Packaged.cpp。
 
-a[x] 为点权；用于边权时，存 x 与父亲之间的边权，并令 a[rt] = 0。
+a[x] 为点权。用于边权时，a[x] 存 x 到父亲的边权，并令 a[rt] = 0。
 
 add(x, y, v) 将路径上各点的权值加 v，sum(x, y) 返回路径权值和。
 subadd(x, v) 将子树内各点的权值加 v，subsum(x) 返回子树权值和。
-以上调用的最后一个参数传 true 时，改为操作边权。
+以上调用末尾多传一个 true 时，改为操作边权。
 
 路径操作 O(log^2 n)，子树操作 O(log n)。
 */
@@ -29,7 +29,7 @@ vector<Info> b(n + 1);
 for (int x = 1; x <= n; x++) {
 	b[h.dfn[x]] = {a[x], 1};
 }
-LazySegmentTree<Info, Tag> seg(b);
+LazySegTree<Info, Tag> seg(b);
 auto add = [&](int x, int y, int v, bool edge = false) {
 	h.path(x, y, [&](int l, int r) {
 		seg.modify(l, r, {v});

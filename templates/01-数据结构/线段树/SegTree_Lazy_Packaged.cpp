@@ -1,162 +1,120 @@
 template<class Info, class Tag>
-struct LazySegmentTree {
-	int n;
+struct LazySegTree {
+	int n = 1;
 	vector<Info> tr;
 	vector<Tag> tag;
-	LazySegmentTree(vector<Info> &a) : n(a.size() - 1), tr((4 << __lg(n + 1)) + 5), tag(tr.size()) {
-		build(1, 1, n, a);
-	}
-	#define ls (p << 1)
-	#define rs (p << 1 | 1)
-	void build(int p, int l, int r, vector<Info> &a) {
-		if (l == r) {
-			tr[p] = a[l];
-			return ;
+	LazySegTree(vector<Info> &a) {
+		int m = a.size() - 1;
+		while (n < m) {
+			n <<= 1;
 		}
-		int m = l + r >> 1;
-		build(ls, l, m, a);
-		build(rs, m + 1, r, a);
-		pushup(p);
+		tr.resize(n * 2);
+		tag.resize(n);
+		copy(a.begin() + 1, a.end(), tr.begin() + n);
+		for (int p = n - 1; p; p--) {
+			pushup(p);
+		}
 	}
 	void pushup(int p) {
-		tr[p] = tr[ls] + tr[rs];
+		tr[p] = tr[p << 1] + tr[p << 1 | 1];
 	}
-	void apply(int p, const Tag &x) {
-		tr[p].apply(x);
-		tag[p].apply(x);
+	void apply(int p, Tag v) {
+		tr[p].apply(v);
+		if (p < n) {
+			tag[p].apply(v);
+		}
 	}
 	void pushdown(int p) {
-		apply(ls, tag[p]);
-		apply(rs, tag[p]);
+		apply(p << 1, tag[p]);
+		apply(p << 1 | 1, tag[p]);
 		tag[p] = Tag();
 	}
-	void modify(int p, int l, int r, int pos, const Info &x) {
-		if (l == r) {
-			tr[p] = x;
+	void modify(int x, Info v) {
+		int p = n + x - 1;
+		for (int i = __lg(n); i; i--) {
+			pushdown(p >> i);
+		}
+		tr[p] = v;
+		for (p >>= 1; p; p >>= 1) {
+			pushup(p);
+		}
+	}
+	void modify(int p, int l, int r, int ql, int qr, Tag v) {
+		if (l > qr || r < ql) {
+			return;
+		}
+		if (ql <= l && r <= qr) {
+			apply(p, v);
 			return;
 		}
 		pushdown(p);
-		int m = l + r >> 1;
-		if (pos <= m) {
-			modify(ls, l, m, pos, x);
-		} else {
-			modify(rs, m + 1, r, pos, x);
-		}
+		int mid = (l + r) >> 1;
+		modify(p << 1, l, mid, ql, qr, v);
+		modify(p << 1 | 1, mid + 1, r, ql, qr, v);
 		pushup(p);
 	}
-	void modify(int pos, const Info &x) {
-		modify(1, 1, n, pos, x);
+	void modify(int l, int r, Tag v) {
+		modify(1, 1, n, l, r, v);
 	}
 	Info query(int p, int l, int r, int ql, int qr) {
-		if (ql <= l && qr >= r) {
+		if (ql <= l && r <= qr) {
 			return tr[p];
 		}
-		int m = l + r >> 1;
 		pushdown(p);
-		if (qr <= m) {
-			return query(ls, l, m, ql, qr);
-		} else if (ql >= m + 1) {
-			return query(rs, m + 1, r, ql, qr);
-		} else {
-			return query(ls, l, m, ql, qr) + query(rs, m + 1, r, ql, qr);
+		int mid = (l + r) >> 1;
+		if (qr <= mid) {
+			return query(p << 1, l, mid, ql, qr);
 		}
-	}
-	Info query(int ql, int qr) {
-		return query(1, 1, n, ql, qr);
-	}
-	void modify(int p, int l, int r, int ql, int qr, const Tag &x) {
-		if (l > qr || r < ql) {
-			return ;
+		if (ql > mid) {
+			return query(p << 1 | 1, mid + 1, r, ql, qr);
 		}
-		if (ql <= l && qr >= r) {
-			apply(p, x);
-			return ;
-		}
-		pushdown(p);
-		int m = l + r >> 1;
-		modify(ls, l, m, ql, qr, x);
-		modify(rs, m + 1, r, ql, qr, x);
-		pushup(p);
+		return query(p << 1, l, mid, ql, qr) + query(p << 1 | 1, mid + 1, r, ql, qr);
 	}
-	void modify(int ql, int qr, const Tag &x) {
-		return modify(1, 1, n, ql, qr, x);
+	Info query(int l, int r) {
+		return query(1, 1, n, l, r);
 	}
 	template<class F>
-	int findFirst(int p, int l, int r, int ql, int qr, F &&pred) {
-		if (l > qr || r < ql) {
-			return -1;
-		}
-		if (ql <= l && qr >= r && !pred(tr[p])) {
+	int find(int p, int l, int r, int ql, int qr, F &pred, bool last) {
+		if (l > qr || r < ql || (ql <= l && r <= qr && !pred(tr[p]))) {
 			return -1;
 		}
 		if (l == r) {
 			return l;
 		}
 		pushdown(p);
-		int m = l + r >> 1;
-		int res = findFirst(ls, l, m, ql, qr, pred);
-		if (res == -1) {
-			res = findFirst(rs, m + 1, r, ql, qr, pred);
-		}
-		return res;
+		int mid = (l + r) >> 1;
+		auto go = [&](bool dir) {
+			if (dir) {
+				return find(p << 1 | 1, mid + 1, r, ql, qr, pred, last);
+			}
+			return find(p << 1, l, mid, ql, qr, pred, last);
+		};
+		int x = go(last);
+		return x == -1 ? go(!last) : x;
 	}
 	template<class F>
-	int findFirst(int ql, int qr, F &&pred) {
-		return findFirst(1, 1, n, ql, qr, pred);
+	int findFirst(int l, int r, F &&pred) {
+		return find(1, 1, n, l, r, pred, false);
 	}
 	template<class F>
-	int findLast(int p, int l, int r, int ql, int qr, F &&pred) {
-		if (l > qr || r < ql) {
-			return -1;
-		}
-		if (ql <= l && qr >= r && !pred(tr[p])) {
-			return -1;
-		}
-		if (l == r) {
-			return l;
-		}
-		pushdown(p);
-		int m = l + r >> 1;
-		int res = findLast(rs, m + 1, r, ql, qr, pred);
-		if (res == -1) {
-			res = findLast(ls, l, m, ql, qr, pred);
-		}
-		return res;
-	}
-	template<class F>
-	int findLast(int ql, int qr, F &&pred) {
-		return findLast(1, 1, n, ql, qr, pred);
+	int findLast(int l, int r, F &&pred) {
+		return find(1, 1, n, l, r, pred, true);
 	}
 };
 
 struct Tag {
-	Z mul = 1;
-	Z add = 0;
-
-	Tag() {}
-	Tag(int A, int B) : mul(A), add(B) {}
-	void apply(const Tag &t) & {
-		add *= t.mul;
+	int mul = 1, add = 0;
+	void apply(Tag t) {
 		mul *= t.mul;
-		add += t.add;
+		add = add * t.mul + t.add;
 	}
 };
-
 struct Info {
-	Z sum = 0;
-	int len = 1;
-
-	Info() {}
-	Info(Z A) : sum(A) {}
-	void apply(const Tag &t) & {
-		sum *= t.mul;
-		sum += t.add * len;
+	int sum = 0, len = 1;
+	void apply(Tag t) {
+		sum = sum * t.mul + len * t.add;
 	}
 };
-
 Info operator+(const Info &a, const Info &b) {
-	Info c;
-	c.sum = a.sum + b.sum;
-	c.len = a.len + b.len;
-	return c;
+	return {a.sum + b.sum, a.len + b.len};
 }
