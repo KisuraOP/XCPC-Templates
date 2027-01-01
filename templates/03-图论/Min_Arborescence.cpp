@@ -1,27 +1,14 @@
 /*
-vector<array<int, 3>> ans = dmst(n, rt, e);
-点编号 1..n，根为 rt，e[i] = (w, x, y) 表示 x -> y。
-返回 n - 1 条边，无解返回空 vector。
-时间复杂度 O(m log n)。
+auto fa = dmst(n, rt, e);
+顶点 1-index，e[i] = {w, x, y} 表示从 x 到 y 的边，边权为 w。
+fa[x] 为最小树形图中 x 的父亲，fa[rt] = 0。无解返回空数组。
+时间复杂度 O(n + m log m)。
 */
 using i128 = __int128;
-vector<array<int, 3>> dmst(int n, int rt, vector<array<int, 3>> e) {
-	int m = e.size();
-	vector<i128> w(m + 1), tg(m + 1);
-	vector<int> l(m + 1), r(m + 1), ds(m + 1);
-	auto add = [&](int x, i128 v) {
-		if (x) {
-			w[x] += v;
-			tg[x] += v;
-		}
-	};
-	auto down = [&](int x) {
-		if (tg[x]) {
-			add(l[x], tg[x]);
-			add(r[x], tg[x]);
-			tg[x] = 0;
-		}
-	};
+vector<int> dmst(int n, int rt, auto &e) {
+	int m = e.size(), tot = n;
+	vector<i128> w(m + 1);
+	vector<int> l(m + 1), r(m + 1), d(m + 1);
 	auto merge = [&](auto self, int x, int y) -> int {
 		if (!x || !y) {
 			return x | y;
@@ -29,84 +16,61 @@ vector<array<int, 3>> dmst(int n, int rt, vector<array<int, 3>> e) {
 		if (w[x] > w[y]) {
 			swap(x, y);
 		}
-		down(x);
+		w[y] -= w[x];
 		r[x] = self(self, r[x], y);
-		if (ds[l[x]] < ds[r[x]]) {
+		if (d[l[x]] < d[r[x]]) {
 			swap(l[x], r[x]);
 		}
-		ds[x] = ds[r[x]] + 1;
+		d[x] = d[r[x]] + 1;
 		return x;
 	};
-	auto pop = [&](int x) {
-		down(x);
-		return merge(merge, l[x], r[x]);
-	};
-	vector<int> h(2 * n + 1);
-	for (int i = 1; i <= m; i++) {
-		w[i] = e[i - 1][0];
-		h[e[i - 1][2]] = merge(merge, h[e[i - 1][2]], i);
-	}
-	vector<int> uf(2 * n + 1);
-	iota(uf.begin(), uf.end(), 0);
+	int N = 2 * n;
+	vector<int> h(N), p(N), up(N), in(N), vis(N);
 	auto find = [&](auto self, int x) -> int {
-		return uf[x] == x ? x : uf[x] = self(self, uf[x]);
+		return p[x] ? p[x] = self(self, p[x]) : x;
 	};
-	vector<int> in(2 * n + 1), fa(2 * n + 1), seen(2 * n + 1, -1), pos(2 * n + 1);
-	seen[rt] = 0;
-	int tot = n;
-	vector<int> st;
+	for (int i = 1; i <= m; i++) {
+		auto [v, x, y] = e[i - 1];
+		w[i] = v;
+		d[i] = 1;
+		h[y] = merge(merge, h[y], i);
+	}
+	vis[rt] = -1;
 	for (int s = 1; s <= n; s++) {
-		if (seen[s] >= 0) {
-			continue;
-		}
-		st.clear();
-		st.push_back(s);
-		seen[s] = s;
-		while (!st.empty()) {
-			int u = st.back();
-			while (h[u] && find(find, e[h[u] - 1][1]) == u) {
-				h[u] = pop(h[u]);
-			}
-			if (!h[u]) {
+		int x = s;
+		while (!vis[x]) {
+			int i = h[x];
+			if (!i) {
 				return {};
 			}
-			int p = h[u];
-			h[u] = pop(h[u]);
-			add(h[u], -w[p]);
-			in[u] = p;
-			int v = find(find, e[p - 1][1]);
-			if (seen[v] == s) {
-				int k = ++tot;
-				for (int z = pos[v], S = st.size(); z < S; z++) {
-					int c = st[z];
-					h[k] = merge(merge, h[k], h[c]);
-					fa[c] = k;
-					uf[c] = k;
+			h[x] = merge(merge, l[i], r[i]);
+			int y = find(find, e[i - 1][1]);
+			if (x == y) {
+				continue;
+			}
+			vis[x] = s;
+			in[x] = i;
+			if (vis[y] == s) {
+				tot++;
+				while (y != tot) {
+					h[tot] = merge(merge, h[tot], h[y]);
+					p[y] = up[y] = tot;
+					y = find(find, e[in[y] - 1][1]);
 				}
-				seen[k] = s;
-				pos[k] = pos[v];
-				st.resize(pos[v]);
-				st.push_back(k);
-			} else if (seen[v] < 0) {
-				seen[v] = s;
-				pos[v] = st.size();
-				st.push_back(v);
-			} else {
-				break;
+			}
+			x = y;
+		}
+	}
+	vector<int> fa(n + 1);
+	for (int i = tot; i; i--) {
+		if (in[i]) {
+			auto [v, x, y] = e[in[i] - 1];
+			fa[y] = x;
+			while (in[y]) {
+				in[y] = 0;
+				y = up[y];
 			}
 		}
 	}
-	vector<int> used(tot + 1);
-	vector<array<int, 3>> ans;
-	for (int i = tot; i >= 1; i--) {
-		if (i == rt || used[i]) {
-			continue;
-		}
-		auto p = e[in[i] - 1];
-		ans.push_back(p);
-		for (int x = p[2]; x && !used[x]; x = fa[x]) {
-			used[x] = 1;
-		}
-	}
-	return ans;
+	return fa;
 }
