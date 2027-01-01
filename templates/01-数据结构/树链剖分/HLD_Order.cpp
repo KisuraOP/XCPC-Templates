@@ -11,11 +11,13 @@ Info 中的 f、g 分别保存区间正序、倒序的复合函数。
 */
 struct Info {
 	array<int, 2> f{1, 0}, g{1, 0};
-	Info operator+(const Info &b) const {
-		return {{f[0] * b.f[0] % mod, (f[1] * b.f[0] + b.f[1]) % mod},
-				{b.g[0] * g[0] % mod, (b.g[1] * g[0] + g[1]) % mod}};
-	}
 };
+Info operator+(const Info &a, const Info &b) {
+	return {
+		{a.f[0] * b.f[0] % mod, (a.f[1] * b.f[0] + b.f[1]) % mod},
+		{b.g[0] * a.g[0] % mod, (b.g[1] * a.g[0] + a.g[1]) % mod}
+	};
+}
 HLD h(adj, rt);
 vector<Info> b(n + 1);
 for (int x = 1; x <= n; x++) {
