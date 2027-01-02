@@ -24,12 +24,12 @@ struct TwoSat {
 		vector<int> dfn(2 * n + 1), low(2 * n + 1);
 		vector<int> stk(2 * n + 1), c(2 * n + 1);
 		int tim = 0, top = 0, cnt = 0;
-		function<void(int)> tarjan = [&](int x) {
+		auto tarjan = [&](auto &&self, int x) -> void {
 			dfn[x] = low[x] = ++tim;
 			stk[++top] = x;
 			for (auto y : adj[x]) {
 				if (!dfn[y]) {
-					tarjan(y);
+					self(self, y);
 					low[x] = min(low[x], low[y]);
 				} else if (!c[y]) {
 					low[x] = min(low[x], dfn[y]);
@@ -46,7 +46,7 @@ struct TwoSat {
 		};
 		for (int i = 1; i <= 2 * n; i++) {
 			if (!dfn[i]) {
-				tarjan(i);
+				tarjan(tarjan, i);
 			}
 		}
 		for (int i = 1; i <= n; i++) {
@@ -56,8 +56,5 @@ struct TwoSat {
 			ans[i] = c[i] > c[i + n];
 		}
 		return true;
-	}
-	vector<int> getans() {
-		return ans;
 	}
 };

@@ -10,3 +10,5 @@
     code-pre: Bellman_Ford-pre.tex
   - name: Floyd-最小环
     code: Floyd.cpp
+  - name: Floyd-传递闭包
+    code: Floyd_Closure.cpp
